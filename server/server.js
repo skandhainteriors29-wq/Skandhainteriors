@@ -1,5 +1,7 @@
 /* Optional local/production-style server: static files + lead API. No dependencies. Run: node server/server.js  (Node 18+)
-   - Serves ONLY index.html, css/, js/, assets/ (never server/, data/ or dotfiles).
+   - Serves ONLY the built site (pages, css/, js/, assets/ and root files such as robots.txt) — never server/, data/, tools/ or dotfiles.
+   - Clean URLs: /about/ -> about/index.html, unknown paths -> 404.html with a real 404 status.
+   - To use the lead API set "formMode": "server" in tools/site.config.json and run: python tools/build.py
    - Security headers (CSP, HSTS, nosniff, frame-ancestors none, referrer, permissions-policy).
    - CSRF: double-submit token (HttpOnly SameSite=Strict cookie + X-CSRF-Token header, constant-time compare).
    - Lead API: JSON only, 10 KB limit, server-side validation + sanitising, per-IP rate limit, honeypot,
@@ -9,8 +11,9 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), LEADS = path.join(ROOT, 'data', 'leads.json');
 const PORT = process.env.PORT || 3000;
-const PUBLIC = [/^\/$/, /^\/index\.html$/, /^\/(robots\.txt|sitemap\.xml)$/, /^\/(css|js|assets)\/[\w\-\/\.]+$/];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+const PUBLIC = [/^\/(?:index\.html|404\.html|robots\.txt|sitemap\.xml|llms\.txt|site\.webmanifest|favicon\.ico|apple-touch-icon\.png|favicon-\d+x\d+\.png|android-chrome-\d+x\d+\.png)?$/,
+  /^\/(css|js|assets)\/[\w\-\/\.]+$/, /^\/(products|about|faq|contact|privacy)(\/[\w\-]+)*\/?$/];
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const HEADERS = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',  // only effective over HTTPS
@@ -62,8 +65,18 @@ http.createServer((req, res) => {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'Method not allowed' });
   let p = decodeURIComponent(url.pathname); if (p.includes('..') || p.includes('\0')) return send(res, 400, 'Bad path', 'text/plain');
-  if (!PUBLIC.some(r => r.test(p))) return send(res, 404, 'Not found', 'text/plain');
-  const file = path.join(ROOT, p === '/' ? 'index.html' : p);
+  const notFound = () => fs.readFile(path.join(ROOT, '404.html'), (e, d) => send(res, 404, e ? 'Not found' : d, e ? 'text/plain' : 'text/html; charset=utf-8'));
+  if (!PUBLIC.some(r => r.test(p))) return notFound();
+  let file = path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 400, 'Bad path', 'text/plain');
-  fs.readFile(file, (e, d) => e ? send(res, 404, 'Not found', 'text/plain') : (res.writeHead(200, Object.assign({ 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=3600' }, HEADERS)), res.end(d)));
+  if (!path.extname(p)) {                                   // clean URL: folder -> index.html (redirect to trailing slash)
+    if (!p.endsWith('/')) { res.writeHead(301, Object.assign({ Location: p + '/' }, HEADERS)); return res.end(); }
+    file = path.join(file, 'index.html');
+  }
+  fs.readFile(file, (e, d) => {
+    if (e) return notFound();
+    const long = /^\/(assets|css|js)\//.test(p);
+    res.writeHead(200, Object.assign({ 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': long ? 'public, max-age=604800' : 'public, max-age=300' }, HEADERS));
+    res.end(req.method === 'HEAD' ? undefined : d);
+  });
 }).listen(PORT, () => console.log('Skandha Interiors running on http://localhost:' + PORT));

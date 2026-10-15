@@ -1,0 +1,19 @@
+{
+  "name": "Skandha Interiors",
+  "domain": "https://www.skandhainteriors.com",
+  "formMode": "whatsapp",
+  "phone1": "+91 93637 77836",
+  "phone1_tel": "+919363777836",
+  "phone2": "+91 72000 10608",
+  "phone2_tel": "+917200010608",
+  "wa": "919363777836",
+  "street": "23/216, Trichy Main Road, First Floor, Dadagapatty",
+  "city": "Salem",
+  "postal": "636006",
+  "region": "Tamil Nadu",
+  "hours_text": ["Mon–Sat 9am–8pm", "Sun 9am–6pm"],
+  "social": {
+    "instagram": "https://www.instagram.com/skandhainteriors.29",
+    "facebook": "https://www.facebook.com/profile.php?id=61592026649389"
+  }
+}

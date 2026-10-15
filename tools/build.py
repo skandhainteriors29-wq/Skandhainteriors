@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+"""Skandha Interiors — static site generator.
+Reads tools/site.config.json + tools/data/products.json and writes every page, sitemap.xml, robots.txt, llms.txt,
+favicons, share images and the minified JS bundle into the site root.
+Run:  python tools/build.py        (needs Python 3 + Pillow; optional: terser for JS minification)
+Change the domain (or anything else in site.config.json) and just re-run it."""
+import json, os, re, shutil, subprocess, sys, datetime, html
+from urllib.parse import quote
+from PIL import Image, ImageDraw, ImageFont
+
+TOOLS = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TOOLS)
+CFG = json.load(open(os.path.join(TOOLS, 'site.config.json'), encoding='utf-8'))
+DATA = json.load(open(os.path.join(TOOLS, 'data', 'products.json'), encoding='utf-8'))
+PRODUCTS = DATA['products']
+DOMAIN = CFG['domain'].rstrip('/'); NAME = CFG['name']; TODAY = datetime.date.today().isoformat()
+esc = lambda s: html.escape(str(s), quote=True)
+
+def W(rel, content):
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
+    with open(p, 'w', encoding='utf-8', newline='\n') as f: f.write(content)
+
+# ---------------------------------------------------------------- categories & slugs
+CATS = [
+ dict(key='seamless', slug='seamless-pvc-panels', name='Seamless PVC Panels', short='Interior walls and ceilings',
+      title='Seamless PVC Wall Panels in Salem', h1='Seamless PVC wall panels',
+      desc='Seamless PVC wall panels for interior walls and ceilings in Salem, Tamil Nadu. Browse RF designs, sizes and photos, then enquire for a quote.',
+      intro='Seamless PVC panels give interior walls and ceilings a clean, joint-free finish. Each board is 12 inches wide and 10 ft long with three panels attached, so a wall goes up quickly. Browse the RF designs below and open any product for photos and details.',
+      hero='assets/images/gallery/seamless-bedroom.jpg', alt='Bedroom wall finished with seamless PVC panels'),
+ dict(key='pastel', slug='pastel-panels', name='Pastel Panels', short='Fluted feature walls',
+      title='Pastel Fluted Wall Panels in Salem', h1='Pastel fluted wall panels',
+      desc='Pastel fluted PVC wall panels in soft white, ivory, mint green, butterfly blue and slate grey. View sizes and photos, then enquire in Salem.',
+      intro='Pastel panels bring a soft, fluted texture to feature walls and living spaces. Choose from five colours in a 6 inch × 9.5 ft panel, and open any colour for photos and details.',
+      hero='assets/images/gallery/pastel-room.jpg', alt='Living room with pastel fluted wall panels'),
+ dict(key='wpc-exterior', slug='wpc-exterior-panels', name='WPC Exterior', short='Louvres and cladding',
+      title='WPC Exterior Louvre Panels in Salem', h1='WPC exterior louvre panels',
+      desc='WPC exterior louvre panels (RAWE series) for facades, elevations and outdoor feature walls. Termite and water resistant. Enquire in Salem.',
+      intro='The RAWE series of WPC (wood plastic composite) louvre panels is made for facades, elevations, pergolas and outdoor feature walls. Panels are 8 inches wide and 9.5 ft long and come in four tones.',
+      hero='assets/images/gallery/wpc-exterior-house.jpg', alt='House exterior with WPC louvre panels'),
+ dict(key='moulding', slug='mouldings', name='Mouldings', short='Round and half-round profiles',
+      title='Decorative PVC Mouldings in Salem', h1='Decorative mouldings',
+      desc='Full round and half round decorative mouldings in several widths, supplied in 8 ft lengths. See profiles and sizes, then enquire in Salem.',
+      intro='Decorative mouldings finish edges, corners and panel joins. Choose full round or half round profiles, in several widths, supplied in 8 ft lengths.',
+      hero='assets/images/gallery/moulding-room.jpg', alt='Room finished with decorative mouldings'),
+]
+CAT = {c['key']: c for c in CATS}
+for p in PRODUCTS:
+    c = CAT[p['category']]; p['cat'] = c
+    p['slug'] = p['id']
+    p['path'] = '/products/%s/%s/' % (c['slug'], p['slug'])
+    p['catpath'] = '/products/%s/' % c['slug']
+
+# ---------------------------------------------------------------- images
+def base(path): return os.path.basename(path)
+def dims(rel):
+    with Image.open(os.path.join(ROOT, rel)) as im: return im.size
+def make_variant(src_rel, folder, width, q):
+    out = 'assets/images/%s/%s' % (folder, base(src_rel)); op = os.path.join(ROOT, out)
+    os.makedirs(os.path.dirname(op), exist_ok=True)
+    with Image.open(os.path.join(ROOT, src_rel)) as im:
+        im = im.convert('RGB'); w, h = im.size
+        if w > width: im = im.resize((width, round(h * width / w)), Image.LANCZOS)
+        im.save(op, 'JPEG', quality=q, optimize=True, progressive=True)
+    return out
+VARS = {}
+all_src = set(i for p in PRODUCTS for i in p['images']) | set(c['hero'] for c in CATS)
+for s in sorted(all_src):
+    VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
+def imgtag(rel, alt, cls='', lazy=True, variant=None):
+    r = VARS[rel][variant] if variant else rel; w, h = dims(r)
+    return '<img%s src="/%s" alt="%s" width="%d" height="%d"%s>' % (' class="%s"' % cls if cls else '', r, esc(alt), w, h, ' loading="lazy" decoding="async"' if lazy else '')
+
+# ---------------------------------------------------------------- favicons + share images
+LOGO = Image.open(os.path.join(ROOT, 'assets', 'logo.png')).convert('RGBA')
+def favicons():
+    LOGO.resize((256, 256), Image.LANCZOS).save(os.path.join(ROOT, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+    for n, s in (('favicon-32x32.png', 32), ('favicon-16x16.png', 16), ('android-chrome-192x192.png', 192), ('android-chrome-512x512.png', 512)):
+        LOGO.resize((s, s), Image.LANCZOS).save(os.path.join(ROOT, n), optimize=True)
+    ap = Image.new('RGB', (180, 180), '#FAF8F4'); lg = LOGO.resize((150, 150), Image.LANCZOS); ap.paste(lg, (15, 15), lg); ap.save(os.path.join(ROOT, 'apple-touch-icon.png'), optimize=True)
+favicons()
+SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'; SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+def font(p, s):
+    try: return ImageFont.truetype(p, s)
+    except Exception: return ImageFont.load_default()
+def cover(im, w, h, cy=0.5):
+    r = max(w / im.width, h / im.height); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    x = (im.width - w) // 2; y = round((im.height - h) * cy); return im.crop((x, y, x + w, y + h))
+def band(canvas, title, sub):
+    d = ImageDraw.Draw(canvas, 'RGBA'); d.rectangle((0, 470, 1200, 630), fill=(7, 18, 56, 235))
+    lg = LOGO.resize((96, 96), Image.LANCZOS); canvas.paste(lg, (48, 502), lg)
+    d.text((170, 506), title, font=font(SERIF, 38), fill='#FFFFFF'); d.text((170, 560), sub, font=font(SANS, 24), fill='#B8C7EA')
+def save_og(c, out):
+    op = os.path.join(ROOT, out); os.makedirs(os.path.dirname(op), exist_ok=True); c.save(op, 'JPEG', quality=84, optimize=True, progressive=True)
+def og_cover(out, src, title, sub, cy=0.5):
+    with Image.open(os.path.join(ROOT, src)) as im: c = cover(im.convert('RGB'), 1200, 630, cy)
+    band(c, title, sub); save_og(c, out)
+def og_product(out, src, title, sub):
+    c = Image.new('RGB', (1200, 630), '#F1EEE7')
+    with Image.open(os.path.join(ROOT, src)) as im:
+        im = im.convert('RGB'); r = min(640 / im.width, 560 / im.height); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        c.paste(im, (40 + (640 - im.width) // 2, (630 - im.height) // 2))
+    d = ImageDraw.Draw(c); d.rectangle((720, 0, 1200, 630), fill='#0A1B4D')
+    lg = LOGO.resize((84, 84), Image.LANCZOS); c.paste(lg, (760, 60), lg)
+    d.text((760, 170), 'SKANDHA INTERIORS', font=font(SANS, 22), fill='#8FB6F5')
+    lines, cur = [], ''
+    for w_ in title.split():
+        t = (cur + ' ' + w_).strip()
+        if d.textlength(t, font=font(SERIF, 40)) > 400 and cur: lines.append(cur); cur = w_
+        else: cur = t
+    lines.append(cur)
+    for i, l in enumerate(lines[:4]): d.text((760, 220 + i * 54), l, font=font(SERIF, 40), fill='#FFFFFF')
+    d.text((760, 540), sub, font=font(SANS, 22), fill='#B8C7EA'); save_og(c, out)
+og_cover('assets/og/home.jpg', 'assets/images/gallery/seamless-livingroom.jpg', NAME, 'PVC · UPVC · WPC  |  Salem, Tamil Nadu', 0.35)
+og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Panels, louvres and mouldings', 0.4)
+og_cover('assets/og/about.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'About ' + NAME, 'Salem, Tamil Nadu', 0.4)
+og_cover('assets/og/contact.jpg', 'assets/images/gallery/seamless-bedroom.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
+og_cover('assets/og/faq.jpg', 'assets/images/gallery/moulding-room.jpg', 'Questions and answers', NAME, 0.3)
+for c in CATS: og_cover('assets/og/%s.jpg' % c['slug'], c['hero'], c['name'], NAME + '  |  Salem', 0.4)
+for p in PRODUCTS: og_product('assets/og/%s.jpg' % p['slug'], p['images'][0], p['name'], p['cat']['name'])
+
+# ---------------------------------------------------------------- icons (inline SVG, no external files)
+WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.52.146-.181.194-.301.297-.497.1-.21.05-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.483.709.3 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'
+SVG_WA = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="%s"/></svg>' % WA_PATH
+SVG_IG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>'
+SVG_FB = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>'
+def wa_url(msg): return 'https://wa.me/%s?text=%s' % (CFG['wa'], quote(msg, safe=''))
+WA_DEFAULT = wa_url('Hi Skandha Interiors, I would like to enquire about your products.')
+def socials(extra=''):
+    s = CFG['social']; out = ['<div class="social-list%s" aria-label="Social media">' % extra]
+    if s.get('instagram'): out.append('<a class="soc soc-ig" href="%s" data-ig target="_blank" rel="noopener noreferrer" aria-label="%s on Instagram" title="Instagram">%s</a>' % (esc(s['instagram']), NAME, SVG_IG))
+    if s.get('facebook'): out.append('<a class="soc soc-fb" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s on Facebook" title="Facebook">%s</a>' % (esc(s['facebook']), NAME, SVG_FB))
+    out.append('<a class="soc soc-wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat with %s on WhatsApp" title="WhatsApp">%s</a>' % (esc(WA_DEFAULT), NAME, SVG_WA))
+    out.append('</div>'); return ''.join(out)
+
+# ---------------------------------------------------------------- shared layout
+CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+NAV = [('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
+def header(active):
+    items = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in NAV)
+    return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
+        '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
+        '<nav id="main-nav" class="main-nav" aria-label="Main">%s</nav>'
+        '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
+        '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, socials())
+def footer():
+    cl = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], c['name']) for c in CATS)
+    return ('<footer class="site-footer"><div class="container footer-grid">'
+        '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
+        '<p class="foot-note">Interior and exterior PVC, UPVC and WPC products for homes, architects, contractors and dealers in Salem.</p></div>'
+        '<div><h2 class="foot-h">Collections</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li></ul></div>'
+        '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
+        '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></p>%s</div>'
+        '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu, India</span></div></footer>'
+        '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
+        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], socials(), TODAY[:4], NAME, esc(WA_DEFAULT), SVG_WA)
+IGPOP = ('<div id="ig-pop" class="ig-pop" role="dialog" aria-modal="true" aria-labelledby="ig-title" hidden><div class="ig-box">'
+    '<button id="ig-close" class="modal-close" type="button" aria-label="Close">×</button><h2 id="ig-title">Follow our work</h2>'
+    '<p>See our latest installations and new panel designs.</p><a id="ig-follow" class="btn btn-ig btn-block" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Follow us</span></a>'
+    '<button id="ig-later" class="btn btn-link" type="button">Maybe later</button></div></div>') % (esc(CFG['social'].get('instagram', '')), SVG_IG)
+def crumbs(trail):
+    lis = []
+    for i, (n, p) in enumerate(trail):
+        lis.append('<li>%s</li>' % ('<a href="%s">%s</a>' % (p, esc(n)) if i < len(trail) - 1 else '<span aria-current="page">%s</span>' % esc(n)))
+    return '<nav class="crumbs" aria-label="Breadcrumb"><div class="container"><ol>%s</ol></div></nav>' % ''.join(lis)
+def crumb_ld(trail):
+    return {'@type': 'BreadcrumbList', '@id': DOMAIN + trail[-1][1] + '#breadcrumb', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': DOMAIN + p} for i, (n, p) in enumerate(trail)]}
+def jsonld(objs):
+    out = []
+    for o in objs:
+        o = dict(o); o.setdefault('@context', 'https://schema.org')
+        out.append('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    return '\n'.join(out)
+ORG_ID = DOMAIN + '/#business'
+def business_ld():
+    sa = [u for u in CFG['social'].values() if u]
+    return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
+        'description': 'Supplier of PVC, UPVC and WPC interior and exterior products — seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings — in Salem, Tamil Nadu.',
+        'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
+        'address': {'@type': 'PostalAddress', 'streetAddress': CFG['street'], 'addressLocality': CFG['city'], 'postalCode': CFG['postal'], 'addressRegion': CFG['region'], 'addressCountry': 'IN'},
+        'areaServed': [{'@type': 'City', 'name': 'Salem'}, {'@type': 'AdministrativeArea', 'name': 'Salem district, Tamil Nadu'}],
+        'contactPoint': [{'@type': 'ContactPoint', 'telephone': CFG['phone1_tel'], 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Tamil']},
+                         {'@type': 'ContactPoint', 'telephone': CFG['phone2_tel'], 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Tamil']}],
+        'openingHoursSpecification': [
+            {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'opens': '09:00', 'closes': '20:00'},
+            {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Sunday', 'opens': '09:00', 'closes': '18:00'}],
+        'sameAs': sa,
+        'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Products', 'itemListElement': [{'@type': 'OfferCatalog', 'name': c['name'], 'url': DOMAIN + '/products/%s/' % c['slug']} for c in CATS]}}
+WEBSITE_LD = {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': NAME, 'inLanguage': 'en-IN', 'publisher': {'@id': ORG_ID}}
+
+SITEMAP = []
+def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='', ld=None, noindex=False, trail=None, ig=True):
+    canon = DOMAIN + path if path != '/404.html' else DOMAIN + '/'
+    assert len(title) <= 66, (title, len(title)); assert len(desc) <= 165, (desc, len(desc))
+    objs = list(ld or [])
+    if trail: objs.append(crumb_ld(trail))
+    is_prod = path.startswith('/products/') and path.count('/') == 4
+    head = ['<!DOCTYPE html>', '<html lang="en-IN">', '<head>', '<meta charset="UTF-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>%s</title>' % esc(title), '<meta name="description" content="%s">' % esc(desc),
+        '<meta name="robots" content="%s">' % ('noindex, follow' if noindex else 'index, follow, max-image-preview:large'),
+        ('<link rel="canonical" href="%s">' % canon) if not noindex else '',
+        '<meta name="theme-color" content="#0A1B4D">', '<meta name="referrer" content="strict-origin-when-cross-origin">',
+        '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+        '<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">',
+        '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<link rel="manifest" href="/site.webmanifest">',
+        '<meta property="og:type" content="%s">' % ('product' if is_prod else 'website'),
+        '<meta property="og:site_name" content="%s">' % NAME, '<meta property="og:locale" content="en_IN">',
+        '<meta property="og:title" content="%s">' % esc(title), '<meta property="og:description" content="%s">' % esc(desc), '<meta property="og:url" content="%s">' % canon,
+        '<meta property="og:image" content="%s/%s">' % (DOMAIN, og), '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="%s">' % esc(og_alt or title),
+        '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:title" content="%s">' % esc(title), '<meta name="twitter:description" content="%s">' % esc(desc),
+        '<meta name="twitter:image" content="%s/%s">' % (DOMAIN, og), '<meta name="twitter:image:alt" content="%s">' % esc(og_alt or title),
+        '<link rel="stylesheet" href="/css/styles.css">', jsonld(objs), '</head>']
+    doc = '\n'.join(head) + '\n<body>\n' + header(active) + '\n' + (crumbs(trail) if trail and len(trail) > 1 else '') + '\n<main id="main">\n' + body + '\n</main>\n' + footer() + '\n' + (IGPOP if ig else '') + '\n<script src="/js/site.min.js" defer></script>\n</body>\n</html>\n'
+    rel = '404.html' if path == '/404.html' else (path.strip('/') + '/index.html' if path != '/' else 'index.html')
+    W(rel, doc)
+    if not noindex: SITEMAP.append((canon, path))
+
+# ---------------------------------------------------------------- shared components
+def wa_msg_for(p): return 'Hi Skandha Interiors, I would like to enquire about: %s (%s, %s).' % (p['name'], p['code'], p['size'])
+def pcard(p):
+    a = '%s — %s' % (p['name'], p['size'])
+    return ('<article class="pcard"><a class="pimg" href="%s" aria-label="View %s">%s</a><div class="pbody"><span class="pcat"><a href="%s">%s</a> · %s</span>'
+        '<h3><a href="%s">%s</a></h3><p>%s</p><div class="pactions"><a class="link-more" href="%s">View details</a>'
+        '<a class="icon-btn wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Enquire about %s on WhatsApp" title="Enquire on WhatsApp">%s</a></div></div></article>') % (
+        p['path'], esc(p['name']), imgtag(p['images'][0], a, variant='card'), p['catpath'], esc(p['cat']['name']), esc(p['code']), p['path'], esc(p['name']), esc(p['summary']), p['path'],
+        esc(wa_url(wa_msg_for(p))), esc(p['name']), SVG_WA)
+def formblock():
+    return ('<form id="lead-form" novalidate autocomplete="on"><div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
+     '<div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></div>'
+     '<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email" role="alert"></span></div>'
+     '<div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" maxlength="18" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone" role="alert"></span></div>'
+     '<div class="field"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" rows="4" maxlength="1000" required aria-describedby="e-message"></textarea><span class="err" id="e-message" role="alert"></span></div>'
+     '<div class="field check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><label for="f-consent">I agree that Skandha Interiors may contact me about this enquiry. See the <a href="/privacy/">privacy policy</a>. <span class="req">*</span></label><span class="err" id="e-consent" role="alert"></span></div>'
+     '<button class="btn btn-primary btn-block" type="submit" id="lead-submit">Send enquiry</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form>')
+FAQ = [
+ ('What is the difference between PVC, UPVC and WPC?', 'PVC panels are light and moisture-resistant, ideal for interior walls and ceilings. UPVC is a rigid, weather-resistant form used for exterior work. WPC (wood plastic composite) combines wood fibre and polymer for a wood-like look that resists water and termites.'),
+ ('Can WPC exterior panels be used outdoors?', 'Yes. Our WPC exterior louvre panels (RAWE series) are made for facades and outdoor feature walls and are termite-resistant and waterproof.'),
+ ('Do you supply only, or also install?', 'Both. We can measure your site, supply the panels and install them, or supply only if you have your own team.'),
+ ('What sizes do the panels come in?', 'Seamless panels: 12 inches × 10 ft (3 panels attached). Pastel panels: 6 inches × 9.5 ft. WPC exterior: 8 inches × 9.5 ft. Mouldings: 8 ft lengths in several widths.'),
+ ('Will the colour match the photos exactly?', 'Colours may vary slightly from photos because of lighting, screen settings and production variations. Ask us for a sample or visit our store to confirm the shade.'),
+ ('How do I get a price?', 'Pricing depends on the product, area and quantity. Send an enquiry with the green chat button or the enquiry form and we will share a quote after confirming details.'),
+ ('Do you work with architects, contractors and dealers?', 'Yes. Trade and bulk enquiries are welcome. Mention your project size in the enquiry.'),
+ ('Which areas do you serve?', 'We are based in Dadagapatty, Salem, and serve Salem and nearby districts. Message us your location to confirm.'),
+]
+def faq_html(items):
+    return '<div class="faq">%s</div>' % ''.join('<details class="faq-item"><summary>%s<span aria-hidden="true">+</span></summary><div class="faq-a"><p>%s</p></div></details>' % (esc(q), esc(a)) for q, a in items)
+def faq_ld(items): return {'@type': 'FAQPage', '@id': DOMAIN + '/faq/#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+def cta_band(h='Planning a wall or facade?', t='Tell us the space and size. We will suggest the right product and send a quote.'):
+    return '<section class="cta-band"><div class="container cta-inner"><div><h2>%s</h2><p>%s</p></div><a class="btn btn-light" href="/contact/">Request a quote</a></div></section>' % (esc(h), esc(t))
+def phead(h1, lede): return '<section class="page-head"><div class="container"><h1>%s</h1><p class="lede">%s</p></div></section>' % (esc(h1), esc(lede))
+
+# ---------------------------------------------------------------- HOME
+feat_ids = ['seamless-rf-01', 'pastel-butterfly-blue', 'wpc-rawe-01', 'moulding-full-round', 'seamless-rf-22', 'pastel-mint-green']
+feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
+tiles = ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS)
+home = '''<section id="top" class="hero"><div class="container hero-grid"><div class="hero-copy">
+<p class="kicker">Salem, Tamil Nadu</p><h1>Premium PVC &amp; WPC wall solutions for homes and facades.</h1>
+<p class="lede">Seamless wall panels, pastel fluted panels, WPC exterior louvres and decorative mouldings. Waterproof, termite-resistant and quick to install, supplied to homeowners, architects, contractors and dealers.</p>
+<div class="hero-cta"><a class="btn btn-primary" href="/products/">Explore products</a><a class="btn btn-outline" href="/contact/">Request a quote</a>
+<a class="icon-btn wa lg" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a></div>
+<dl class="facts"><div><dt>100%%</dt><dd>Waterproof panels</dd></div><div><dt>Termite</dt><dd>and fire resistant</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div></dl></div>
+<div class="hero-media">%s%s%s</div></div></section>
+<section class="tight"><div class="container"><div class="section-head"><h2>Shop by collection</h2><p class="lede">Four product families, each available in multiple designs and sizes.</p></div><div class="tiles">%s</div></div></section>
+<section><div class="container"><div class="section-head"><h2>Featured products</h2><p class="lede">A selection from the range. Open any product for photos, sizes and details.</p></div>
+<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
+<section class="dark"><div class="container why-grid"><div><h2>Materials made for Indian homes</h2><p class="lede">PVC, UPVC and WPC resist moisture, termites and fading, so walls and facades keep their finish with almost no upkeep. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
+<ul class="why-list"><li><h3>Durable</h3><p>Waterproof, termite-resistant and fire-retardant boards that last for years.</p></li><li><h3>Retail and trade</h3><p>One room or a complete project. Homeowners, contractors, architects and dealers are all welcome.</p></li>
+<li><h3>Simple to fit</h3><p>Lightweight panels with site measurement and installation support from our team.</p></li><li><h3>Local team</h3><p>Based in Dadagapatty, serving Salem and nearby districts.</p></li></ul></div></section>
+<section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
+<section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
+<ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li><li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
+<div class="form-card">%s</div></div></section>
+<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
+    esc(WA_DEFAULT), SVG_WA,
+    imgtag('assets/images/gallery/seamless-livingroom.jpg', 'Living room finished with seamless PVC wall panels', 'm1', lazy=False),
+    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False),
+    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False),
+    tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
+page('/', 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem',
+     'Seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings in Salem, Tamil Nadu. For homes, architects, contractors and dealers.',
+     home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
+     ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
+
+# ---------------------------------------------------------------- PRODUCTS INDEX
+sections = ''
+for c in CATS:
+    ps = [p for p in PRODUCTS if p['category'] == c['key']]
+    sections += '<section class="prod-sec" id="%s"><div class="container"><div class="sec-title"><h2><a href="/products/%s/">%s</a></h2><a class="link-more" href="/products/%s/">View collection</a></div><div class="product-grid">%s</div></div></section>' % (c['slug'], c['slug'], esc(c['name']), c['slug'], ''.join(pcard(p) for p in ps))
+page('/products/', 'PVC, UPVC & WPC Wall Panels and Mouldings | Skandha Interiors',
+     'Browse seamless PVC panels, pastel fluted panels, WPC exterior louvres and mouldings from Skandha Interiors, Salem. Photos, sizes and enquiry for every product.',
+     phead('Product range', 'Four collections of PVC, UPVC and WPC products for interior walls, ceilings and exterior facades. Open any product for photos and details.') + sections + cta_band(),
+     active='/products/', og='assets/og/products.jpg', og_alt='Room with pastel fluted wall panels — Skandha Interiors product range', trail=[('Home', '/'), ('Products', '/products/')],
+     ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/products/#page', 'url': DOMAIN + '/products/', 'name': 'Product range', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
+          'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': DOMAIN + p['path'], 'name': p['name']} for i, p in enumerate(PRODUCTS)]}}])
+
+# ---------------------------------------------------------------- CATEGORY PAGES
+for c in CATS:
+    ps = [p for p in PRODUCTS if p['category'] == c['key']]; path = '/products/%s/' % c['slug']
+    others = ''.join('<li><a href="/products/%s/">%s</a></li>' % (o['slug'], esc(o['name'])) for o in CATS if o is not c)
+    body = phead(c['h1'], c['intro']) + '<section class="prod-sec"><div class="container"><div class="product-grid">%s</div></div></section>' % ''.join(pcard(p) for p in ps)
+    body += '<section class="soft tight"><div class="container"><h2 class="h3like">Other collections</h2><ul class="inline-links">%s<li><a href="/products/">All products</a></li></ul></div></section>' % others + cta_band()
+    page(path, '%s | Skandha Interiors' % c['title'], c['desc'], body, active='/products/', og='assets/og/%s.jpg' % c['slug'], og_alt=c['alt'], trail=[('Home', '/'), ('Products', '/products/'), (c['name'], path)],
+         ld=[{'@type': 'CollectionPage', '@id': DOMAIN + path + '#page', 'url': DOMAIN + path, 'name': c['h1'], 'description': c['desc'], 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
+              'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': DOMAIN + p['path'], 'name': p['name']} for i, p in enumerate(ps)]}}])
+
+# ---------------------------------------------------------------- PRODUCT PAGES
+for p in PRODUCTS:
+    c = p['cat']; imgs = p['images']; n = len(imgs)
+    alts = ['%s — %s%s' % (p['name'], c['name'], '' if n == 1 else ' (photo %d of %d)' % (i + 1, n)) for i in range(n)]
+    w0, h0 = dims(imgs[0]); thumbs = ''
+    if n > 1:
+        thumbs = '<ul class="thumbs">%s</ul>' % ''.join('<li><a href="/%s" data-alt="%s" data-w="%d" data-h="%d"%s>%s</a></li>' % (
+            im, esc(alts[i]), dims(im)[0], dims(im)[1], ' aria-current="true"' if i == 0 else '', imgtag(im, 'Photo %d of %s' % (i + 1, p['name']), variant='thumb')) for i, im in enumerate(imgs))
+    gallery = '<div class="gallery" data-gallery><div class="gallery-main"><img src="/%s" alt="%s" width="%d" height="%d" fetchpriority="high"></div>%s%s</div>' % (
+        imgs[0], esc(alts[0]), w0, h0, thumbs, '<p class="gallery-count muted small" aria-live="polite">Photo 1 of %d</p>' % n if n > 1 else '')
+    specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in p['specs'])
+    feats = ''.join('<li>%s</li>' % esc(f) for f in p['features'])
+    rel = [q for q in PRODUCTS if q['category'] == p['category'] and q is not p][:3]
+    if len(rel) < 3: rel += [q for q in PRODUCTS if q['category'] != p['category']][:3 - len(rel)]
+    body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
+        '<table class="spec"><tbody>%s</tbody></table><ul class="chips">%s</ul>'
+        '<div class="p-actions"><a class="btn btn-wa" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Enquire now</span></a><a class="btn btn-outline" href="/contact/">Request a quote</a></div>'
+        '<p class="muted small">Price on request, shared after site measurement and quantity.</p></div></div></section>'
+        '<section class="soft"><div class="container"><div class="sec-title"><h2>You may also like</h2><a class="link-more" href="%s">All %s</a></div><div class="product-grid">%s</div></div></section>') % (
+        gallery, p['catpath'], esc(c['name']), esc(p['code']), esc(p['name']), esc(p['description']), specs, feats, esc(wa_url(wa_msg_for(p) + '\nMy requirement: ')), SVG_WA, p['catpath'], esc(c['name'].lower()), ''.join(pcard(q) for q in rel))
+    desc = '%s Size: %s. Price on request. Skandha Interiors, Salem.' % (p['summary'], p['size'])
+    if len(desc) > 160: desc = '%s Size: %s. Skandha Interiors, Salem.' % (p['summary'], p['size'])
+    if len(desc) > 160: desc = desc[:157].rsplit(' ', 1)[0] + '…'
+    title = '%s | %s | Skandha Interiors' % (p['name'], c['name'])
+    if len(title) > 66: title = '%s | Skandha Interiors' % p['name']
+    trail = [('Home', '/'), ('Products', '/products/'), (c['name'], p['catpath']), (p['name'], p['path'])]
+    prod_ld = {'@type': 'Product', '@id': DOMAIN + p['path'] + '#product', 'name': p['name'], 'description': p['description'], 'sku': p['code'], 'url': DOMAIN + p['path'],
+        'image': [DOMAIN + '/' + i for i in imgs], 'category': c['name'], 'material': p['material'], 'brand': {'@type': 'Brand', 'name': NAME},
+        'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p['specs']], 'manufacturer': {'@id': ORG_ID}}
+    page(p['path'], title, desc, body, active='/products/', og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
+
+# ---------------------------------------------------------------- ABOUT
+about = phead('About Skandha Interiors', 'A Salem supplier of PVC, UPVC and WPC interior and exterior products for homes and job sites.') + '''
+<section><div class="container about-grid"><div class="prose"><h2>Who we are</h2>
+<p>Skandha Interiors supplies PVC, UPVC and WPC products for interiors and exteriors from our store at %s. We work with homeowners planning a renovation, and with architects, interior designers, contractors and dealers who need dependable material for live projects.</p>
+<p>Our range covers seamless PVC wall panels, pastel fluted panels, WPC exterior louvre panels and decorative mouldings. Every product page lists its size, material and features so you know exactly what you are choosing.</p>
+<h2>How we help</h2>
+<p>Tell us the room or facade, the approximate area and the look you want. We suggest suitable products, confirm colours and sizes, and share a quote after the site is measured. We can supply the material only or arrange installation.</p>
+<p>Retail and trade enquiries are both welcome. For bulk or project orders, mention the quantity and timeline when you get in touch.</p>
+<p><a class="btn btn-primary" href="/products/">Explore products</a> <a class="btn btn-outline" href="/contact/">Contact us</a></p></div>
+<aside class="about-side">%s<dl class="facts stacked"><div><dt>Retail + trade</dt><dd>Homeowners to dealers</dd></div><div><dt>%s</dt><dd>Dadagapatty, Tamil Nadu</dd></div></dl></aside></div></section>''' % (
+    esc(ADDR_TEXT), imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior finished with WPC louvre panels', variant='card'), CFG['city']) + cta_band()
+page('/about/', 'About Skandha Interiors | PVC & WPC Supplier in Salem', 'Skandha Interiors supplies PVC, UPVC and WPC interior and exterior products to homeowners, architects, contractors and dealers from Dadagapatty, Salem.',
+     about, active='/about/', og='assets/og/about.jpg', og_alt='House exterior with WPC louvre panels — About Skandha Interiors', trail=[('Home', '/'), ('About', '/about/')],
+     ld=[{'@type': 'AboutPage', '@id': DOMAIN + '/about/#page', 'url': DOMAIN + '/about/', 'name': 'About Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
+
+# ---------------------------------------------------------------- FAQ
+page('/faq/', 'Questions & Answers | Skandha Interiors, Salem', 'Answers about PVC, UPVC and WPC panels: differences, sizes, outdoor use, installation, colours, pricing and areas served by Skandha Interiors in Salem.',
+     phead('Questions and answers', 'Quick answers about our products, sizes, installation and pricing.') + '<section><div class="container narrow">%s<p class="more">Still have a question? <a class="link-more" href="/contact/">Contact us</a></p></div></section>' % faq_html(FAQ) + cta_band(),
+     active='/faq/', og='assets/og/faq.jpg', og_alt='Room finished with decorative mouldings — questions and answers', trail=[('Home', '/'), ('Questions and answers', '/faq/')], ld=[faq_ld(FAQ)])
+
+# ---------------------------------------------------------------- CONTACT
+maps = 'https://www.google.com/maps/search/?api=1&query=' + quote('%s, %s, %s' % (NAME, CFG['street'], CFG['city']))
+contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send an enquiry and we will get back to you.') + '''
+<section><div class="container split"><div><h2>Store details</h2><ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li>
+<li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li><li><b>Hours</b><span>%s<br>%s</span></li></ul>
+<p class="muted">Follow our work</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
+page('/contact/', 'Contact Skandha Interiors | Dadagapatty, Salem', 'Call, visit or send an enquiry to Skandha Interiors, 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Open Monday to Sunday.',
+     contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
+     ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
+
+# ---------------------------------------------------------------- PRIVACY
+privacy = phead('Privacy policy', 'How Skandha Interiors handles the details you share with us. Last updated %s.' % datetime.date.fromisoformat(TODAY).strftime('%d %B %Y').lstrip('0')) + '''
+<section><div class="container narrow prose">
+<h2>What we collect</h2><p>When you use the enquiry form we receive the name, email address, phone number and message you type. We use these only to reply to your enquiry and to prepare a quote.</p>
+<h2>How the enquiry reaches us</h2><p>On this website the enquiry form opens a pre-filled chat message addressed to our business number. The message is sent only when you press Send in the messaging app, and that app's own terms and privacy policy apply to the chat. Calling us or visiting the store involves no website data at all.</p>
+<h2>Cookies and tracking</h2><p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>
+<h2>Sharing and retention</h2><p>We do not sell or rent your details. We share them only with people who help us serve your enquiry, such as installers, and only when needed. We keep enquiry details for as long as the enquiry or project is active, then delete them when they are no longer needed.</p>
+<h2>Your choices</h2><p>You can ask us to show, correct or delete the details we hold about you, or to stop contacting you, at any time by calling the numbers below or visiting the store.</p>
+<h2>Contact</h2><p>%s, %s<br>Phone: <a href="tel:%s">%s</a> · <a href="tel:%s">%s</a></p>
+</div></section>''' % (NAME, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'])
+page('/privacy/', 'Privacy Policy | Skandha Interiors', 'How Skandha Interiors collects, uses and protects the details you share through the enquiry form. No advertising cookies or trackers are used on this site.',
+     privacy, og='assets/og/home.jpg', og_alt='Skandha Interiors, Salem', trail=[('Home', '/'), ('Privacy policy', '/privacy/')], ig=False)
+
+# ---------------------------------------------------------------- 404
+nf = ('<section class="nf"><div class="container narrow"><p class="kicker">Error 404</p><h1>This page could not be found</h1>'
+      '<p class="lede">The link may be old or mistyped. Try one of these instead.</p><ul class="inline-links big">'
+      '<li><a class="btn btn-primary" href="/">Back to home</a></li><li><a class="btn btn-outline" href="/products/">Browse products</a></li><li><a class="btn btn-outline" href="/contact/">Contact us</a></li></ul>'
+      '<h2 class="h3like">Collections</h2><ul class="inline-links">%s</ul></div></section>') % ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], esc(c['name'])) for c in CATS)
+page('/404.html', 'Page not found | Skandha Interiors', 'The page you are looking for does not exist. Browse the Skandha Interiors product range or contact us.', nf, noindex=True, ig=False)
+
+# ---------------------------------------------------------------- sitemap / robots / llms / manifest
+urls = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, TODAY, '1.0' if p == '/' else ('0.8' if p.count('/') <= 2 else '0.6')) for u, p in SITEMAP)
+W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
+W('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n' % DOMAIN)
+llms = ['# %s' % NAME, '', '> Supplier of PVC, UPVC and WPC interior and exterior products in Salem, Tamil Nadu, India: seamless PVC wall panels, pastel fluted panels, WPC exterior louvre panels and decorative mouldings. Serves homeowners (retail) and architects, contractors and dealers (trade). Prices are on request.', '',
+         '## Key pages', '', '- [Home](%s/): overview of the business and featured products' % DOMAIN, '- [Products](%s/products/): all collections and products' % DOMAIN]
+llms += ['- [%s](%s/products/%s/): %s' % (c['name'], DOMAIN, c['slug'], c['desc']) for c in CATS]
+llms += ['- [About](%s/about/): who we are and how we work' % DOMAIN, '- [Questions and answers](%s/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing' % DOMAIN, '- [Contact](%s/contact/): address, phone numbers, opening hours, enquiry form' % DOMAIN, '', '## Products', '']
+llms += ['- [%s](%s%s): %s Size: %s.' % (p['name'], DOMAIN, p['path'], p['summary'], p['size']) for p in PRODUCTS]
+llms += ['', '## Business details', '', '- Address: %s' % ADDR_TEXT, '- Phone: %s, %s' % (CFG['phone1'], CFG['phone2']), '- Hours: %s; %s' % tuple(CFG['hours_text']), '- Service area: Salem and nearby districts', '']
+W('llms.txt', '\n'.join(llms))
+W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'description': 'PVC, UPVC and WPC interior and exterior products in Salem', 'start_url': '/', 'display': 'browser',
+    'background_color': '#FAF8F4', 'theme_color': '#0A1B4D', 'icons': [{'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n')
+
+# ---------------------------------------------------------------- JS bundle (no source maps)
+parts = ['window.SITE=%s;\n' % json.dumps({'wa': CFG['wa'], 'formMode': CFG['formMode']})]
+if CFG['formMode'] == 'server': parts.append(open(os.path.join(TOOLS, 'js-src', 'form-handler.js'), encoding='utf-8').read())
+parts.append(open(os.path.join(TOOLS, 'js-src', 'app.js'), encoding='utf-8').read())
+bundle_src = os.path.join(TOOLS, '_bundle.tmp.js'); open(bundle_src, 'w', encoding='utf-8').write('\n'.join(parts))
+out = os.path.join(ROOT, 'js', 'site.min.js'); os.makedirs(os.path.dirname(out), exist_ok=True)
+terser = os.environ.get('TERSER') or shutil.which('terser')
+try:
+    if not terser: raise FileNotFoundError
+    subprocess.run([terser, bundle_src, '-c', 'passes=2', '-m', '--comments', 'false', '-o', out], check=True)
+except Exception:
+    print('terser not found: writing unminified bundle (set TERSER=/path/to/terser to minify)', file=sys.stderr); shutil.copy(bundle_src, out)
+os.remove(bundle_src)
+print('built %d pages, %d bytes JS' % (len(SITEMAP) + 1, os.path.getsize(out)))
