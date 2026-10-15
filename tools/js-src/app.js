@@ -22,8 +22,11 @@
   /* ---------- mobile menu ---------- */
   var navBtn = $('nav-toggle'), nav = $('main-nav');
   if (navBtn && nav) {
-    navBtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); navBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-    nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); navBtn.setAttribute('aria-expanded', 'false'); } });
+    var setNav = function (o) { nav.classList.toggle('open', o); document.body.classList.toggle('nav-open', o); navBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    navBtn.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1020) setNav(false); });
   }
 
   /* ---------- Instagram follow pop-up ---------- */

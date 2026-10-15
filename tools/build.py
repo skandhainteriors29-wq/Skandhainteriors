@@ -133,26 +133,28 @@ def socials(extra=''):
 
 # ---------------------------------------------------------------- shared layout
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
-NAV = [('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+EMAIL = CFG.get('email', '').strip()
+EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
 ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
 def header(active):
     items = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in NAV)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
-        '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
+        '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
         '<nav id="main-nav" class="main-nav" aria-label="Main">%s</nav>'
         '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
         '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, socials())
 def footer():
     cl = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], c['name']) for c in CATS)
     return ('<footer class="site-footer"><div class="container footer-grid">'
-        '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
+        '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
         '<p class="foot-note">Interior and exterior PVC, UPVC and WPC products for homes, architects, contractors and dealers in Salem.</p></div>'
         '<div><h2 class="foot-h">Collections</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li></ul></div>'
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
-        '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></p>%s</div>'
+        '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
         '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu, India</span></div></footer>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
-        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], socials(), TODAY[:4], NAME, esc(WA_DEFAULT), SVG_WA)
+        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(WA_DEFAULT), SVG_WA)
 IGPOP = ('<div id="ig-pop" class="ig-pop" role="dialog" aria-modal="true" aria-labelledby="ig-title" hidden><div class="ig-box">'
     '<button id="ig-close" class="modal-close" type="button" aria-label="Close">×</button><h2 id="ig-title">Follow our work</h2>'
     '<p>See our latest installations and new panel designs.</p><a id="ig-follow" class="btn btn-ig btn-block" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Follow us</span></a>'
@@ -177,6 +179,7 @@ def business_ld():
     return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
         'description': 'Supplier of PVC, UPVC and WPC interior and exterior products — seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings — in Salem, Tamil Nadu.',
         'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
+        **({'email': EMAIL} if EMAIL else {}),
         'address': {'@type': 'PostalAddress', 'streetAddress': CFG['street'], 'addressLocality': CFG['city'], 'postalCode': CFG['postal'], 'addressRegion': CFG['region'], 'addressCountry': 'IN'},
         'areaServed': [{'@type': 'City', 'name': 'Salem'}, {'@type': 'AdministrativeArea', 'name': 'Salem district, Tamil Nadu'}],
         'contactPoint': [{'@type': 'ContactPoint', 'telephone': CFG['phone1_tel'], 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Tamil']},
@@ -270,7 +273,7 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <li><h3>Simple to fit</h3><p>Lightweight panels with site measurement and installation support from our team.</p></li><li><h3>Local team</h3><p>Based in Dadagapatty, serving Salem and nearby districts.</p></li></ul></div></section>
 <section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
 <section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
-<ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li><li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
+<ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
 <div class="form-card">%s</div></div></section>
 <section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
@@ -278,7 +281,7 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False),
     tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
-    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
 page('/', 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem',
      'Seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings in Salem, Tamil Nadu. For homes, architects, contractors and dealers.',
      home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
@@ -361,9 +364,9 @@ page('/faq/', 'Questions & Answers | Skandha Interiors, Salem', 'Answers about P
 maps = 'https://www.google.com/maps/search/?api=1&query=' + quote('%s, %s, %s' % (NAME, CFG['street'], CFG['city']))
 contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send an enquiry and we will get back to you.') + '''
 <section><div class="container split"><div><h2>Store details</h2><ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li>
-<li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li><li><b>Hours</b><span>%s<br>%s</span></li></ul>
+<li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul>
 <p class="muted">Follow our work</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
-    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
 page('/contact/', 'Contact Skandha Interiors | Dadagapatty, Salem', 'Call, visit or send an enquiry to Skandha Interiors, 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Open Monday to Sunday.',
      contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
