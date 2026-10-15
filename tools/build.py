@@ -444,6 +444,9 @@ print('built %d pages, %d bytes JS' % (len(SITEMAP) + 1, os.path.getsize(out)))
 # Pages are re-written with relative links and live in local-only/ (not published); css/js/assets are shared with the real site.
 def offline_copy():
     O = os.path.join(ROOT, 'local-only', 'offline-preview'); shutil.rmtree(O, ignore_errors=True)
+    for d in ('assets', 'css', 'js'): shutil.copytree(os.path.join(ROOT, d), os.path.join(O, d))     # self-contained: the folder can be zipped and shared
+    for f in os.listdir(ROOT):
+        if re.match(r'^[\w\-]+\.(png|ico|webmanifest)$', f): shutil.copy(os.path.join(ROOT, f), os.path.join(O, f))
     n = 0
     for dp, dn, fs in os.walk(ROOT):
         dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
@@ -451,8 +454,9 @@ def offline_copy():
             if not f.endswith('.html') or f == 'OPEN-WEBSITE.html': continue
             rel = os.path.relpath(dp, ROOT); depth = 0 if rel == '.' else rel.count(os.sep) + 1
             od = O if rel == '.' else os.path.join(O, rel); os.makedirs(od, exist_ok=True)
-            site = '../' * (depth + 2); pre = '../' * depth
+            site = pre = '../' * depth
             t = open(os.path.join(dp, f), encoding='utf-8').read()
+            t = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', t)   # CSP is for the hosted site; file:// pages do not need it
             t = t.replace('href="/"', 'href="%sindex.html"' % pre)
             def fix(m):
                 a, pth = m.group(1), m.group(2)
