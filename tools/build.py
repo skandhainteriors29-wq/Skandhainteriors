@@ -431,7 +431,7 @@ sec = [('Content-Security-Policy', csp(True)), ('Strict-Transport-Security', 'ma
 W('vercel.json', json.dumps({'trailingSlash': True, 'headers': [
     {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},
     {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
-    {'source': '/(css|js)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}]}, indent=2) + '\n')
+    {'source': '/(css|js)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}]}, indent=2) + '\n')
 
 # ---------------------------------------------------------------- JS bundle (no source maps)
 parts = ['window.SITE=%s;\n' % json.dumps({'wa': CFG['wa'], 'formMode': CFG['formMode']})]
@@ -447,6 +447,19 @@ except Exception:
     print('terser not found: writing unminified bundle (set TERSER=/path/to/terser to minify)', file=sys.stderr); shutil.copy(bundle_src, out)
 os.remove(bundle_src)
 print('built %d pages, %d bytes JS' % (len(SITEMAP) + 1, os.path.getsize(out)))
+
+# ---------------------------------------------------------------- cache busting: /css/styles.css?v=<hash> so phones never keep an old stylesheet
+import hashlib
+def _h(rel): return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
+_V = {'/css/styles.css': _h('css/styles.css'), '/js/site.min.js': _h('js/site.min.js')}
+if GA: _V['/js/ga-init.js'] = _h('js/ga-init.js')
+for _dp, _dn, _fs in os.walk(ROOT):
+    _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
+    for _f in _fs:
+        if _f.endswith('.html'):
+            _p = os.path.join(_dp, _f); _t = open(_p, encoding='utf-8').read()
+            for _u, _v in _V.items(): _t = _t.replace('"%s"' % _u, '"%s?v=%s"' % (_u, _v))
+            open(_p, 'w', encoding='utf-8', newline='\n').write(_t)
 
 # ---------------------------------------------------------------- offline copy: double-click OPEN-WEBSITE.html to browse without a server
 # Pages are re-written with relative links and live in local-only/ (not published); css/js/assets are shared with the real site.
