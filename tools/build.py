@@ -439,3 +439,29 @@ except Exception:
     print('terser not found: writing unminified bundle (set TERSER=/path/to/terser to minify)', file=sys.stderr); shutil.copy(bundle_src, out)
 os.remove(bundle_src)
 print('built %d pages, %d bytes JS' % (len(SITEMAP) + 1, os.path.getsize(out)))
+
+# ---------------------------------------------------------------- offline copy: double-click OPEN-WEBSITE.html to browse without a server
+# Pages are re-written with relative links and live in local-only/ (not published); css/js/assets are shared with the real site.
+def offline_copy():
+    O = os.path.join(ROOT, 'local-only', 'offline-preview'); shutil.rmtree(O, ignore_errors=True)
+    n = 0
+    for dp, dn, fs in os.walk(ROOT):
+        dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
+        for f in fs:
+            if not f.endswith('.html') or f == 'OPEN-WEBSITE.html': continue
+            rel = os.path.relpath(dp, ROOT); depth = 0 if rel == '.' else rel.count(os.sep) + 1
+            od = O if rel == '.' else os.path.join(O, rel); os.makedirs(od, exist_ok=True)
+            site = '../' * (depth + 2); pre = '../' * depth
+            t = open(os.path.join(dp, f), encoding='utf-8').read()
+            t = t.replace('href="/"', 'href="%sindex.html"' % pre)
+            def fix(m):
+                a, pth = m.group(1), m.group(2)
+                if pth.startswith(('assets/', 'css/', 'js/')) or re.match(r'^[\w\-]+\.(png|ico|webmanifest)$', pth): return '%s="%s%s"' % (a, site, pth)
+                return '%s="%s%s"' % (a, pre, pth)
+            t = re.sub(r'(href|src)="/(?!/)([^"]*)"', fix, t)
+            t = re.sub(r'href="((?:\.\./)*(?:[\w\-]+/)+)"', lambda m: 'href="' + m.group(1) + 'index.html"', t)
+            t = t.replace('href="404.html"', 'href="%s404.html"' % pre)
+            open(os.path.join(od, f), 'w', encoding='utf-8', newline='\n').write(t); n += 1
+    W('OPEN-WEBSITE.html', '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=local-only/offline-preview/index.html"><title>Skandha Interiors</title></head><body><p><a href="local-only/offline-preview/index.html">Open the Skandha Interiors website</a></p></body></html>\n')
+    return n
+print('offline copy: %d pages (double-click OPEN-WEBSITE.html)' % offline_copy())
