@@ -3,3 +3,6 @@ data/leads.json
 .env
 *.log
 tools/_bundle.tmp.js
+
+# local-only helpers are not part of the public site
+local-only/
