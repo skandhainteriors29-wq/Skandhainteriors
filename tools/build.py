@@ -25,7 +25,7 @@ CATS = [
       title='Seamless PVC Wall Panels in Salem', h1='Seamless PVC wall panels',
       desc='Seamless PVC wall panels for interior walls and ceilings in Salem, Tamil Nadu. Browse RF designs, sizes and photos, then enquire for a quote.',
       intro='Seamless PVC panels give interior walls and ceilings a clean, joint-free finish. Each board is 12 inches wide and 10 ft long with three panels attached, so a wall goes up quickly. Browse the RF designs below and open any product for photos and details.',
-      hero='assets/images/gallery/seamless-bedroom.jpg', alt='Bedroom wall finished with seamless PVC panels'),
+      hero='assets/images/gallery/seamless-bedroom-clean.jpg', og='assets/images/gallery/hero-living-room.jpg', alt='Bedroom wall finished with seamless wood-finish PVC panels'),
  dict(key='pastel', slug='pastel-panels', name='Pastel Panels', short='Fluted feature walls',
       title='Pastel Fluted Wall Panels in Salem', h1='Pastel fluted wall panels',
       desc='Pastel fluted PVC wall panels in soft white, ivory, mint green, butterfly blue and slate grey. View sizes and photos, then enquire in Salem.',
@@ -35,7 +35,7 @@ CATS = [
       title='WPC Exterior Louvre Panels in Salem', h1='WPC exterior louvre panels',
       desc='WPC exterior louvre panels (RAWE series) for facades, elevations and outdoor feature walls. Termite and water resistant. Enquire in Salem.',
       intro='The RAWE series of WPC (wood plastic composite) louvre panels is made for facades, elevations, pergolas and outdoor feature walls. Panels are 8 inches wide and 9.5 ft long and come in four tones.',
-      hero='assets/images/gallery/wpc-exterior-house.jpg', alt='House exterior with WPC louvre panels'),
+      hero='assets/images/gallery/wpc-all-colours.jpg', og='assets/images/gallery/wpc-exterior-house.jpg', alt='WPC louvre panels in four colours'),
  dict(key='moulding', slug='mouldings', name='Mouldings', short='Round and half-round profiles',
       title='Decorative PVC Mouldings in Salem', h1='Decorative mouldings',
       desc='Full round and half round decorative mouldings in several widths, supplied in 8 ft lengths. See profiles and sizes, then enquire in Salem.',
@@ -62,7 +62,7 @@ def make_variant(src_rel, folder, width, q):
         im.save(op, 'JPEG', quality=q, optimize=True, progressive=True)
     return out
 VARS = {}
-all_src = set(i for p in PRODUCTS for i in p['images']) | set(c['hero'] for c in CATS)
+all_src = set(i for p in PRODUCTS for i in p['images']) | set(c['hero'] for c in CATS) | {'assets/images/gallery/hero-living-room.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
 def imgtag(rel, alt, cls='', lazy=True, variant=None):
@@ -109,12 +109,12 @@ def og_product(out, src, title, sub):
     lines.append(cur)
     for i, l in enumerate(lines[:4]): d.text((760, 220 + i * 54), l, font=font(SERIF, 40), fill='#FFFFFF')
     d.text((760, 540), sub, font=font(SANS, 22), fill='#B8C7EA'); save_og(c, out)
-og_cover('assets/og/home.jpg', 'assets/images/gallery/seamless-livingroom.jpg', NAME, 'PVC · UPVC · WPC  |  Salem, Tamil Nadu', 0.35)
+og_cover('assets/og/home.jpg', 'assets/images/gallery/hero-living-room.jpg', NAME, 'PVC · UPVC · WPC  |  Salem, Tamil Nadu', 0.35)
 og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Panels, louvres and mouldings', 0.4)
 og_cover('assets/og/about.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'About ' + NAME, 'Salem, Tamil Nadu', 0.4)
-og_cover('assets/og/contact.jpg', 'assets/images/gallery/seamless-bedroom.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
+og_cover('assets/og/contact.jpg', 'assets/images/gallery/pastel-room.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
 og_cover('assets/og/faq.jpg', 'assets/images/gallery/moulding-room.jpg', 'Questions and answers', NAME, 0.3)
-for c in CATS: og_cover('assets/og/%s.jpg' % c['slug'], c['hero'], c['name'], NAME + '  |  Salem', 0.4)
+for c in CATS: og_cover('assets/og/%s.jpg' % c['slug'], c.get('og', c['hero']), c['name'], NAME + '  |  Salem', 0.4)
 for p in PRODUCTS: og_product('assets/og/%s.jpg' % p['slug'], p['images'][0], p['name'], p['cat']['name'])
 
 # ---------------------------------------------------------------- icons (inline SVG, no external files)
@@ -285,7 +285,7 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 <section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/gallery/seamless-livingroom.jpg', 'Living room finished with seamless PVC wall panels', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-living-room.jpg', 'Living room TV wall finished with seamless wood-finish PVC panels', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
@@ -424,6 +424,14 @@ def patch(rel, pattern, repl):
 patch('_headers', r"(Content-Security-Policy: )[^\n]*", lambda m: m.group(1) + csp(True))
 patch('.htaccess', r'(Header always set Content-Security-Policy ")[^"]*(")', lambda m: m.group(1) + csp(True) + m.group(2))
 patch('server/server.js', r"('Content-Security-Policy': \")[^\"]*(\")", lambda m: m.group(1) + csp(True) + m.group(2))
+
+# Vercel does not read _headers or .htaccess, so write the same headers in vercel.json
+sec = [('Content-Security-Policy', csp(True)), ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'DENY'),
+       ('Referrer-Policy', 'strict-origin-when-cross-origin'), ('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'), ('Cross-Origin-Opener-Policy', 'same-origin')]
+W('vercel.json', json.dumps({'trailingSlash': True, 'headers': [
+    {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},
+    {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
+    {'source': '/(css|js)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}]}, indent=2) + '\n')
 
 # ---------------------------------------------------------------- JS bundle (no source maps)
 parts = ['window.SITE=%s;\n' % json.dumps({'wa': CFG['wa'], 'formMode': CFG['formMode']})]
