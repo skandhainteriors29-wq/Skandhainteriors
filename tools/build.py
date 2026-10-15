@@ -132,7 +132,14 @@ def socials(extra=''):
     out.append('</div>'); return ''.join(out)
 
 # ---------------------------------------------------------------- shared layout
-CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+GA = CFG.get('ga_id', '').strip()   # optional Google Analytics 4 measurement ID, e.g. G-ABCDE12345 (empty = analytics off)
+if GA and not re.fullmatch(r'G-[A-Z0-9]{6,12}', GA): sys.exit('ga_id must look like G-XXXXXXXXXX')
+def csp(headers=False):
+    sc = "'self'" + (' https://www.googletagmanager.com' if GA else '')
+    im = "'self' data:" + (' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com' if GA else '')
+    cn = "'self'" + (' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' if GA else '')
+    return "default-src 'self'; script-src %s; style-src 'self'; img-src %s; connect-src %s; object-src 'none'; base-uri 'self'; form-action 'self'%s" % (sc, im, cn, "; frame-ancestors 'none'" if headers else '')
+CSP = csp()
 NAV = [('/', 'Home'), ('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
 EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
@@ -191,6 +198,7 @@ def business_ld():
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Products', 'itemListElement': [{'@type': 'OfferCatalog', 'name': c['name'], 'url': DOMAIN + '/products/%s/' % c['slug']} for c in CATS]}}
 WEBSITE_LD = {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': NAME, 'inLanguage': 'en-IN', 'publisher': {'@id': ORG_ID}}
 
+ANALYTICS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n<script src="/js/ga-init.js"></script>\n' % GA) if GA else ''
 SITEMAP = []
 def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='', ld=None, noindex=False, trail=None, ig=True):
     canon = DOMAIN + path if path != '/404.html' else DOMAIN + '/'
@@ -215,7 +223,7 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
         '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:title" content="%s">' % esc(title), '<meta name="twitter:description" content="%s">' % esc(desc),
         '<meta name="twitter:image" content="%s/%s">' % (DOMAIN, og), '<meta name="twitter:image:alt" content="%s">' % esc(og_alt or title),
         '<link rel="stylesheet" href="/css/styles.css">', jsonld(objs), '</head>']
-    doc = '\n'.join(head) + '\n<body>\n' + header(active) + '\n' + (crumbs(trail) if trail and len(trail) > 1 else '') + '\n<main id="main">\n' + body + '\n</main>\n' + footer() + '\n' + (IGPOP if ig else '') + '\n<script src="/js/site.min.js" defer></script>\n</body>\n</html>\n'
+    doc = '\n'.join(head) + '\n<body>\n' + header(active) + '\n' + (crumbs(trail) if trail and len(trail) > 1 else '') + '\n<main id="main">\n' + body + '\n</main>\n' + footer() + '\n' + (IGPOP if ig else '') + '\n' + ANALYTICS + '<script src="/js/site.min.js" defer></script>\n</body>\n</html>\n'
     rel = '404.html' if path == '/404.html' else (path.strip('/') + '/index.html' if path != '/' else 'index.html')
     W(rel, doc)
     if not noindex: SITEMAP.append((canon, path))
@@ -277,9 +285,9 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 <section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/gallery/seamless-livingroom.jpg', 'Living room finished with seamless PVC wall panels', 'm1', lazy=False),
-    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False),
-    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False),
+    imgtag('assets/images/gallery/seamless-livingroom.jpg', 'Living room finished with seamless PVC wall panels', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
 page('/', 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem',
@@ -372,15 +380,16 @@ page('/contact/', 'Contact Skandha Interiors | Dadagapatty, Salem', 'Call, visit
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- PRIVACY
+COOKIES_P = ('<p>This website uses Google Analytics to count visits and see which pages are useful. It sets cookies and sends anonymous usage data (pages viewed, approximate location, device type) to Google. It does not collect your name or phone number this way, and it does not use advertising cookies. You can block analytics cookies in your browser settings or with a browser add-on. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>' if GA else '<p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>')
 privacy = phead('Privacy policy', 'How Skandha Interiors handles the details you share with us. Last updated %s.' % datetime.date.fromisoformat(TODAY).strftime('%d %B %Y').lstrip('0')) + '''
 <section><div class="container narrow prose">
 <h2>What we collect</h2><p>When you use the enquiry form we receive the name, email address, phone number and message you type. We use these only to reply to your enquiry and to prepare a quote.</p>
 <h2>How the enquiry reaches us</h2><p>On this website the enquiry form opens a pre-filled chat message addressed to our business number. The message is sent only when you press Send in the messaging app, and that app's own terms and privacy policy apply to the chat. Calling us or visiting the store involves no website data at all.</p>
-<h2>Cookies and tracking</h2><p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>
+<h2>Cookies and tracking</h2>%s
 <h2>Sharing and retention</h2><p>We do not sell or rent your details. We share them only with people who help us serve your enquiry, such as installers, and only when needed. We keep enquiry details for as long as the enquiry or project is active, then delete them when they are no longer needed.</p>
 <h2>Your choices</h2><p>You can ask us to show, correct or delete the details we hold about you, or to stop contacting you, at any time by calling the numbers below or visiting the store.</p>
 <h2>Contact</h2><p>%s, %s<br>Phone: <a href="tel:%s">%s</a> · <a href="tel:%s">%s</a></p>
-</div></section>''' % (NAME, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'])
+</div></section>''' % (COOKIES_P, NAME, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'])
 page('/privacy/', 'Privacy Policy | Skandha Interiors', 'How Skandha Interiors collects, uses and protects the details you share through the enquiry form. No advertising cookies or trackers are used on this site.',
      privacy, og='assets/og/home.jpg', og_alt='Skandha Interiors, Salem', trail=[('Home', '/'), ('Privacy policy', '/privacy/')], ig=False)
 
@@ -404,6 +413,17 @@ llms += ['', '## Business details', '', '- Address: %s' % ADDR_TEXT, '- Phone: %
 W('llms.txt', '\n'.join(llms))
 W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'description': 'PVC, UPVC and WPC interior and exterior products in Salem', 'start_url': '/', 'display': 'browser',
     'background_color': '#FAF8F4', 'theme_color': '#0A1B4D', 'icons': [{'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n')
+
+# ---------------------------------------------------------------- analytics init, security header files (all share one CSP)
+if GA: W('js/ga-init.js', "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','%s',{anonymize_ip:true});\n" % GA)
+elif os.path.exists(os.path.join(ROOT, 'js', 'ga-init.js')): os.remove(os.path.join(ROOT, 'js', 'ga-init.js'))
+def patch(rel, pattern, repl):
+    pth = os.path.join(ROOT, rel); t = open(pth, encoding='utf-8').read(); t2 = re.sub(pattern, lambda m: repl(m), t, count=1)
+    if t2 == t and not re.search(pattern, t): print('WARN: pattern not found in', rel, file=sys.stderr)
+    open(pth, 'w', encoding='utf-8', newline='\n').write(t2)
+patch('_headers', r"(Content-Security-Policy: )[^\n]*", lambda m: m.group(1) + csp(True))
+patch('.htaccess', r'(Header always set Content-Security-Policy ")[^"]*(")', lambda m: m.group(1) + csp(True) + m.group(2))
+patch('server/server.js', r"('Content-Security-Policy': \")[^\"]*(\")", lambda m: m.group(1) + csp(True) + m.group(2))
 
 # ---------------------------------------------------------------- JS bundle (no source maps)
 parts = ['window.SITE=%s;\n' % json.dumps({'wa': CFG['wa'], 'formMode': CFG['formMode']})]
