@@ -22,11 +22,22 @@
   /* ---------- mobile menu ---------- */
   var navBtn = $('nav-toggle'), nav = $('main-nav');
   if (navBtn && nav) {
-    var setNav = function (o) { nav.classList.toggle('open', o); document.body.classList.toggle('nav-open', o); navBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    var openY = 0;
+    var setNav = function (o) {
+      if (o) openY = window.pageYOffset || 0;
+      nav.classList.toggle('open', o); navBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
     navBtn.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
     window.addEventListener('resize', function () { if (window.innerWidth > 1020) setNav(false); });
+    /* close the menu as soon as the page is scrolled */
+    window.addEventListener('scroll', function () { if (nav.classList.contains('open') && Math.abs((window.pageYOffset || 0) - openY) > 8) setNav(false); }, { passive: true });
+    /* a swipe on the menu closes it too, unless the list itself is long enough to need scrolling */
+    var ty = null;
+    nav.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    nav.addEventListener('touchmove', function (e) { if (ty !== null && Math.abs(e.touches[0].clientY - ty) > 24 && nav.scrollHeight <= nav.clientHeight + 1) { setNav(false); ty = null; } }, { passive: true });
+    nav.addEventListener('wheel', function () { if (nav.scrollHeight <= nav.clientHeight + 1) setNav(false); }, { passive: true });
   }
 
   /* ---------- Instagram follow pop-up ---------- */

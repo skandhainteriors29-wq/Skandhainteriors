@@ -3,7 +3,7 @@
 :root{--navy:#0A1B4D;--navy2:#071238;--blue:#1B6FE0;--blue-d:#1558B8;--paper:#FAF8F4;--stone:#F1EEE7;--ink:#161B26;--muted:#5B6270;--line:#E3DFD6;--wa:#25D366;--wa-d:#1DA851;--ig:#C13584;--fb:#1877F2;--err:#B3261E;--ok:#1F7A4D;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--r:6px;--sh:0 12px 32px rgba(10,27,77,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
-body{-webkit-text-size-adjust:100%;margin:0;overflow-x:hidden;max-width:100vw;overflow-wrap:break-word;font-family:var(--body);color:var(--ink);line-height:1.65;background:var(--paper);-webkit-font-smoothing:antialiased}
+body{-webkit-text-size-adjust:100%;margin:0;overflow-x:clip;overflow-wrap:break-word;font-family:var(--body);color:var(--ink);line-height:1.65;background:var(--paper);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;color:var(--navy);letter-spacing:-.01em}
 h1{font-size:clamp(36px,5vw,62px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px}
@@ -135,7 +135,6 @@ body.lock{overflow:hidden}
 img,svg,video,table{max-width:100%}
 .hero-grid>*,.split>*,.about-grid>*,.why-grid>*,.product-grid-page>*,.footer-grid>*,.cta-inner>*,.tiles>*,.product-grid>*,.steps>*{min-width:0}
 .thumbs{max-width:100%}.contact-list span{overflow-wrap:anywhere;min-width:0}.btn{max-width:100%;text-align:center}
-body.nav-open{overflow:hidden}
 .faq-item summary{min-height:48px}
 @media(max-width:640px){
   .hero-cta .icon-btn.wa{display:none}
