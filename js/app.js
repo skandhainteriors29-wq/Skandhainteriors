@@ -10,24 +10,42 @@
   }
   function safeUrl(u) { return /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) ? u : ''; }
   function waLink(msg) { return 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent(msg); }
+  /* Inline SVG icons (built with createElementNS — no external files, CSP-safe). */
+  var NS = 'http://www.w3.org/2000/svg';
+  var ICONS = {
+    instagram: { stroke: true, shapes: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 5 }], ['circle', { cx: 12, cy: 12, r: 4 }], ['circle', { cx: 17.4, cy: 6.6, r: .6 }]] },
+    facebook: { fill: true, shapes: [['path', { d: 'M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z' }]] },
+    whatsapp: { fill: true, shapes: [['path', { d: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.52.146-.181.194-.301.297-.497.1-.21.05-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.483.709.3 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' }]] }
+  };
+  function icon(name) {
+    var d = ICONS[name], svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); svg.setAttribute('class', 'ico');
+    if (d.stroke) { svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.8'); }
+    else svg.setAttribute('fill', 'currentColor');
+    d.shapes.forEach(function (sh) { var n = document.createElementNS(NS, sh[0]); Object.keys(sh[1]).forEach(function (k) { n.setAttribute(k, sh[1][k]); }); if (d.stroke && sh[1].r === .6) { n.setAttribute('fill', 'currentColor'); } svg.appendChild(n); });
+    return svg;
+  }
   function localPath(p) { return /^assets\/[\w\-\/]+\.(jpg|jpeg|png|webp)$/.test(p) ? p : ''; }
 
   /* ---------- WhatsApp buttons (persistent + inline) ---------- */
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     a.setAttribute('href', waLink('Hi Skandha Interiors, I would like to enquire about your products.'));
+    if (a.hasAttribute('data-icon')) a.insertBefore(icon('whatsapp'), a.firstChild);
   });
 
   /* ---------- social links + Instagram pop-up ---------- */
   var igUrl = safeUrl(S.social && S.social.instagram), fbUrl = safeUrl(S.social && S.social.facebook);
   document.querySelectorAll('[data-social]').forEach(function (box) {
-    if (igUrl) { var ig = el('a', { class: 'soc soc-ig', href: igUrl, 'data-ig': '1', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Skandha Interiors on Instagram' }, 'Instagram'); box.appendChild(ig); }
-    if (fbUrl) box.appendChild(el('a', { class: 'soc soc-fb', href: fbUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Skandha Interiors on Facebook' }, 'Facebook'));
+    var a;
+    if (igUrl) { a = el('a', { class: 'soc soc-ig', href: igUrl, 'data-ig': '1', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Skandha Interiors on Instagram', title: 'Instagram' }); a.appendChild(icon('instagram')); box.appendChild(a); }
+    if (fbUrl) { a = el('a', { class: 'soc soc-fb', href: fbUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Skandha Interiors on Facebook', title: 'Facebook' }); a.appendChild(icon('facebook')); box.appendChild(a); }
+    a = el('a', { class: 'soc soc-wa', href: waLink('Hi Skandha Interiors, I would like to enquire about your products.'), target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Chat with Skandha Interiors on WhatsApp', title: 'WhatsApp' }); a.appendChild(icon('whatsapp')); box.appendChild(a);
   });
   var igPop = $('ig-pop'), lastFocus = null;
   function openLayer(layer, focusEl) { lastFocus = document.activeElement; layer.hidden = false; document.body.classList.add('lock'); (focusEl || layer.querySelector('button')).focus(); }
   function closeLayer(layer) { layer.hidden = true; document.body.classList.remove('lock'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   if (igUrl) {
-    $('ig-follow').setAttribute('href', igUrl);
+    $('ig-follow').setAttribute('href', igUrl); $('ig-follow').insertBefore(icon('instagram'), $('ig-follow').firstChild);
     document.querySelectorAll('a[data-ig]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openLayer(igPop, $('ig-follow')); }); });
     $('ig-close').addEventListener('click', function () { closeLayer(igPop); });
     $('ig-later').addEventListener('click', function () { closeLayer(igPop); });
@@ -64,8 +82,8 @@
       body.appendChild(el('h3', null, p.name));
       body.appendChild(el('p', null, p.summary));
       var acts = el('div', { class: 'pactions' });
-      var v = el('button', { class: 'btn btn-outline btn-sm', type: 'button' }, 'View photos'); v.addEventListener('click', function () { openProduct(p); });
-      var w = el('a', { class: 'btn btn-wa btn-sm', href: waLink('Hi Skandha Interiors, I would like to enquire about: ' + p.name + ' (' + p.code + ', ' + p.size + ').'), target: '_blank', rel: 'noopener noreferrer' }, 'Enquire');
+      var v = el('button', { class: 'link-more', type: 'button' }, 'View details'); v.addEventListener('click', function () { openProduct(p); });
+      var w = el('a', { class: 'icon-btn wa', href: waLink('Hi Skandha Interiors, I would like to enquire about: ' + p.name + ' (' + p.code + ', ' + p.size + ').'), target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Enquire about ' + p.name + ' on WhatsApp', title: 'Enquire on WhatsApp' }); w.appendChild(icon('whatsapp'));
       acts.appendChild(v); acts.appendChild(w);
       body.appendChild(acts); card.appendChild(imgBtn); card.appendChild(body); grid.appendChild(card);
     });
@@ -91,6 +109,7 @@
     var th = $('m-thumbs'); th.textContent = '';
     p.images.forEach(function (src, n) { var b = el('button', { type: 'button', 'aria-label': 'Show photo ' + (n + 1) }); b.appendChild(el('img', { src: localPath(src), alt: '', loading: 'lazy', width: '64', height: '64' })); b.addEventListener('click', function () { show(n); }); th.appendChild(b); });
     $('m-wa').setAttribute('href', waLink('Hi Skandha Interiors, I would like to enquire about: ' + p.name + ' (' + p.code + ', ' + p.size + ').\nMy requirement: '));
+    var mw = $('m-wa'); if (!mw.querySelector('svg')) mw.insertBefore(icon('whatsapp'), mw.firstChild);
     show(0); openLayer(modal, $('m-close'));
   }
   $('m-close').addEventListener('click', function () { closeLayer(modal); });
