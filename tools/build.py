@@ -148,9 +148,9 @@ def header(active):
     items = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in NAV)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
         '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
-        '<nav id="main-nav" class="main-nav" aria-label="Main">%s</nav>'
+        '<nav id="main-nav" class="main-nav" aria-label="Main">%s<div class="nav-extra"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="nav-call" href="tel:%s">Call %s</a>%s</div></nav>'
         '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
-        '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, socials())
+        '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, CFG['phone1_tel'], CFG['phone1'], socials(), socials())
 def footer():
     cl = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], c['name']) for c in CATS)
     return ('<footer class="site-footer"><div class="container footer-grid">'
