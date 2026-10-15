@@ -139,6 +139,7 @@ img,svg,video,table{max-width:100%}
 body.nav-open{overflow:hidden}
 .faq-item summary{min-height:48px}
 @media(max-width:640px){
+  .hero-cta .icon-btn.wa{display:none}
   h1{font-size:clamp(30px,9vw,40px)}h2{font-size:clamp(25px,7vw,32px)}
   .hero{padding:28px 0 44px}.hero-media{height:340px;gap:10px}.hero-cta .btn{flex:1 1 auto}
   .facts{gap:20px}.page-head{padding:40px 0 16px}.product-page{padding:28px 0 48px}.form-card{padding:22px}
