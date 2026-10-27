@@ -12,6 +12,11 @@ TOOLS = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TOOLS
 CFG = json.load(open(os.path.join(TOOLS, 'site.config.json'), encoding='utf-8'))
 DATA = json.load(open(os.path.join(TOOLS, 'data', 'products.json'), encoding='utf-8'))
 PRODUCTS = DATA['products']
+for _p in PRODUCTS:   # schema: Product { id, name, colours[], slideImages[], description?, price? }  (no prices are shown on the site)
+    _p['images'] = _p.get('slideImages') or _p['images']
+    _p['colours'] = _p.get('colours') or []
+    if not _p.get('code'):
+        _n = len(_p['colours']); _p['code'] = '%d colours' % _n if _n > 1 else (_p['colours'][0] if _n == 1 else _p['material'])
 DOMAIN = CFG['domain'].rstrip('/'); NAME = CFG['name']; TODAY = datetime.date.today().isoformat()
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -29,7 +34,7 @@ CATS = [
  dict(key='pastel', slug='pastel-panels', name='Pastel Panels', short='Fluted feature walls',
       title='Pastel Fluted Wall Panels in Salem', h1='Pastel fluted wall panels',
       desc='Pastel fluted PVC wall panels in soft white, ivory, mint green, butterfly blue and slate grey. View sizes and photos, then enquire in Salem.',
-      intro='Pastel panels bring a soft, fluted texture to feature walls and living spaces. Choose from five colours in a 6 inch × 9.5 ft panel, and open any colour for photos and details.',
+      intro='Pastel panels bring a soft, fluted texture to feature walls and living spaces. One 6 inch × 9.5 ft panel in five soft colours. Open the product to see every colour and photo.',
       hero='assets/images/gallery/pastel-room.jpg', alt='Living room with pastel fluted wall panels'),
  dict(key='wpc-exterior', slug='wpc-exterior-panels', name='WPC Exterior', short='Louvres and cladding',
       title='WPC Exterior Louvre Panels in Salem', h1='WPC exterior louvre panels',
@@ -41,6 +46,34 @@ CATS = [
       desc='Full round and half round decorative mouldings in several widths, supplied in 8 ft lengths. See profiles and sizes, then enquire in Salem.',
       intro='Decorative mouldings finish edges, corners and panel joins. Choose full round or half round profiles, in several widths, supplied in 8 ft lengths.',
       hero='assets/images/gallery/moulding-room.jpg', alt='Room finished with decorative mouldings'),
+ dict(key='louvers', slug='ps-louvers', name='PS Louvers', short='Slatted feature walls', title='PS Louver Wall Panels in Salem', h1='PS louver wall panels',
+      desc='PS louver wall panels in 6, 10 and 4.75 inch widths with wood, metallic and coloured finishes. Water and termite proof. Enquire in Salem.',
+      intro='PS louver panels add a slatted, sculptural finish to feature walls, TV walls and partitions. Choose from coloured 6 inch louvers, wide 10 inch louvers, parametric profiles and a classic wood-tone collection. All are water proof and quick to install.',
+      hero='assets/images/products/louver-wide-10in-4.jpg', alt='Living room wall finished with wide wood-finish PS louver panels'),
+ dict(key='ceiling', slug='ceiling-panels', name='Ceiling Panels', short='Soffit panels and ceiling tiles', title='Soffit Panels and Ceiling Tiles in Salem', h1='Ceiling panels and tiles',
+      desc='Wood-finish soffit ceiling panels with matching trims and decorative embossed ceiling tiles for homes and offices in Salem. Enquire for a quote.',
+      intro='Soffit panels give ceilings, porches and balconies a warm timber finish, and decorative embossed tiles turn a plain ceiling into a feature. Open any product for photos and details.',
+      hero='assets/images/products/soffit-ceiling-panel-2.jpg', alt='Office ceiling and wall finished with wood-finish soffit panels'),
+ dict(key='groove', slug='metal-groove-panels', name='Metal Groove Panels', short='Jointless wall panels', title='Metal Groove Wall Panels in Salem', h1='Metal groove wall panels',
+      desc='1 ft wide wall panels with engraved metal grooves for jointless interior walls, in 8 ft and 9.5 ft heights. Browse designs and enquire in Salem.',
+      intro='Extruded 1 ft wide panels with engraved metal grooves give interior walls a jointless, premium look and go up quickly. Choose a 9.5 ft or an 8 ft height and open any product for photos.',
+      hero='assets/images/products/groove-panel-8ft-4.jpg', alt='Living room wall finished with textured metal groove wall panels'),
+ dict(key='cladding', slug='exterior-cladding', name='Exterior Cladding', short='Louvers, boards and trims', title='Exterior Composite Cladding in Salem', h1='Exterior composite cladding',
+      desc='Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes for facades and soffits. Enquire in Salem.',
+      intro='Composite cladding gives facades, soffits and outdoor feature walls a natural timber look. Choose louvers in several slat styles, siding boards and matching L-profile trims.',
+      hero='assets/images/products/cladding-l-profile-4.jpg', alt='House corner finished with timber-look composite cladding'),
+ dict(key='flooring', slug='flooring-and-carpets', name='Flooring and Carpets', short='LVT planks and carpet rolls', title='LVT Flooring and Carpet Rolls in Salem', h1='Flooring and carpets',
+      desc='Wood-look luxury vinyl (LVT) plank flooring and wall-to-wall loop pile carpet rolls for homes and offices in Salem. Enquire for a quote.',
+      intro='Luxury vinyl planks give the look of natural wood with easy upkeep, and loop pile carpet rolls suit offices, hotels and homes. Open any product for photos and details.',
+      hero='assets/images/products/lvt-flooring-2.jpg', alt='Bedroom with wood-look luxury vinyl plank flooring'),
+ dict(key='garden', slug='turf-and-garden-mats', name='Turf and Garden Mats', short='Artificial grass and green walls', title='Artificial Turf and Vertical Garden Mats', h1='Artificial turf and vertical garden mats',
+      desc='Artificial grass turf and 1 m x 1 m vertical garden wall mats for lawns, terraces, balconies and green walls in Salem. Enquire for a quote.',
+      intro='Artificial turf gives a lush lawn with no watering or mowing, and vertical garden mats create a green wall without real plants. Open any product for photos and details.',
+      hero='assets/images/products/artificial-turf-6.jpg', alt='Green artificial turf lawn beside a garden path'),
+ dict(key='decor', slug='wall-decor', name='Wall Decor', short='Wallpaper, decorative and PU panels', title='Wallpaper and Decorative Wall Panels in Salem', h1='Wallpaper and decorative wall panels',
+      desc='Silk wallpaper, 2 x 2 ft decorative wall panels and lightweight PU stone-effect panels for feature walls in Salem. Enquire for a quote.',
+      intro='Feature wall finishes beyond the ordinary: silk wallpaper with gold highlights, embossed 2 × 2 ft decorative panels and lightweight PU stone-effect panels.',
+      hero='assets/images/products/decorative-wall-panel-2x2-2.jpg', alt='Armchair in front of a decorative embossed blue wall panel feature wall'),
 ]
 CAT = {c['key']: c for c in CATS}
 for p in PRODUCTS:
@@ -263,17 +296,17 @@ def cta_band(h='Planning a wall or facade?', t='Tell us the space and size. We w
 def phead(h1, lede): return '<section class="page-head"><div class="container"><h1>%s</h1><p class="lede">%s</p></div></section>' % (esc(h1), esc(lede))
 
 # ---------------------------------------------------------------- HOME
-feat_ids = ['seamless-rf-01', 'pastel-butterfly-blue', 'wpc-rawe-01', 'moulding-full-round', 'seamless-rf-22', 'pastel-mint-green']
+feat_ids = ['seamless-rf-01', 'pastel-fluted-panel', 'wpc-exterior-panel', 'louver-wide-10in', 'lvt-flooring', 'cladding-l-profile']
 feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
 tiles = ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS)
 home = '''<section id="top" class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="kicker">Salem, Tamil Nadu</p><h1>Premium PVC &amp; WPC wall solutions for homes and facades.</h1>
-<p class="lede">Seamless wall panels, pastel fluted panels, WPC exterior louvres and decorative mouldings. Waterproof, termite-resistant and quick to install, supplied to homeowners, architects, contractors and dealers.</p>
+<p class="lede">Seamless wall panels, PS louvers, WPC and composite cladding, ceiling panels, flooring, turf and decorative mouldings. Waterproof, termite-resistant and quick to install, supplied to homeowners, architects, contractors and dealers.</p>
 <div class="hero-cta"><a class="btn btn-primary" href="/products/">Explore products</a><a class="btn btn-outline" href="/contact/">Request a quote</a>
 <a class="icon-btn wa lg" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a></div>
 <dl class="facts"><div><dt>100%%</dt><dd>Waterproof panels</dd></div><div><dt>Termite</dt><dd>and fire resistant</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div></dl></div>
 <div class="hero-media">%s%s%s</div></div></section>
-<section class="tight"><div class="container"><div class="section-head"><h2>Shop by collection</h2><p class="lede">Four product families, each available in multiple designs and sizes.</p></div><div class="tiles">%s</div></div></section>
+<section class="tight"><div class="container"><div class="section-head"><h2>Shop by collection</h2><p class="lede">%d product families, each available in multiple designs, sizes and colours.</p></div><div class="tiles">%s</div></div></section>
 <section><div class="container"><div class="section-head"><h2>Featured products</h2><p class="lede">A selection from the range. Open any product for photos, sizes and details.</p></div>
 <div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
 <section class="dark"><div class="container why-grid"><div><h2>Materials made for Indian homes</h2><p class="lede">PVC, UPVC and WPC resist moisture, termites and fading, so walls and facades keep their finish with almost no upkeep. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
@@ -288,10 +321,10 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
     imgtag('assets/images/gallery/hero-living-room.jpg', 'Living room TV wall finished with seamless wood-finish PVC panels', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
-    tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
+    len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
 page('/', 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem',
-     'Seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings in Salem, Tamil Nadu. For homes, architects, contractors and dealers.',
+     'PVC and WPC wall panels, PS louvers, cladding, ceiling panels, flooring, turf and mouldings in Salem. For homes, architects, contractors and dealers.',
      home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
      ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
 
@@ -301,8 +334,8 @@ for c in CATS:
     ps = [p for p in PRODUCTS if p['category'] == c['key']]
     sections += '<section class="prod-sec" id="%s"><div class="container"><div class="sec-title"><h2><a href="/products/%s/">%s</a></h2><a class="link-more" href="/products/%s/">View collection</a></div><div class="product-grid">%s</div></div></section>' % (c['slug'], c['slug'], esc(c['name']), c['slug'], ''.join(pcard(p) for p in ps))
 page('/products/', 'PVC, UPVC & WPC Wall Panels and Mouldings | Skandha Interiors',
-     'Browse seamless PVC panels, pastel fluted panels, WPC exterior louvres and mouldings from Skandha Interiors, Salem. Photos, sizes and enquiry for every product.',
-     phead('Product range', 'Four collections of PVC, UPVC and WPC products for interior walls, ceilings and exterior facades. Open any product for photos and details.') + sections + cta_band(),
+     'Browse PVC and WPC wall panels, louvers, ceiling panels, cladding, flooring, turf and wall decor from Skandha Interiors, Salem.',
+     phead('Product range', '%d collections for interior walls, ceilings, floors, gardens and exterior facades. Open any product for photos, colours and details.' % len(CATS)) + sections + cta_band(),
      active='/products/', og='assets/og/products.jpg', og_alt='Room with pastel fluted wall panels — Skandha Interiors product range', trail=[('Home', '/'), ('Products', '/products/')],
      ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/products/#page', 'url': DOMAIN + '/products/', 'name': 'Product range', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': DOMAIN + p['path'], 'name': p['name']} for i, p in enumerate(PRODUCTS)]}}])
@@ -329,30 +362,34 @@ for p in PRODUCTS:
         imgs[0], esc(alts[0]), w0, h0, thumbs, '<p class="gallery-count muted small" aria-live="polite">Photo 1 of %d</p>' % n if n > 1 else '')
     specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in p['specs'])
     feats = ''.join('<li>%s</li>' % esc(f) for f in p['features'])
+    cl = p['colours']
+    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2><ul class="swatches">%s</ul></div>' % (
+        'Colours' if len(cl) > 1 else 'Colour', len(cl), ''.join('<li>%s</li>' % esc(c_) for c_ in cl))) if cl else ''
     rel = [q for q in PRODUCTS if q['category'] == p['category'] and q is not p][:3]
     if len(rel) < 3: rel += [q for q in PRODUCTS if q['category'] != p['category']][:3 - len(rel)]
     body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
-        '<table class="spec"><tbody>%s</tbody></table><ul class="chips">%s</ul>'
+        '<table class="spec"><tbody>%s</tbody></table>%s<ul class="chips">%s</ul>'
         '<div class="p-actions"><a class="btn btn-wa" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Enquire now</span></a><a class="btn btn-outline" href="/contact/">Request a quote</a></div>'
         '<p class="muted small">Price on request, shared after site measurement and quantity.</p></div></div></section>'
         '<section class="soft"><div class="container"><div class="sec-title"><h2>You may also like</h2><a class="link-more" href="%s">All %s</a></div><div class="product-grid">%s</div></div></section>') % (
-        gallery, p['catpath'], esc(c['name']), esc(p['code']), esc(p['name']), esc(p['description']), specs, feats, esc(wa_url(wa_msg_for(p) + '\nMy requirement: ')), SVG_WA, p['catpath'], esc(c['name'].lower()), ''.join(pcard(q) for q in rel))
+        gallery, p['catpath'], esc(c['name']), esc(p['code']), esc(p['name']), esc(p['description']), specs, colours_html, feats, esc(wa_url(wa_msg_for(p) + '\nMy requirement: ')), SVG_WA, p['catpath'], esc(c['name'].lower()), ''.join(pcard(q) for q in rel))
     desc = '%s Size: %s. Price on request. Skandha Interiors, Salem.' % (p['summary'], p['size'])
     if len(desc) > 160: desc = '%s Size: %s. Skandha Interiors, Salem.' % (p['summary'], p['size'])
     if len(desc) > 160: desc = desc[:157].rsplit(' ', 1)[0] + '…'
     title = '%s | %s | Skandha Interiors' % (p['name'], c['name'])
     if len(title) > 66: title = '%s | Skandha Interiors' % p['name']
     trail = [('Home', '/'), ('Products', '/products/'), (c['name'], p['catpath']), (p['name'], p['path'])]
-    prod_ld = {'@type': 'Product', '@id': DOMAIN + p['path'] + '#product', 'name': p['name'], 'description': p['description'], 'sku': p['code'], 'url': DOMAIN + p['path'],
+    prod_ld = {'@type': 'Product', '@id': DOMAIN + p['path'] + '#product', 'name': p['name'], 'description': p['description'], 'sku': p['id'], 'url': DOMAIN + p['path'],
         'image': [DOMAIN + '/' + i for i in imgs], 'category': c['name'], 'material': p['material'], 'brand': {'@type': 'Brand', 'name': NAME},
         'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p['specs']], 'manufacturer': {'@id': ORG_ID}}
+    if p['colours']: prod_ld['color'] = ', '.join(p['colours'])
     page(p['path'], title, desc, body, active='/products/', og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
 
 # ---------------------------------------------------------------- ABOUT
 about = phead('About Skandha Interiors', 'A Salem supplier of PVC, UPVC and WPC interior and exterior products for homes and job sites.') + '''
 <section><div class="container about-grid"><div class="prose"><h2>Who we are</h2>
 <p>Skandha Interiors supplies PVC, UPVC and WPC products for interiors and exteriors from our store at %s. We work with homeowners planning a renovation, and with architects, interior designers, contractors and dealers who need dependable material for live projects.</p>
-<p>Our range covers seamless PVC wall panels, pastel fluted panels, WPC exterior louvre panels and decorative mouldings. Every product page lists its size, material and features so you know exactly what you are choosing.</p>
+<p>Our range covers PVC and WPC wall panels, PS louvers, ceiling panels, exterior cladding, flooring and carpets, artificial turf, wall decor and decorative mouldings. Every product page lists its size, material and features so you know exactly what you are choosing.</p>
 <h2>How we help</h2>
 <p>Tell us the room or facade, the approximate area and the look you want. We suggest suitable products, confirm colours and sizes, and share a quote after the site is measured. We can supply the material only or arrange installation.</p>
 <p>Retail and trade enquiries are both welcome. For bulk or project orders, mention the quantity and timeline when you get in touch.</p>
@@ -428,7 +465,10 @@ patch('server/server.js', r"('Content-Security-Policy': \")[^\"]*(\")", lambda m
 # Vercel does not read _headers or .htaccess, so write the same headers in vercel.json
 sec = [('Content-Security-Policy', csp(True)), ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'DENY'),
        ('Referrer-Policy', 'strict-origin-when-cross-origin'), ('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'), ('Cross-Origin-Opener-Policy', 'same-origin')]
-W('vercel.json', json.dumps({'trailingSlash': True, 'headers': [
+# old product URLs (colours are now merged into one product each) keep working
+REDIRECTS = [('/products/pastel-panels/%s/' % i, '/products/pastel-panels/pastel-fluted-panel/') for i in ('pastel-butterfly-blue', 'pastel-soft-white', 'pastel-mint-green', 'pastel-ivory', 'pastel-slate-grey')] + \
+            [('/products/wpc-exterior-panels/wpc-rawe-0%d/' % i, '/products/wpc-exterior-panels/wpc-exterior-panel/') for i in (1, 2, 3, 4)]
+W('vercel.json', json.dumps({'trailingSlash': True, 'redirects': [{'source': s, 'destination': d, 'permanent': True} for s, d in REDIRECTS], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},
     {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
     {'source': '/(css|js)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]}]}, indent=2) + '\n')

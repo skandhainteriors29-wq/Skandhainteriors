@@ -1,5 +1,52 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/products/pastel-panels/pastel-butterfly-blue/",
+      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/pastel-soft-white/",
+      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/pastel-mint-green/",
+      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/pastel-ivory/",
+      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/pastel-slate-grey/",
+      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/wpc-rawe-01/",
+      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/wpc-rawe-02/",
+      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/wpc-rawe-03/",
+      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/wpc-rawe-04/",
+      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
