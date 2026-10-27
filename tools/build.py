@@ -504,6 +504,7 @@ print('built %d pages, %d bytes JS' % (len(SITEMAP) + 1, os.path.getsize(out)))
 import hashlib
 def _h(rel): return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
 _V = {'/css/styles.css': _h('css/styles.css'), '/js/site.min.js': _h('js/site.min.js')}
+for _img in ('assets/logo-120.png', 'favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png'): _V['/' + _img] = _h(_img)   # new logo must not be hidden by cached copies
 if GA: _V['/js/ga-init.js'] = _h('js/ga-init.js')
 for _dp, _dn, _fs in os.walk(ROOT):
     _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
