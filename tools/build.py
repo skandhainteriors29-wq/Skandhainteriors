@@ -217,6 +217,7 @@ ORG_ID = DOMAIN + '/#business'
 def business_ld():
     sa = [u for u in CFG['social'].values() if u]
     return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
+        'keywords': 'interior products in Salem, Salem interior products, interior shop in Salem, interior designer materials Salem',
         'description': 'One-stop supplier of interior and exterior products — wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf, wallpaper and mouldings — based in Salem, Tamil Nadu and delivering across India to homeowners and businesses.',
         'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
         **({'email': EMAIL} if EMAIL else {}),
@@ -233,14 +234,17 @@ WEBSITE_LD = {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '
 
 ANALYTICS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n<script src="/js/ga-init.js"></script>\n' % GA) if GA else ''
 SITEMAP = []
-def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='', ld=None, noindex=False, trail=None, ig=True):
+BASE_KW = ['interior products in Salem', 'Salem interior products', 'interior shop in Salem', 'interior designer in Salem', 'interior materials in Salem', 'wall panels in Salem', 'PVC wall panels Salem',
+           'louvers in Salem', 'flooring in Salem', 'exterior cladding in Salem', 'ceiling panels in Salem', 'artificial grass in Salem', 'wallpaper in Salem', 'interior and exterior products',
+           'interior products delivered across India', 'Skandha Interiors']
+def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='', ld=None, noindex=False, trail=None, ig=True, kw=None):
     canon = DOMAIN + path if path != '/404.html' else DOMAIN + '/'
     assert len(title) <= 66, (title, len(title)); assert len(desc) <= 165, (desc, len(desc))
     objs = list(ld or [])
     if trail: objs.append(crumb_ld(trail))
     is_prod = path.startswith('/products/') and path.count('/') == 4
     head = ['<!DOCTYPE html>', '<html lang="en-IN">', '<head>', '<meta charset="UTF-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>%s</title>' % esc(title), '<meta name="description" content="%s">' % esc(desc),
+        '<title>%s</title>' % esc(title), '<meta name="description" content="%s">' % esc(desc), '<meta name="keywords" content="%s">' % esc(', '.join(list(kw or []) + BASE_KW)),
         '<meta name="robots" content="%s">' % ('noindex, follow' if noindex else 'index, follow, max-image-preview:large'),
         ('<link rel="canonical" href="%s">' % canon) if not noindex else '',
         '<meta name="theme-color" content="#0A1B4D">', '<meta name="referrer" content="strict-origin-when-cross-origin">',
@@ -279,6 +283,8 @@ def formblock():
      '<div class="field check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><label for="f-consent">I agree that Skandha Interiors may contact me about this enquiry. See the <a href="/privacy/">privacy policy</a>. <span class="req">*</span></label><span class="err" id="e-consent" role="alert"></span></div>'
      '<button class="btn btn-primary btn-block" type="submit" id="lead-submit">Send enquiry</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form>')
 FAQ = [
+ ('Where can I buy interior products in Salem?', 'Skandha Interiors is an interior and exterior products shop at 23/216 Trichy Main Road, Dadagapatty, Salem 636006. You can find wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf and wallpaper in one place. Call or WhatsApp us before you visit.'),
+ ('Do you supply interior designers and contractors in Salem?', 'Yes. Interior designers, architects and contractors in Salem and across India buy from us for client projects. Share the quantity and timeline for a trade quote.'),
  ('What is the difference between PVC, UPVC and WPC?', 'PVC panels are light and moisture-resistant, ideal for interior walls and ceilings. UPVC is a rigid, weather-resistant form used for exterior work. WPC (wood plastic composite) combines wood fibre and polymer for a wood-like look that resists water and termites.'),
  ('Can WPC exterior panels be used outdoors?', 'Yes. Our WPC exterior louvre panels (RAWE series) are made for facades and outdoor feature walls and are termite-resistant and waterproof.'),
  ('Do you supply only, or also install?', 'Both near Salem: we can measure your site, supply the products and fit them, or supply only if you have your own team. Anywhere else in India we supply and deliver.'),
@@ -301,6 +307,7 @@ def phead(h1, lede): return '<section class="page-head"><div class="container"><
 feat_ids = ['seamless-rf-01', 'pastel-fluted-panel', 'wpc-exterior-panel', 'louver-wide-10in', 'lvt-flooring', 'cladding-l-profile']
 feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
 tiles = ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS)
+SALEM_LINKS = ''.join('<li><a href="/products/%s/">%s in Salem</a></li>' % (c['slug'], esc(c['name'])) for c in CATS)
 home = '''<section id="top" class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="kicker">Salem, Tamil Nadu · Delivering across India</p><h1>Every interior and exterior product, in one place.</h1>
 <p class="lede">Wall panels, louvers, ceilings, cladding, flooring, carpets, turf, wallpaper and mouldings. No more searching shop after shop for your home: choose it all here, and we deliver anywhere in India.</p>
@@ -314,6 +321,10 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <section class="dark"><div class="container why-grid"><div><h2>Everything for your interiors and exteriors, under one roof</h2><p class="lede">Planning a home or a project usually means visiting many shops for walls, ceilings, floors and facades. Skandha Interiors brings all of it together in one catalogue, with one team to talk to, and ships it to wherever you are in India. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
 <ul class="why-list"><li><h3>One place for everything</h3><p>Interior walls, ceilings, floors, gardens and exterior facades from a single supplier.</p></li><li><h3>Delivery across India</h3><p>Order from any state. We pack and dispatch to your site or shop.</p></li>
 <li><h3>Retail and trade</h3><p>Homeowners (B2C) and architects, designers, contractors and dealers (B2B), from one room to a full project.</p></li><li><h3>Fitting near Salem</h3><p>In and around Salem our team measures and fits the products for you.</p></li></ul></div></section>
+<section class="soft"><div class="container narrow"><div class="section-head"><h2>Interior products in Salem, delivered across India</h2></div>
+<p class="lede">Looking for interior products in Salem? Skandha Interiors on Trichy Main Road, Dadagapatty, is a one-stop shop for Salem interior products: wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, wallpaper and mouldings. We supply homeowners, and also interior designers, architects and contractors in Salem who need dependable materials for their projects.</p>
+<ul class="inline-links">%s</ul>
+<p>Outside Salem? We deliver interior products to every state in India, so you can order from wherever your site is.</p></div></section>
 <section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
 <section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
 <ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
@@ -323,20 +334,20 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
     imgtag('assets/images/gallery/hero-living-room.jpg', 'Living room TV wall finished with seamless wood-finish PVC panels', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
-    len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
+    len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS), SALEM_LINKS,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
-page('/', 'Skandha Interiors | Interior & Exterior Products, All India',
-     'All interior and exterior products in one place: panels, louvers, cladding, flooring, turf and more. Delivered across India. Fitting in and around Salem.',
+page('/', 'Interior Products in Salem | Skandha Interiors',
+     'Interior products and interior designer materials in Salem: wall panels, louvers, ceilings, cladding, flooring, turf. Delivered across India. Skandha Interiors.',
      home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
-     ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Skandha Interiors | Interior & Exterior Products, All India', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
+     ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Interior Products in Salem | Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
 
 # ---------------------------------------------------------------- PRODUCTS INDEX
 sections = ''
 for c in CATS:
     ps = [p for p in PRODUCTS if p['category'] == c['key']]
     sections += '<section class="prod-sec" id="%s"><div class="container"><div class="sec-title"><h2><a href="/products/%s/">%s</a></h2><a class="link-more" href="/products/%s/">View collection</a></div><div class="product-grid">%s</div></div></section>' % (c['slug'], c['slug'], esc(c['name']), c['slug'], ''.join(pcard(p) for p in ps))
-page('/products/', 'All Interior & Exterior Products | Skandha Interiors',
-     'Browse wall panels, louvers, ceiling panels, cladding, flooring, turf and wall decor. Delivered across India by Skandha Interiors, Salem.',
+page('/products/', 'Interior & Exterior Products in Salem | Skandha Interiors',
+     'Buy interior and exterior products in Salem: wall panels, louvers, ceiling panels, cladding, flooring, turf, wall decor. Delivered across India.',
      phead('Product range', '%d collections for interior walls, ceilings, floors, gardens and exterior facades. Open any product for photos, colours and details.' % len(CATS)) + sections + cta_band(),
      active='/products/', og='assets/og/products.jpg', og_alt='Room with pastel fluted wall panels — Skandha Interiors product range', trail=[('Home', '/'), ('Products', '/products/')],
      ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/products/#page', 'url': DOMAIN + '/products/', 'name': 'Product range', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
@@ -348,7 +359,7 @@ for c in CATS:
     others = ''.join('<li><a href="/products/%s/">%s</a></li>' % (o['slug'], esc(o['name'])) for o in CATS if o is not c)
     body = phead(c['h1'], c['intro']) + '<section class="prod-sec"><div class="container"><div class="product-grid">%s</div></div></section>' % ''.join(pcard(p) for p in ps)
     body += '<section class="soft tight"><div class="container"><h2 class="h3like">Other collections</h2><ul class="inline-links">%s<li><a href="/products/">All products</a></li></ul></div></section>' % others + cta_band()
-    page(path, '%s | Skandha Interiors' % c['title'], c['desc'], body, active='/products/', og='assets/og/%s.jpg' % c['slug'], og_alt=c['alt'], trail=[('Home', '/'), ('Products', '/products/'), (c['name'], path)],
+    page(path, '%s | Skandha Interiors' % c['title'], c['desc'], body, active='/products/', kw=['%s in Salem' % c['name'].lower(), '%s Salem' % c['h1'].lower()], og='assets/og/%s.jpg' % c['slug'], og_alt=c['alt'], trail=[('Home', '/'), ('Products', '/products/'), (c['name'], path)],
          ld=[{'@type': 'CollectionPage', '@id': DOMAIN + path + '#page', 'url': DOMAIN + path, 'name': c['h1'], 'description': c['desc'], 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
               'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': DOMAIN + p['path'], 'name': p['name']} for i, p in enumerate(ps)]}}])
 
@@ -390,7 +401,7 @@ for p in PRODUCTS:
         'image': [DOMAIN + '/' + i for i in imgs], 'category': c['name'], 'material': p['material'], 'brand': {'@type': 'Brand', 'name': NAME},
         'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p['specs']], 'manufacturer': {'@id': ORG_ID}}
     if p['colours']: prod_ld['color'] = ', '.join(p['colours'])
-    page(p['path'], title, desc, body, active='/products/', og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
+    page(p['path'], title, desc, body, active='/products/', kw=['%s in Salem' % p['name'].lower(), '%s Salem' % c['name'].lower()], og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
 
 # ---------------------------------------------------------------- ABOUT
 about = phead('About Skandha Interiors', 'One place for every interior and exterior product, delivered across India, with fitting in and around Salem.') + '''
@@ -408,12 +419,12 @@ about = phead('About Skandha Interiors', 'One place for every interior and exter
 <p><a class="btn btn-primary" href="/products/">Explore products</a> <a class="btn btn-outline" href="/contact/">Contact us</a></p></div>
 <aside class="about-side">%s<dl class="facts stacked"><div><dt>All India</dt><dd>Delivery to every state</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div><div><dt>%s</dt><dd>Fitting in and around Salem</dd></div></dl></aside></div></section>''' % (
     esc(ADDR_TEXT), imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior finished with WPC louvre panels', variant='card'), CFG['city']) + cta_band()
-page('/about/', 'About Skandha Interiors | One Place for Interior & Exterior', 'Skandha Interiors supplies interior and exterior products in one place, delivered across India to homeowners and businesses, with fitting in and around Salem.',
+page('/about/', 'About Skandha Interiors | Interior Shop in Salem', 'Skandha Interiors is an interior and exterior products shop in Salem. We supply homeowners, interior designers and contractors, and deliver across India.',
      about, active='/about/', og='assets/og/about.jpg', og_alt='House exterior with WPC louvre panels — About Skandha Interiors', trail=[('Home', '/'), ('About', '/about/')],
      ld=[{'@type': 'AboutPage', '@id': DOMAIN + '/about/#page', 'url': DOMAIN + '/about/', 'name': 'About Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- FAQ
-page('/faq/', 'Questions & Answers | Skandha Interiors, Salem', 'Answers about delivery across India, fitting in Salem, retail and trade orders, colours, sizes and pricing at Skandha Interiors.',
+page('/faq/', 'Interior Products in Salem: FAQ | Skandha Interiors', 'Where to buy interior products in Salem, delivery across India, fitting, trade orders for interior designers, colours, sizes and pricing.',
      phead('Questions and answers', 'Quick answers about our products, sizes, installation and pricing.') + '<section><div class="container narrow">%s<p class="more">Still have a question? <a class="link-more" href="/contact/">Contact us</a></p></div></section>' % faq_html(FAQ) + cta_band(),
      active='/faq/', og='assets/og/faq.jpg', og_alt='Room finished with decorative mouldings — questions and answers', trail=[('Home', '/'), ('Questions and answers', '/faq/')], ld=[faq_ld(FAQ)])
 
@@ -424,7 +435,7 @@ contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send 
 <li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul>
 <p class="muted">Find us on social media</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
-page('/contact/', 'Contact Skandha Interiors | Dadagapatty, Salem', 'Call, visit or send an enquiry to Skandha Interiors, 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Open Monday to Sunday.',
+page('/contact/', 'Contact Skandha Interiors | Interior Shop in Salem', 'Interior products shop in Salem: 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Call, visit or send an enquiry. Open Monday to Sunday.',
      contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
