@@ -91,6 +91,7 @@ def dims(rel):
 def make_variant(src_rel, folder, width, q):
     out = 'assets/images/%s/%s' % (folder, base(src_rel)); op = os.path.join(ROOT, out)
     os.makedirs(os.path.dirname(op), exist_ok=True)
+    if os.path.exists(op) and os.path.getmtime(op) >= os.path.getmtime(os.path.join(ROOT, src_rel)): return out   # up to date
     with Image.open(os.path.join(ROOT, src_rel)) as im:
         im = im.convert('RGB'); w, h = im.size
         if w > width: im = im.resize((width, round(h * width / w)), Image.LANCZOS)
@@ -144,7 +145,7 @@ def og_product(out, src, title, sub):
     lines.append(cur)
     for i, l in enumerate(lines[:4]): d.text((760, 220 + i * 54), l, font=font(SERIF, 40), fill='#FFFFFF')
     d.text((760, 540), sub, font=font(SANS, 22), fill='#B8C7EA'); save_og(c, out)
-og_cover('assets/og/home.jpg', 'assets/images/gallery/hero-living-room.jpg', NAME, 'PVC · UPVC · WPC  |  Salem, Tamil Nadu', 0.35)
+og_cover('assets/og/home.jpg', 'assets/images/gallery/hero-living-room.jpg', NAME, 'Interior & Exterior Products  |  All India Delivery', 0.35)
 og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Panels, louvres and mouldings', 0.4)
 og_cover('assets/og/about.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'About ' + NAME, 'Salem, Tamil Nadu', 0.4)
 og_cover('assets/og/contact.jpg', 'assets/images/gallery/pastel-room.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
@@ -161,7 +162,7 @@ def wa_url(msg): return 'https://wa.me/%s?text=%s' % (CFG['wa'], quote(msg, safe
 WA_DEFAULT = wa_url('Hi Skandha Interiors, I would like to enquire about your products.')
 def socials(extra=''):
     s = CFG['social']; out = ['<div class="social-list%s" aria-label="Social media">' % extra]
-    if s.get('instagram'): out.append('<a class="soc soc-ig" href="%s" data-ig target="_blank" rel="noopener noreferrer" aria-label="%s on Instagram" title="Instagram">%s</a>' % (esc(s['instagram']), NAME, SVG_IG))
+    if s.get('instagram'): out.append('<a class="soc soc-ig" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s on Instagram" title="Instagram">%s</a>' % (esc(s['instagram']), NAME, SVG_IG))
     if s.get('facebook'): out.append('<a class="soc soc-fb" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s on Facebook" title="Facebook">%s</a>' % (esc(s['facebook']), NAME, SVG_FB))
     out.append('<a class="soc soc-wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat with %s on WhatsApp" title="WhatsApp">%s</a>' % (esc(WA_DEFAULT), NAME, SVG_WA))
     out.append('</div>'); return ''.join(out)
@@ -182,25 +183,22 @@ ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CF
 def header(active):
     items = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in NAV)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
-        '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
+        '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>Interior &amp; Exterior Products</small></span></a>'
         '<nav id="main-nav" class="main-nav" aria-label="Main">%s<div class="nav-extra"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="nav-call" href="tel:%s">Call %s</a>%s</div></nav>'
         '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
         '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, CFG['phone1_tel'], CFG['phone1'], socials(), socials())
 def footer():
     cl = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], c['name']) for c in CATS)
     return ('<footer class="site-footer"><div class="container footer-grid">'
-        '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>PVC · UPVC · WPC</small></span></a>'
-        '<p class="foot-note">Interior and exterior PVC, UPVC and WPC products for homes, architects, contractors and dealers in Salem.</p></div>'
+        '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>Interior &amp; Exterior Products</small></span></a>'
+        '<p class="foot-note">Every interior and exterior product in one place. Delivered across India. Fitting available in and around Salem.</p></div>'
         '<div><h2 class="foot-h">Collections</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li></ul></div>'
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
         '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
-        '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu, India</span></div></footer>'
+        '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu · Delivering across India</span></div></footer>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
         NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(WA_DEFAULT), SVG_WA)
-IGPOP = ('<div id="ig-pop" class="ig-pop" role="dialog" aria-modal="true" aria-labelledby="ig-title" hidden><div class="ig-box">'
-    '<button id="ig-close" class="modal-close" type="button" aria-label="Close">×</button><h2 id="ig-title">Follow our work</h2>'
-    '<p>See our latest installations and new panel designs.</p><a id="ig-follow" class="btn btn-ig btn-block" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Follow us</span></a>'
-    '<button id="ig-later" class="btn btn-link" type="button">Maybe later</button></div></div>') % (esc(CFG['social'].get('instagram', '')), SVG_IG)
+IGPOP = ''   # social icons open the profile directly; no pop-up
 def crumbs(trail):
     lis = []
     for i, (n, p) in enumerate(trail):
@@ -219,11 +217,11 @@ ORG_ID = DOMAIN + '/#business'
 def business_ld():
     sa = [u for u in CFG['social'].values() if u]
     return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
-        'description': 'Supplier of PVC, UPVC and WPC interior and exterior products — seamless PVC wall panels, pastel fluted panels, WPC exterior louvres and mouldings — in Salem, Tamil Nadu.',
+        'description': 'One-stop supplier of interior and exterior products — wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf, wallpaper and mouldings — based in Salem, Tamil Nadu and delivering across India to homeowners and businesses.',
         'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
         **({'email': EMAIL} if EMAIL else {}),
         'address': {'@type': 'PostalAddress', 'streetAddress': CFG['street'], 'addressLocality': CFG['city'], 'postalCode': CFG['postal'], 'addressRegion': CFG['region'], 'addressCountry': 'IN'},
-        'areaServed': [{'@type': 'City', 'name': 'Salem'}, {'@type': 'AdministrativeArea', 'name': 'Salem district, Tamil Nadu'}],
+        'areaServed': [{'@type': 'Country', 'name': 'India'}, {'@type': 'City', 'name': 'Salem'}],
         'contactPoint': [{'@type': 'ContactPoint', 'telephone': CFG['phone1_tel'], 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Tamil']},
                          {'@type': 'ContactPoint', 'telephone': CFG['phone2_tel'], 'contactType': 'sales', 'areaServed': 'IN', 'availableLanguage': ['English', 'Tamil']}],
         'openingHoursSpecification': [
@@ -283,12 +281,14 @@ def formblock():
 FAQ = [
  ('What is the difference between PVC, UPVC and WPC?', 'PVC panels are light and moisture-resistant, ideal for interior walls and ceilings. UPVC is a rigid, weather-resistant form used for exterior work. WPC (wood plastic composite) combines wood fibre and polymer for a wood-like look that resists water and termites.'),
  ('Can WPC exterior panels be used outdoors?', 'Yes. Our WPC exterior louvre panels (RAWE series) are made for facades and outdoor feature walls and are termite-resistant and waterproof.'),
- ('Do you supply only, or also install?', 'Both. We can measure your site, supply the panels and install them, or supply only if you have your own team.'),
+ ('Do you supply only, or also install?', 'Both near Salem: we can measure your site, supply the products and fit them, or supply only if you have your own team. Anywhere else in India we supply and deliver.'),
  ('What sizes do the panels come in?', 'Seamless panels: 12 inches × 10 ft (3 panels attached). Pastel panels: 6 inches × 9.5 ft. WPC exterior: 8 inches × 9.5 ft. Mouldings: 8 ft lengths in several widths.'),
  ('Will the colour match the photos exactly?', 'Colours may vary slightly from photos because of lighting, screen settings and production variations. Ask us for a sample or visit our store to confirm the shade.'),
  ('How do I get a price?', 'Pricing depends on the product, area and quantity. Send an enquiry with the green chat button or the enquiry form and we will share a quote after confirming details.'),
- ('Do you work with architects, contractors and dealers?', 'Yes. Trade and bulk enquiries are welcome. Mention your project size in the enquiry.'),
- ('Which areas do you serve?', 'We are based in Dadagapatty, Salem, and serve Salem and nearby districts. Message us your location to confirm.'),
+ ('Do you deliver across India?', 'Yes. We deliver our interior and exterior products all over India. Message us your city or pin code with the products you need and we will confirm delivery and share a quote.'),
+ ('Is fitting available?', 'Yes, in and around Salem our team can measure your site and fit the products. Outside Salem we supply and deliver the material, and you can use your own installer.'),
+ ('Do you sell to businesses and to individuals?', 'Both. We sell business to customer (homeowners and individuals) and business to business (architects, interior designers, contractors and dealers), from a single room to a full project.'),
+ ('What products can I buy from Skandha Interiors?', 'Wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings. You can choose interior and exterior products in one place instead of searching shop to shop.'),
 ]
 def faq_html(items):
     return '<div class="faq">%s</div>' % ''.join('<details class="faq-item"><summary>%s<span aria-hidden="true">+</span></summary><div class="faq-a"><p>%s</p></div></details>' % (esc(q), esc(a)) for q, a in items)
@@ -302,18 +302,18 @@ feat_ids = ['seamless-rf-01', 'pastel-fluted-panel', 'wpc-exterior-panel', 'louv
 feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
 tiles = ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS)
 home = '''<section id="top" class="hero"><div class="container hero-grid"><div class="hero-copy">
-<p class="kicker">Salem, Tamil Nadu</p><h1>Premium PVC &amp; WPC wall solutions for homes and facades.</h1>
-<p class="lede">Seamless wall panels, PS louvers, WPC and composite cladding, ceiling panels, flooring, turf and decorative mouldings. Waterproof, termite-resistant and quick to install, supplied to homeowners, architects, contractors and dealers.</p>
+<p class="kicker">Salem, Tamil Nadu · Delivering across India</p><h1>Every interior and exterior product, in one place.</h1>
+<p class="lede">Wall panels, louvers, ceilings, cladding, flooring, carpets, turf, wallpaper and mouldings. No more searching shop after shop for your home: choose it all here, and we deliver anywhere in India.</p>
 <div class="hero-cta"><a class="btn btn-primary" href="/products/">Explore products</a><a class="btn btn-outline" href="/contact/">Request a quote</a>
 <a class="icon-btn wa lg" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a></div>
-<dl class="facts"><div><dt>100%%</dt><dd>Waterproof panels</dd></div><div><dt>Termite</dt><dd>and fire resistant</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div></dl></div>
+<dl class="facts"><div><dt>All India</dt><dd>Delivery to every state</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div><div><dt>Salem</dt><dd>Fitting available</dd></div></dl></div>
 <div class="hero-media">%s%s%s</div></div></section>
 <section class="tight"><div class="container"><div class="section-head"><h2>Shop by collection</h2><p class="lede">%d product families, each available in multiple designs, sizes and colours.</p></div><div class="tiles">%s</div></div></section>
 <section><div class="container"><div class="section-head"><h2>Featured products</h2><p class="lede">A selection from the range. Open any product for photos, sizes and details.</p></div>
 <div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
-<section class="dark"><div class="container why-grid"><div><h2>Materials made for Indian homes</h2><p class="lede">PVC, UPVC and WPC resist moisture, termites and fading, so walls and facades keep their finish with almost no upkeep. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
-<ul class="why-list"><li><h3>Durable</h3><p>Waterproof, termite-resistant and fire-retardant boards that last for years.</p></li><li><h3>Retail and trade</h3><p>One room or a complete project. Homeowners, contractors, architects and dealers are all welcome.</p></li>
-<li><h3>Simple to fit</h3><p>Lightweight panels with site measurement and installation support from our team.</p></li><li><h3>Local team</h3><p>Based in Dadagapatty, serving Salem and nearby districts.</p></li></ul></div></section>
+<section class="dark"><div class="container why-grid"><div><h2>Everything for your interiors and exteriors, under one roof</h2><p class="lede">Planning a home or a project usually means visiting many shops for walls, ceilings, floors and facades. Skandha Interiors brings all of it together in one catalogue, with one team to talk to, and ships it to wherever you are in India. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
+<ul class="why-list"><li><h3>One place for everything</h3><p>Interior walls, ceilings, floors, gardens and exterior facades from a single supplier.</p></li><li><h3>Delivery across India</h3><p>Order from any state. We pack and dispatch to your site or shop.</p></li>
+<li><h3>Retail and trade</h3><p>Homeowners (B2C) and architects, designers, contractors and dealers (B2B), from one room to a full project.</p></li><li><h3>Fitting near Salem</h3><p>In and around Salem our team measures and fits the products for you.</p></li></ul></div></section>
 <section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
 <section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
 <ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
@@ -325,18 +325,18 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS),
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
-page('/', 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem',
-     'PVC and WPC wall panels, PS louvers, cladding, ceiling panels, flooring, turf and mouldings in Salem. For homes, architects, contractors and dealers.',
+page('/', 'Skandha Interiors | Interior & Exterior Products, All India',
+     'All interior and exterior products in one place: panels, louvers, cladding, flooring, turf and more. Delivered across India. Fitting in and around Salem.',
      home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
-     ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Skandha Interiors | PVC, UPVC & WPC Panels in Salem', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
+     ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Skandha Interiors | Interior & Exterior Products, All India', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
 
 # ---------------------------------------------------------------- PRODUCTS INDEX
 sections = ''
 for c in CATS:
     ps = [p for p in PRODUCTS if p['category'] == c['key']]
     sections += '<section class="prod-sec" id="%s"><div class="container"><div class="sec-title"><h2><a href="/products/%s/">%s</a></h2><a class="link-more" href="/products/%s/">View collection</a></div><div class="product-grid">%s</div></div></section>' % (c['slug'], c['slug'], esc(c['name']), c['slug'], ''.join(pcard(p) for p in ps))
-page('/products/', 'PVC, UPVC & WPC Wall Panels and Mouldings | Skandha Interiors',
-     'Browse PVC and WPC wall panels, louvers, ceiling panels, cladding, flooring, turf and wall decor from Skandha Interiors, Salem.',
+page('/products/', 'All Interior & Exterior Products | Skandha Interiors',
+     'Browse wall panels, louvers, ceiling panels, cladding, flooring, turf and wall decor. Delivered across India by Skandha Interiors, Salem.',
      phead('Product range', '%d collections for interior walls, ceilings, floors, gardens and exterior facades. Open any product for photos, colours and details.' % len(CATS)) + sections + cta_band(),
      active='/products/', og='assets/og/products.jpg', og_alt='Room with pastel fluted wall panels — Skandha Interiors product range', trail=[('Home', '/'), ('Products', '/products/')],
      ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/products/#page', 'url': DOMAIN + '/products/', 'name': 'Product range', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
@@ -393,22 +393,27 @@ for p in PRODUCTS:
     page(p['path'], title, desc, body, active='/products/', og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
 
 # ---------------------------------------------------------------- ABOUT
-about = phead('About Skandha Interiors', 'A Salem supplier of PVC, UPVC and WPC interior and exterior products for homes and job sites.') + '''
+about = phead('About Skandha Interiors', 'One place for every interior and exterior product, delivered across India, with fitting in and around Salem.') + '''
 <section><div class="container about-grid"><div class="prose"><h2>Who we are</h2>
-<p>Skandha Interiors supplies PVC, UPVC and WPC products for interiors and exteriors from our store at %s. We work with homeowners planning a renovation, and with architects, interior designers, contractors and dealers who need dependable material for live projects.</p>
-<p>Our range covers PVC and WPC wall panels, PS louvers, ceiling panels, exterior cladding, flooring and carpets, artificial turf, wall decor and decorative mouldings. Every product page lists its size, material and features so you know exactly what you are choosing.</p>
+<p>Skandha Interiors is an interior and exterior products business based at %s. We supply wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings.</p>
+<h2>Why we exist</h2>
+<p>Finishing a house or a project normally means going from shop to shop: one for wall panels, another for flooring, another for facade material, another for ceilings. We built Skandha Interiors so you do not have to. Everything for the inside and outside of a building is in one place, with one team to ask, one quote to compare and one delivery to plan.</p>
+<h2>What makes us different</h2>
+<p><b>One place for everything.</b> Interior walls, ceilings, floors, gardens and exterior facades, all in one catalogue.</p>
+<p><b>Delivery across India.</b> We deliver our products all over India, so you can order from wherever your site is.</p>
+<p><b>Retail and trade.</b> We sell business to customer for homeowners and business to business for architects, interior designers, contractors and dealers, for a single room or a full project.</p>
+<p><b>Fitting in and around Salem.</b> Near Salem our team measures your site and fits the products. Anywhere else in India we supply and deliver, and you can use your own installer.</p>
 <h2>How we help</h2>
-<p>Tell us the room or facade, the approximate area and the look you want. We suggest suitable products, confirm colours and sizes, and share a quote after the site is measured. We can supply the material only or arrange installation.</p>
-<p>Retail and trade enquiries are both welcome. For bulk or project orders, mention the quantity and timeline when you get in touch.</p>
+<p>Tell us the room or facade, the approximate area and the look you want. We suggest suitable products, confirm colours and sizes, and share a quote. For bulk or project orders, mention the quantity and timeline when you get in touch.</p>
 <p><a class="btn btn-primary" href="/products/">Explore products</a> <a class="btn btn-outline" href="/contact/">Contact us</a></p></div>
-<aside class="about-side">%s<dl class="facts stacked"><div><dt>Retail + trade</dt><dd>Homeowners to dealers</dd></div><div><dt>%s</dt><dd>Dadagapatty, Tamil Nadu</dd></div></dl></aside></div></section>''' % (
+<aside class="about-side">%s<dl class="facts stacked"><div><dt>All India</dt><dd>Delivery to every state</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div><div><dt>%s</dt><dd>Fitting in and around Salem</dd></div></dl></aside></div></section>''' % (
     esc(ADDR_TEXT), imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior finished with WPC louvre panels', variant='card'), CFG['city']) + cta_band()
-page('/about/', 'About Skandha Interiors | PVC & WPC Supplier in Salem', 'Skandha Interiors supplies PVC, UPVC and WPC interior and exterior products to homeowners, architects, contractors and dealers from Dadagapatty, Salem.',
+page('/about/', 'About Skandha Interiors | One Place for Interior & Exterior', 'Skandha Interiors supplies interior and exterior products in one place, delivered across India to homeowners and businesses, with fitting in and around Salem.',
      about, active='/about/', og='assets/og/about.jpg', og_alt='House exterior with WPC louvre panels — About Skandha Interiors', trail=[('Home', '/'), ('About', '/about/')],
      ld=[{'@type': 'AboutPage', '@id': DOMAIN + '/about/#page', 'url': DOMAIN + '/about/', 'name': 'About Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- FAQ
-page('/faq/', 'Questions & Answers | Skandha Interiors, Salem', 'Answers about PVC, UPVC and WPC panels: differences, sizes, outdoor use, installation, colours, pricing and areas served by Skandha Interiors in Salem.',
+page('/faq/', 'Questions & Answers | Skandha Interiors, Salem', 'Answers about delivery across India, fitting in Salem, retail and trade orders, colours, sizes and pricing at Skandha Interiors.',
      phead('Questions and answers', 'Quick answers about our products, sizes, installation and pricing.') + '<section><div class="container narrow">%s<p class="more">Still have a question? <a class="link-more" href="/contact/">Contact us</a></p></div></section>' % faq_html(FAQ) + cta_band(),
      active='/faq/', og='assets/og/faq.jpg', og_alt='Room finished with decorative mouldings — questions and answers', trail=[('Home', '/'), ('Questions and answers', '/faq/')], ld=[faq_ld(FAQ)])
 
@@ -417,7 +422,7 @@ maps = 'https://www.google.com/maps/search/?api=1&query=' + quote('%s, %s, %s' %
 contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send an enquiry and we will get back to you.') + '''
 <section><div class="container split"><div><h2>Store details</h2><ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li>
 <li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul>
-<p class="muted">Follow our work</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
+<p class="muted">Find us on social media</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
 page('/contact/', 'Contact Skandha Interiors | Dadagapatty, Salem', 'Call, visit or send an enquiry to Skandha Interiors, 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Open Monday to Sunday.',
      contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
@@ -448,14 +453,14 @@ page('/404.html', 'Page not found | Skandha Interiors', 'The page you are lookin
 urls = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, TODAY, '1.0' if p == '/' else ('0.8' if p.count('/') <= 2 else '0.6')) for u, p in SITEMAP)
 W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
 W('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n' % DOMAIN)
-llms = ['# %s' % NAME, '', '> Supplier of PVC, UPVC and WPC interior and exterior products in Salem, Tamil Nadu, India: seamless PVC wall panels, pastel fluted panels, WPC exterior louvre panels and decorative mouldings. Serves homeowners (retail) and architects, contractors and dealers (trade). Prices are on request.', '',
+llms = ['# %s' % NAME, '', '> One-stop supplier of interior and exterior products (wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings) based in Salem, Tamil Nadu, India. Delivers across India. Sells to homeowners (B2C) and to architects, contractors and dealers (B2B). Fitting is available in and around Salem. Prices are on request.', '',
          '## Key pages', '', '- [Home](%s/): overview of the business and featured products' % DOMAIN, '- [Products](%s/products/): all collections and products' % DOMAIN]
 llms += ['- [%s](%s/products/%s/): %s' % (c['name'], DOMAIN, c['slug'], c['desc']) for c in CATS]
 llms += ['- [About](%s/about/): who we are and how we work' % DOMAIN, '- [Questions and answers](%s/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing' % DOMAIN, '- [Contact](%s/contact/): address, phone numbers, opening hours, enquiry form' % DOMAIN, '', '## Products', '']
 llms += ['- [%s](%s%s): %s Size: %s.' % (p['name'], DOMAIN, p['path'], p['summary'], p['size']) for p in PRODUCTS]
-llms += ['', '## Business details', '', '- Address: %s' % ADDR_TEXT, '- Phone: %s, %s' % (CFG['phone1'], CFG['phone2']), '- Hours: %s; %s' % tuple(CFG['hours_text']), '- Service area: Salem and nearby districts', '']
+llms += ['', '## Business details', '', '- Address: %s' % ADDR_TEXT, '- Phone: %s, %s' % (CFG['phone1'], CFG['phone2']), '- Hours: %s; %s' % tuple(CFG['hours_text']), '- Delivery: all over India. Fitting: in and around Salem', '']
 W('llms.txt', '\n'.join(llms))
-W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'description': 'PVC, UPVC and WPC interior and exterior products in Salem', 'start_url': '/', 'display': 'browser',
+W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'description': 'Interior and exterior products delivered across India, from Salem', 'start_url': '/', 'display': 'browser',
     'background_color': '#FAF8F4', 'theme_color': '#0A1B4D', 'icons': [{'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n')
 
 # ---------------------------------------------------------------- analytics init, security header files (all share one CSP)

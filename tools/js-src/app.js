@@ -15,10 +15,6 @@
   var lastFocus = null;
   function openLayer(layer, focusEl) { lastFocus = document.activeElement; layer.hidden = false; document.body.classList.add('lock'); (focusEl || layer.querySelector('button')).focus(); }
   function closeLayer(layer) { layer.hidden = true; document.body.classList.remove('lock'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { var open = document.querySelector('.ig-pop:not([hidden])'); if (open) closeLayer(open); }
-  });
-
   /* ---------- mobile menu ---------- */
   var navBtn = $('nav-toggle'), nav = $('main-nav');
   if (navBtn && nav) {
@@ -38,18 +34,6 @@
     nav.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
     nav.addEventListener('touchmove', function (e) { if (ty !== null && Math.abs(e.touches[0].clientY - ty) > 24 && nav.scrollHeight <= nav.clientHeight + 1) { setNav(false); ty = null; } }, { passive: true });
     nav.addEventListener('wheel', function () { if (nav.scrollHeight <= nav.clientHeight + 1) setNav(false); }, { passive: true });
-  }
-
-  /* ---------- Instagram follow pop-up ---------- */
-  var igPop = $('ig-pop');
-  if (igPop) {
-    document.querySelectorAll('a[data-ig]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); openLayer(igPop, $('ig-follow')); });
-    });
-    $('ig-close').addEventListener('click', function () { closeLayer(igPop); });
-    $('ig-later').addEventListener('click', function () { closeLayer(igPop); });
-    $('ig-follow').addEventListener('click', function () { closeLayer(igPop); });
-    igPop.addEventListener('click', function (e) { if (e.target === igPop) closeLayer(igPop); });
   }
 
   /* ---------- product photo gallery ---------- */
