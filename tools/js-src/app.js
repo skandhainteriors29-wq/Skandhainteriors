@@ -65,6 +65,20 @@
       if (count) count.textContent = 'Photo ' + (idx + 1) + ' of ' + links.length;
     };
     links.forEach(function (a, n) { a.addEventListener('click', function (e) { e.preventDefault(); show(n); }); });
+    /* colour chips: show that colour's photo in the main frame */
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.swatches .swatch'));
+    var origShow = show;
+    show = function (i) { origShow(i); chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); };
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        main.setAttribute('src', b.getAttribute('data-src')); main.setAttribute('alt', b.getAttribute('data-alt'));
+        main.setAttribute('width', b.getAttribute('data-w')); main.setAttribute('height', b.getAttribute('data-h'));
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+        links.forEach(function (l) { l.removeAttribute('aria-current'); });
+        if (count) count.textContent = 'Colour: ' + b.textContent;
+        var r = gal.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) gal.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    });
     if (links.length > 1) {
       var frame = gal.querySelector('.gallery-main');
       var prev = el('button', { class: 's-btn s-prev', type: 'button', 'aria-label': 'Previous photo' }, '‹');

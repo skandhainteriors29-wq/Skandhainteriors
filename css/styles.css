@@ -172,3 +172,8 @@ img,svg,video,table{max-width:100%}
 .colours h2{margin:0 0 .6rem}
 .swatches{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;max-height:11.5rem;overflow:auto}
 .swatches li{padding:.3rem .7rem;border:1px solid var(--line,#e3ded2);border-radius:999px;background:#fff;font-size:.85rem;line-height:1.3}
+
+button.swatch{font:inherit;font-size:.85rem;line-height:1.3;padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;transition:all .15s}
+button.swatch:hover{border-color:var(--blue);color:var(--blue)}
+button.swatch[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+button.swatch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

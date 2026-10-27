@@ -15,6 +15,8 @@ PRODUCTS = DATA['products']
 for _p in PRODUCTS:   # schema: Product { id, name, colours[], slideImages[], description?, price? }  (no prices are shown on the site)
     _p['images'] = _p.get('slideImages') or _p['images']
     _p['colours'] = _p.get('colours') or []
+    _p['colourImages'] = _p.get('colourImages') or []   # one photo per colour, parallel to colours[]; shown when a colour is chosen
+    _p['gallery'] = [i for i in _p['images'] if i not in _p['colourImages']] or _p['images'][:1]
     if not _p.get('code'):
         _n = len(_p['colours']); _p['code'] = '%d colours' % _n if _n > 1 else (_p['colours'][0] if _n == 1 else _p['material'])
 DOMAIN = CFG['domain'].rstrip('/'); NAME = CFG['name']; TODAY = datetime.date.today().isoformat()
@@ -95,7 +97,7 @@ def make_variant(src_rel, folder, width, q):
         im.save(op, 'JPEG', quality=q, optimize=True, progressive=True)
     return out
 VARS = {}
-all_src = set(i for p in PRODUCTS for i in p['images']) | set(c['hero'] for c in CATS) | {'assets/images/gallery/hero-living-room.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
+all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/gallery/hero-living-room.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
 def imgtag(rel, alt, cls='', lazy=True, variant=None):
@@ -352,7 +354,7 @@ for c in CATS:
 
 # ---------------------------------------------------------------- PRODUCT PAGES
 for p in PRODUCTS:
-    c = p['cat']; imgs = p['images']; n = len(imgs)
+    c = p['cat']; imgs = p['gallery']; n = len(imgs)
     alts = ['%s — %s%s' % (p['name'], c['name'], '' if n == 1 else ' (photo %d of %d)' % (i + 1, n)) for i in range(n)]
     w0, h0 = dims(imgs[0]); thumbs = ''
     if n > 1:
@@ -362,9 +364,14 @@ for p in PRODUCTS:
         imgs[0], esc(alts[0]), w0, h0, thumbs, '<p class="gallery-count muted small" aria-live="polite">Photo 1 of %d</p>' % n if n > 1 else '')
     specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in p['specs'])
     feats = ''.join('<li>%s</li>' % esc(f) for f in p['features'])
-    cl = p['colours']
-    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2><ul class="swatches">%s</ul></div>' % (
-        'Colours' if len(cl) > 1 else 'Colour', len(cl), ''.join('<li>%s</li>' % esc(c_) for c_ in cl))) if cl else ''
+    cl = p['colours']; ci = p['colourImages']
+    def chip(k, c_):
+        if len(ci) == len(cl):
+            wi, hi = dims(ci[k])
+            return '<li><button type="button" class="swatch" aria-pressed="false" data-src="/%s" data-w="%d" data-h="%d" data-alt="%s">%s</button></li>' % (ci[k], wi, hi, esc('%s in %s — %s' % (p['name'], c_, c['name'])), esc(c_))
+        return '<li>%s</li>' % esc(c_)
+    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2>%s<ul class="swatches">%s</ul></div>' % (
+        'Colours' if len(cl) > 1 else 'Colour', len(cl), '<p class="muted small">Tap a colour to see it in the photo.</p>' if len(ci) == len(cl) and cl else '', ''.join(chip(k, c_) for k, c_ in enumerate(cl)))) if cl else ''
     rel = [q for q in PRODUCTS if q['category'] == p['category'] and q is not p][:3]
     if len(rel) < 3: rel += [q for q in PRODUCTS if q['category'] != p['category']][:3 - len(rel)]
     body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
