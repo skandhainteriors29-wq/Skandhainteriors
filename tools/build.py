@@ -493,7 +493,6 @@ def patch(rel, pattern, repl):
     open(pth, 'w', encoding='utf-8', newline='\n').write(t2)
 patch('_headers', r"(Content-Security-Policy: )[^\n]*", lambda m: m.group(1) + csp(True))
 patch('.htaccess', r'(Header always set Content-Security-Policy ")[^"]*(")', lambda m: m.group(1) + csp(True) + m.group(2))
-patch('server/server.js', r"('Content-Security-Policy': \")[^\"]*(\")", lambda m: m.group(1) + csp(True) + m.group(2))
 
 # Vercel does not read _headers or .htaccess, so write the same headers in vercel.json
 sec = [('Content-Security-Policy', csp(True)), ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'DENY'),

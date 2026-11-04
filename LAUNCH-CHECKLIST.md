@@ -2,7 +2,7 @@
 
 ## Before going live
 1. **Domain** — put the real domain in `tools/site.config.json` ("domain"), run `python tools/build.py`, commit, push.
-2. **Hosting + HTTPS padlock** — Netlify (drag the folder minus `server/ data/ tools/ local-only/ .git`) or GoDaddy cPanel. Add the domain; turn on the free SSL certificate (Netlify: automatic; cPanel: "SSL/TLS Status" → Run AutoSSL). Open `https://<domain>` and confirm the padlock; `http://` must redirect to `https://`.
+2. **Hosting + HTTPS padlock** — Netlify (drag the folder minus `tools/ local-only/ .git`) or GoDaddy cPanel. Add the domain; turn on the free SSL certificate (Netlify: automatic; cPanel: "SSL/TLS Status" → Run AutoSSL). Open `https://<domain>` and confirm the padlock; `http://` must redirect to `https://`.
 3. **Contact form** — on the live site send a real enquiry from your phone; confirm it opens the chat with the message filled in, press Send, and confirm it arrives on +91 93637 77836.
 4. **Phone test** — open every page on a real Android and iPhone (Chrome + Safari): menu, product gallery swipe, call links, chat button, form.
 
