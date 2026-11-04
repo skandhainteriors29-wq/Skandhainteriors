@@ -174,7 +174,7 @@ def csp(headers=False):
     sc = "'self'" + (' https://www.googletagmanager.com' if GA else '')
     im = "'self' data:" + (' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com' if GA else '')
     cn = "'self'" + (' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' if GA else '')
-    return "default-src 'self'; script-src %s; style-src 'self'; img-src %s; connect-src %s; object-src 'none'; base-uri 'self'; form-action 'self'%s" % (sc, im, cn, "; frame-ancestors 'none'" if headers else '')
+    return "default-src 'self'; script-src %s; style-src 'self'; img-src %s; connect-src %s; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'%s" % (sc, im, cn, "; frame-ancestors 'none'" if headers else '')
 CSP = csp()
 NAV = [('/', 'Home'), ('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
@@ -219,7 +219,7 @@ def business_ld():
     return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
         'keywords': 'interior products in Salem, Salem interior products, interior shop in Salem, interior designer materials Salem',
         'description': 'One-stop supplier of interior and exterior products — wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf, wallpaper and mouldings — based in Salem, Tamil Nadu and delivering across India to homeowners and businesses.',
-        'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
+        'hasMap': MAP_DIR, 'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
         **({'email': EMAIL} if EMAIL else {}),
         'address': {'@type': 'PostalAddress', 'streetAddress': CFG['street'], 'addressLocality': CFG['city'], 'postalCode': CFG['postal'], 'addressRegion': CFG['region'], 'addressCountry': 'IN'},
         'areaServed': [{'@type': 'Country', 'name': 'India'}, {'@type': 'City', 'name': 'Salem'}],
@@ -303,6 +303,15 @@ def cta_band(h='Planning a wall or facade?', t='Tell us the space and size. We w
     return '<section class="cta-band"><div class="container cta-inner"><div><h2>%s</h2><p>%s</p></div><a class="btn btn-light" href="/contact/">Request a quote</a></div></section>' % (esc(h), esc(t))
 def phead(h1, lede): return '<section class="page-head"><div class="container"><h1>%s</h1><p class="lede">%s</p></div></section>' % (esc(h1), esc(lede))
 
+MAPQ = '%s, %s, %s, %s %s' % (NAME, CFG['street'], CFG['city'], CFG['region'], CFG['postal'])
+MAP_DIR = 'https://www.google.com/maps/search/?api=1&query=' + quote(MAPQ)
+MAP_EMBED = 'https://www.google.com/maps?q=' + quote(MAPQ) + '&hl=en&z=16&output=embed'
+def shopmap(h='Visit our shop in Salem'):
+    return ('<section id="shop" class="soft"><div class="container split"><div><h2>%s</h2><p class="lede">Come and see the products in person. Our shop is on Trichy Main Road in Dadagapatty, Salem.</p>'
+            '<ul class="contact-list"><li><b>Address</b><span>%s</span></li><li><b>Hours</b><span>%s<br>%s</span></li></ul>'
+            '<p><a class="btn btn-primary" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a> <a class="btn btn-outline" href="tel:%s">Call the shop</a></p></div>'
+            '<div class="map-wrap"><iframe class="map-frame" src="%s" title="Map showing the Skandha Interiors shop in Dadagapatty, Salem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>'
+            ) % (esc(h), esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), esc(MAP_DIR), CFG['phone1_tel'], esc(MAP_EMBED))
 # ---------------------------------------------------------------- HOME
 feat_ids = ['seamless-rf-01', 'pastel-fluted-panel', 'wpc-exterior-panel', 'louver-wide-10in', 'lvt-flooring', 'cladding-l-profile']
 feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
@@ -329,13 +338,13 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
 <ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li><li><b>Address</b><span>%s</span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul></div>
 <div class="form-card">%s</div></div></section>
-<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
+%s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
     imgtag('assets/images/gallery/hero-living-room.jpg', 'Living room TV wall finished with seamless wood-finish PVC panels', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS), SALEM_LINKS,
-    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), faq_html(FAQ[:4]))
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
      'Interior products and interior designer materials in Salem: wall panels, louvers, ceilings, cladding, flooring, turf. Delivered across India. Skandha Interiors.',
      home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
@@ -434,7 +443,7 @@ contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send 
 <section><div class="container split"><div><h2>Store details</h2><ul class="contact-list"><li><b>Phone</b><span><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a></span></li>
 <li><b>Address</b><span>%s<br><a class="link-more" href="%s" target="_blank" rel="noopener noreferrer">Get directions</a></span></li>%s<li><b>Hours</b><span>%s<br>%s</span></li></ul>
 <p class="muted">Find us on social media</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
-    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock())
+    CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock()) + shopmap('Find our shop on the map')
 page('/contact/', 'Contact Skandha Interiors | Interior Shop in Salem', 'Interior products shop in Salem: 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Call, visit or send an enquiry. Open Monday to Sunday.',
      contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
@@ -471,6 +480,7 @@ llms += ['- [About](%s/about/): who we are and how we work' % DOMAIN, '- [Questi
 llms += ['- [%s](%s%s): %s Size: %s.' % (p['name'], DOMAIN, p['path'], p['summary'], p['size']) for p in PRODUCTS]
 llms += ['', '## Business details', '', '- Address: %s' % ADDR_TEXT, '- Phone: %s, %s' % (CFG['phone1'], CFG['phone2']), '- Hours: %s; %s' % tuple(CFG['hours_text']), '- Delivery: all over India. Fitting: in and around Salem', '']
 W('llms.txt', '\n'.join(llms))
+W('.well-known/security.txt', 'Contact: mailto:%s\nExpires: 2027-11-05T00:00:00.000Z\nPreferred-Languages: en, ta\nCanonical: %s/.well-known/security.txt\n' % (EMAIL or 'skandhainteriors29@gmail.com', DOMAIN))
 W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'description': 'Interior and exterior products delivered across India, from Salem', 'start_url': '/', 'display': 'browser',
     'background_color': '#FAF8F4', 'theme_color': '#0A1B4D', 'icons': [{'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n')
 

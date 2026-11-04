@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.skandhainteriors.com/sitemap.xml
+Sitemap: https://skandhainteriors.vercel.app/sitemap.xml
