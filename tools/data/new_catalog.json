@@ -3275,5 +3275,362 @@
     "src": 112
    }
   ]
+ },
+ "vertical-garden": {
+  "designs": [
+   {
+    "name": "Classic Green Mix",
+    "image": "assets/images/products/vertical-garden-classic-green-mix.jpg",
+    "w": 491,
+    "h": 515,
+    "src": 5
+   },
+   {
+    "name": "Wildflower Meadow",
+    "image": "assets/images/products/vertical-garden-wildflower-meadow.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 6
+   },
+   {
+    "name": "Tropical Burgundy Mix",
+    "image": "assets/images/products/vertical-garden-tropical-burgundy-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 7
+   },
+   {
+    "name": "Fresh Fern Green",
+    "image": "assets/images/products/vertical-garden-fresh-fern-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 8
+   },
+   {
+    "name": "Rainforest Mix",
+    "image": "assets/images/products/vertical-garden-rainforest-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 9
+   },
+   {
+    "name": "Red Berry Green",
+    "image": "assets/images/products/vertical-garden-red-berry-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 10
+   },
+   {
+    "name": "Lush Boxwood",
+    "image": "assets/images/products/vertical-garden-lush-boxwood.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 11
+   },
+   {
+    "name": "Fern and Ivy",
+    "image": "assets/images/products/vertical-garden-fern-and-ivy.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 12
+   },
+   {
+    "name": "Bright Spring Green",
+    "image": "assets/images/products/vertical-garden-bright-spring-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 13
+   },
+   {
+    "name": "Bamboo Leaf Mix",
+    "image": "assets/images/products/vertical-garden-bamboo-leaf-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 14
+   },
+   {
+    "name": "Jungle Palm",
+    "image": "assets/images/products/vertical-garden-jungle-palm.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 15
+   },
+   {
+    "name": "Tropical Fern",
+    "image": "assets/images/products/vertical-garden-tropical-fern.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 16
+   },
+   {
+    "name": "Red Blossom Green",
+    "image": "assets/images/products/vertical-garden-red-blossom-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 17
+   },
+   {
+    "name": "Ivy Cascade",
+    "image": "assets/images/products/vertical-garden-ivy-cascade.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 18
+   },
+   {
+    "name": "Burgundy Leaf Mix",
+    "image": "assets/images/products/vertical-garden-burgundy-leaf-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 19
+   },
+   {
+    "name": "Golden Croton Mix",
+    "image": "assets/images/products/vertical-garden-golden-croton-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 20
+   },
+   {
+    "name": "White Lily Green",
+    "image": "assets/images/products/vertical-garden-white-lily-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 21
+   },
+   {
+    "name": "White Blossom Green",
+    "image": "assets/images/products/vertical-garden-white-blossom-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 22
+   },
+   {
+    "name": "Red Bud Green",
+    "image": "assets/images/products/vertical-garden-red-bud-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 23
+   },
+   {
+    "name": "Autumn Accent Mix",
+    "image": "assets/images/products/vertical-garden-autumn-accent-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 24
+   },
+   {
+    "name": "Wild Garden Mix",
+    "image": "assets/images/products/vertical-garden-wild-garden-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 25
+   },
+   {
+    "name": "Rustic Fern Mix",
+    "image": "assets/images/products/vertical-garden-rustic-fern-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 26
+   },
+   {
+    "name": "Dense Leaf Green",
+    "image": "assets/images/products/vertical-garden-dense-leaf-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 27
+   },
+   {
+    "name": "Orange Bird of Paradise",
+    "image": "assets/images/products/vertical-garden-orange-bird-of-paradise.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 28
+   },
+   {
+    "name": "Forest Floor Mix",
+    "image": "assets/images/products/vertical-garden-forest-floor-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 29
+   },
+   {
+    "name": "Mixed Hedge",
+    "image": "assets/images/products/vertical-garden-mixed-hedge.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 30
+   },
+   {
+    "name": "Two Tone Patchwork",
+    "image": "assets/images/products/vertical-garden-two-tone-patchwork.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 31
+   },
+   {
+    "name": "Purple Leaf Mix",
+    "image": "assets/images/products/vertical-garden-purple-leaf-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 32
+   },
+   {
+    "name": "Crimson Fern Mix",
+    "image": "assets/images/products/vertical-garden-crimson-fern-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 33
+   },
+   {
+    "name": "Golden Tropical Mix",
+    "image": "assets/images/products/vertical-garden-golden-tropical-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 34
+   },
+   {
+    "name": "Pink Berry Green",
+    "image": "assets/images/products/vertical-garden-pink-berry-green.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 35
+   },
+   {
+    "name": "Purple Burgundy Cascade",
+    "image": "assets/images/products/vertical-garden-purple-burgundy-cascade.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 36
+   },
+   {
+    "name": "Lime Blossom",
+    "image": "assets/images/products/vertical-garden-lime-blossom.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 37
+   },
+   {
+    "name": "Bright Tropical Mix",
+    "image": "assets/images/products/vertical-garden-bright-tropical-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 38
+   },
+   {
+    "name": "Pink Bougainvillea",
+    "image": "assets/images/products/vertical-garden-pink-bougainvillea.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 39
+   },
+   {
+    "name": "Yellow Croton Mix",
+    "image": "assets/images/products/vertical-garden-yellow-croton-mix.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 40
+   },
+   {
+    "name": "Light Lime Leaf",
+    "image": "assets/images/products/vertical-garden-light-lime-leaf.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 41
+   },
+   {
+    "name": "Jasmine White Blossom",
+    "image": "assets/images/products/vertical-garden-jasmine-white-blossom.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 42
+   },
+   {
+    "name": "Moss Grass",
+    "image": "assets/images/products/vertical-garden-moss-grass.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 43
+   },
+   {
+    "name": "Moss Pebble",
+    "image": "assets/images/products/vertical-garden-moss-pebble.jpg",
+    "w": 528,
+    "h": 510,
+    "src": 44
+   },
+   {
+    "name": "Half Panel Burgundy Mix",
+    "image": "assets/images/products/vertical-garden-half-panel-burgundy-mix.jpg",
+    "w": 350,
+    "h": 632,
+    "src": 101
+   },
+   {
+    "name": "Half Panel Yellow Blossom",
+    "image": "assets/images/products/vertical-garden-half-panel-yellow-blossom.jpg",
+    "w": 361,
+    "h": 632,
+    "src": 102
+   },
+   {
+    "name": "Half Panel Red Leaf Mix",
+    "image": "assets/images/products/vertical-garden-half-panel-red-leaf-mix.jpg",
+    "w": 744,
+    "h": 642,
+    "src": 103
+   },
+   {
+    "name": "Trellis Lime Leaf",
+    "image": "assets/images/products/vertical-garden-trellis-lime-leaf.jpg",
+    "w": 744,
+    "h": 452,
+    "src": 104
+   },
+   {
+    "name": "Trellis Yellow Leaf",
+    "image": "assets/images/products/vertical-garden-trellis-yellow-leaf.jpg",
+    "w": 744,
+    "h": 462,
+    "src": 105
+   },
+   {
+    "name": "Trellis Light Green",
+    "image": "assets/images/products/vertical-garden-trellis-light-green.jpg",
+    "w": 744,
+    "h": 462,
+    "src": 106
+   },
+   {
+    "name": "Trellis Red Blossom",
+    "image": "assets/images/products/vertical-garden-trellis-red-blossom.jpg",
+    "w": 744,
+    "h": 462,
+    "src": 107
+   },
+   {
+    "name": "Trellis Dense Green",
+    "image": "assets/images/products/vertical-garden-trellis-dense-green.jpg",
+    "w": 744,
+    "h": 462,
+    "src": 108
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/vertical-garden-room-1.jpg",
+    "w": 639,
+    "h": 316
+   },
+   {
+    "image": "assets/images/products/vertical-garden-room-2.jpg",
+    "w": 639,
+    "h": 316
+   },
+   {
+    "image": "assets/images/products/vertical-garden-room-3.jpg",
+    "w": 639,
+    "h": 316
+   }
+  ]
  }
 }

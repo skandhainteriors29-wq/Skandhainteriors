@@ -1,0 +1,48 @@
+5 | Classic Green Mix
+6 | Wildflower Meadow
+7 | Tropical Burgundy Mix
+8 | Fresh Fern Green
+9 | Rainforest Mix
+10 | Red Berry Green
+11 | Lush Boxwood
+12 | Fern and Ivy
+13 | Bright Spring Green
+14 | Bamboo Leaf Mix
+15 | Jungle Palm
+16 | Tropical Fern
+17 | Red Blossom Green
+18 | Ivy Cascade
+19 | Burgundy Leaf Mix
+20 | Golden Croton Mix
+21 | White Lily Green
+22 | White Blossom Green
+23 | Red Bud Green
+24 | Autumn Accent Mix
+25 | Wild Garden Mix
+26 | Rustic Fern Mix
+27 | Dense Leaf Green
+28 | Orange Bird of Paradise
+29 | Forest Floor Mix
+30 | Mixed Hedge
+31 | Two Tone Patchwork
+32 | Purple Leaf Mix
+33 | Crimson Fern Mix
+34 | Golden Tropical Mix
+35 | Pink Berry Green
+36 | Purple Burgundy Cascade
+37 | Lime Blossom
+38 | Bright Tropical Mix
+39 | Pink Bougainvillea
+40 | Yellow Croton Mix
+41 | Light Lime Leaf
+42 | Jasmine White Blossom
+43 | Moss Grass
+44 | Moss Pebble
+101 | Half Panel Burgundy Mix
+102 | Half Panel Yellow Blossom
+103 | Half Panel Red Leaf Mix
+104 | Trellis Lime Leaf
+105 | Trellis Yellow Leaf
+106 | Trellis Light Green
+107 | Trellis Red Blossom
+108 | Trellis Dense Green
