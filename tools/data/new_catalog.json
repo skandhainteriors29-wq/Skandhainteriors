@@ -3811,5 +3811,488 @@
     "src": 50
    }
   ]
+ },
+ "3d-ceiling-pvc-panels": {
+  "designs": [
+   {
+    "name": "Antique Cream Pearl",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-antique-cream-pearl.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 10
+   },
+   {
+    "name": "Dark Patina Red",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-dark-patina-red.jpg",
+    "w": 261,
+    "h": 261,
+    "src": 11
+   },
+   {
+    "name": "Antique Mocha",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-antique-mocha.jpg",
+    "w": 182,
+    "h": 183,
+    "src": 12
+   },
+   {
+    "name": "Antique White",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-antique-white.jpg",
+    "w": 192,
+    "h": 193,
+    "src": 13
+   },
+   {
+    "name": "Antique Teakwood",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-antique-teakwood.jpg",
+    "w": 257,
+    "h": 257,
+    "src": 14
+   },
+   {
+    "name": "Antique White Pearl",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-antique-white-pearl.jpg",
+    "w": 194,
+    "h": 198,
+    "src": 15
+   },
+   {
+    "name": "Blue Curacao",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-blue-curacao.jpg",
+    "w": 185,
+    "h": 181,
+    "src": 20
+   },
+   {
+    "name": "Copper Aqua",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-copper-aqua.jpg",
+    "w": 261,
+    "h": 261,
+    "src": 21
+   },
+   {
+    "name": "Black and White Classic",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-black-and-white-classic.jpg",
+    "w": 186,
+    "h": 186,
+    "src": 22
+   },
+   {
+    "name": "Aqua Satin",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-aqua-satin.jpg",
+    "w": 193,
+    "h": 193,
+    "src": 23
+   },
+   {
+    "name": "Arabian Green",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-arabian-green.jpg",
+    "w": 258,
+    "h": 259,
+    "src": 24
+   },
+   {
+    "name": "Artists Dream Octagon",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-artists-dream-octagon.jpg",
+    "w": 193,
+    "h": 192,
+    "src": 25
+   },
+   {
+    "name": "Californian Coral",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-californian-coral.jpg",
+    "w": 261,
+    "h": 262,
+    "src": 30
+   },
+   {
+    "name": "Blue Dove",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-blue-dove.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 31
+   },
+   {
+    "name": "Chef Special",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-chef-special.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 32
+   },
+   {
+    "name": "Crimson",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-crimson.jpg",
+    "w": 194,
+    "h": 192,
+    "src": 33
+   },
+   {
+    "name": "Chocolate and Vanilla",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-chocolate-and-vanilla.jpg",
+    "w": 262,
+    "h": 261,
+    "src": 34
+   },
+   {
+    "name": "Damaged Tin",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-damaged-tin.jpg",
+    "w": 193,
+    "h": 193,
+    "src": 35
+   },
+   {
+    "name": "Dark Lava",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-dark-lava.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 40
+   },
+   {
+    "name": "Desert Sand",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-desert-sand.jpg",
+    "w": 261,
+    "h": 262,
+    "src": 41
+   },
+   {
+    "name": "Weathered Silver",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-weathered-silver.jpg",
+    "w": 182,
+    "h": 181,
+    "src": 42
+   },
+   {
+    "name": "Gold Mine Rosette",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-mine-rosette.jpg",
+    "w": 192,
+    "h": 193,
+    "src": 43
+   },
+   {
+    "name": "Rose Suede",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-rose-suede.jpg",
+    "w": 258,
+    "h": 258,
+    "src": 44
+   },
+   {
+    "name": "Golden Swan",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-golden-swan.jpg",
+    "w": 193,
+    "h": 193,
+    "src": 45
+   },
+   {
+    "name": "Medieval Blue",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-medieval-blue.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 50
+   },
+   {
+    "name": "Natural Patina",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-natural-patina.jpg",
+    "w": 261,
+    "h": 262,
+    "src": 51
+   },
+   {
+    "name": "Pink Lady Lace",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-pink-lady-lace.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 52
+   },
+   {
+    "name": "Regal Jewel",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-regal-jewel.jpg",
+    "w": 192,
+    "h": 194,
+    "src": 53
+   },
+   {
+    "name": "Royal Green",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-royal-green.jpg",
+    "w": 258,
+    "h": 258,
+    "src": 54
+   },
+   {
+    "name": "Royal Ruby",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-royal-ruby.jpg",
+    "w": 193,
+    "h": 192,
+    "src": 55
+   },
+   {
+    "name": "Silver Robin",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-silver-robin.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 60
+   },
+   {
+    "name": "Stained Metal",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-stained-metal.jpg",
+    "w": 261,
+    "h": 262,
+    "src": 61
+   },
+   {
+    "name": "Sunny Brown",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-sunny-brown.jpg",
+    "w": 181,
+    "h": 181,
+    "src": 62
+   },
+   {
+    "name": "Turquoise Porcelain",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-turquoise-porcelain.jpg",
+    "w": 192,
+    "h": 193,
+    "src": 63
+   },
+   {
+    "name": "Vintage Tin",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-vintage-tin.jpg",
+    "w": 258,
+    "h": 258,
+    "src": 64
+   },
+   {
+    "name": "Gold Aqua",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-aqua.jpg",
+    "w": 193,
+    "h": 193,
+    "src": 65
+   },
+   {
+    "name": "Gold Blue",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-blue.jpg",
+    "w": 181,
+    "h": 180,
+    "src": 70
+   },
+   {
+    "name": "Gold Parrot Green",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-parrot-green.jpg",
+    "w": 262,
+    "h": 261,
+    "src": 71
+   },
+   {
+    "name": "Gold Red Blue",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-red-blue.jpg",
+    "w": 182,
+    "h": 182,
+    "src": 72
+   },
+   {
+    "name": "Gold Sky Blue",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-sky-blue.jpg",
+    "w": 192,
+    "h": 192,
+    "src": 73
+   },
+   {
+    "name": "Brazilian Oak",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-brazilian-oak.jpg",
+    "w": 257,
+    "h": 256,
+    "src": 74
+   },
+   {
+    "name": "Cream Crackle",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-cream-crackle.jpg",
+    "w": 197,
+    "h": 198,
+    "src": 75
+   },
+   {
+    "name": "Old Tin Roof",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-old-tin-roof.jpg",
+    "w": 181,
+    "h": 180,
+    "src": 80
+   },
+   {
+    "name": "River Stone",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-river-stone.jpg",
+    "w": 261,
+    "h": 263,
+    "src": 81
+   },
+   {
+    "name": "Simply Rustic",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-simply-rustic.jpg",
+    "w": 182,
+    "h": 181,
+    "src": 82
+   },
+   {
+    "name": "Mocha",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-mocha.jpg",
+    "w": 194,
+    "h": 194,
+    "src": 83
+   },
+   {
+    "name": "Patina Copper",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-patina-copper.jpg",
+    "w": 258,
+    "h": 258,
+    "src": 84
+   },
+   {
+    "name": "Patina Deep and Dark",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-patina-deep-and-dark.jpg",
+    "w": 193,
+    "h": 192,
+    "src": 85
+   },
+   {
+    "name": "Rustic Turquoise",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-rustic-turquoise.jpg",
+    "w": 187,
+    "h": 189,
+    "src": 90
+   },
+   {
+    "name": "Silver Aqua",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-silver-aqua.jpg",
+    "w": 268,
+    "h": 267,
+    "src": 91
+   },
+   {
+    "name": "Silver Gold",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-silver-gold.jpg",
+    "w": 186,
+    "h": 185,
+    "src": 92
+   },
+   {
+    "name": "Silver Mocha",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-silver-mocha.jpg",
+    "w": 197,
+    "h": 197,
+    "src": 93
+   },
+   {
+    "name": "White Gold",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-white-gold.jpg",
+    "w": 265,
+    "h": 266,
+    "src": 94
+   },
+   {
+    "name": "White Aqua Nine Square",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-white-aqua-nine-square.jpg",
+    "w": 198,
+    "h": 198,
+    "src": 95
+   },
+   {
+    "name": "White Rose",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-white-rose.jpg",
+    "w": 260,
+    "h": 260,
+    "src": 100
+   },
+   {
+    "name": "Teakwood",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-teakwood.jpg",
+    "w": 179,
+    "h": 179,
+    "src": 101
+   },
+   {
+    "name": "White Pearl Gold",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-white-pearl-gold.jpg",
+    "w": 181,
+    "h": 180,
+    "src": 102
+   },
+   {
+    "name": "Sunflower Medallion",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-sunflower-medallion.jpg",
+    "w": 256,
+    "h": 256,
+    "src": 103
+   },
+   {
+    "name": "Blue Lace Medallion",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-blue-lace-medallion.jpg",
+    "w": 191,
+    "h": 191,
+    "src": 104
+   },
+   {
+    "name": "Rustic Ocean",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-rustic-ocean.jpg",
+    "w": 190,
+    "h": 190,
+    "src": 105
+   },
+   {
+    "name": "Aqua Tin",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-aqua-tin.jpg",
+    "w": 185,
+    "h": 184,
+    "src": 110
+   },
+   {
+    "name": "Royal Grey",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-royal-grey.jpg",
+    "w": 261,
+    "h": 263,
+    "src": 111
+   },
+   {
+    "name": "Gold Frame Square",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-gold-frame-square.jpg",
+    "w": 181,
+    "h": 180,
+    "src": 112
+   },
+   {
+    "name": "Pink Lady Medallion",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-pink-lady-medallion.jpg",
+    "w": 192,
+    "h": 192,
+    "src": 113
+   },
+   {
+    "name": "Dusty Copper",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-dusty-copper.jpg",
+    "w": 256,
+    "h": 257,
+    "src": 114
+   },
+   {
+    "name": "White Aqua Ring",
+    "image": "assets/images/products/3d-ceiling-pvc-panels-white-aqua-ring.jpg",
+    "w": 193,
+    "h": 192,
+    "src": 115
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/3d-ceiling-pvc-panels-room-1.jpg",
+    "w": 873,
+    "h": 483
+   },
+   {
+    "image": "assets/images/products/3d-ceiling-pvc-panels-room-2.jpg",
+    "w": 873,
+    "h": 483
+   },
+   {
+    "image": "assets/images/products/3d-ceiling-pvc-panels-room-3.jpg",
+    "w": 873,
+    "h": 483
+   }
+  ]
  }
 }
