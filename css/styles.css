@@ -182,3 +182,7 @@ button.swatch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .map-wrap{border-radius:var(--radius,14px);overflow:hidden;border:1px solid rgba(10,27,77,.12);min-height:320px;background:#e9edf5}
 .map-frame{display:block;width:100%;height:100%;min-height:340px;border:0}
 @media(max-width:760px){.map-frame{min-height:280px}}
+
+/* grouped design chips */
+.swatch-group{font-size:.95rem;font-weight:600;margin:1.1rem 0 .45rem}
+.swatch-group+.swatches{margin-top:0}

@@ -2,48 +2,268 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/products/mouldings/moulding-full-round/",
+      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings/moulding-half-round-22-38/",
+      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings/moulding-half-round-45-65/",
+      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-01/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-101/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-102/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-103/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-104/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-107/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/seamless-rf-22/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "destination": "/products/exterior-panels/wpc-exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ps-louvers/louver-coloured-6in/",
+      "destination": "/products/wall-panels/coloured-charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ps-louvers/louver-parametric-10in/",
+      "destination": "/products/wall-panels/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ps-louvers/louver-wide-10in/",
+      "destination": "/products/wall-panels/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ps-louvers/louver-master-8ft/",
+      "destination": "/products/wall-panels/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ceiling-panels/soffit-ceiling-panel/",
+      "destination": "/products/ceiling-panels/soffit-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ceiling-panels/decorative-ceiling-tile/",
+      "destination": "/products/ceiling-panels/3d-ceiling-pvc-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-groove-panels/groove-panel-9ft/",
+      "destination": "/products/wall-panels/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-groove-panels/groove-panel-8ft/",
+      "destination": "/products/wall-panels/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/cladding-louvers-xl/",
+      "destination": "/products/exterior-panels/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/cladding-louvers-5-slat/",
+      "destination": "/products/exterior-panels/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/cladding-louvers-3-slat/",
+      "destination": "/products/exterior-panels/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/cladding-siding-boards/",
+      "destination": "/products/exterior-panels/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/cladding-l-profile/",
+      "destination": "/products/exterior-panels/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-carpets/lvt-flooring/",
+      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-carpets/carpet-loop-pile-block/",
+      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-carpets/carpet-loop-pile-pattern/",
+      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "permanent": true
+    },
+    {
+      "source": "/products/turf-and-garden-mats/artificial-turf/",
+      "destination": "/products/flooring-and-garden/artificial-grass/",
+      "permanent": true
+    },
+    {
+      "source": "/products/turf-and-garden-mats/vertical-garden-mat/",
+      "destination": "/products/flooring-and-garden/vertical-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-decor/designer-wallpaper/",
+      "destination": "/products/decor-and-profiles/wall-decor/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-decor/decorative-wall-panel-2x2/",
+      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-decor/pu-stone-panel/",
+      "destination": "/products/wall-panels/pu-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings/accent-wall-moulding/",
+      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "permanent": true
+    },
+    {
       "source": "/products/pastel-panels/pastel-butterfly-blue/",
-      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-soft-white/",
-      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-mint-green/",
-      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-ivory/",
-      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-slate-grey/",
-      "destination": "/products/pastel-panels/pastel-fluted-panel/",
+      "destination": "/products/wall-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/wpc-exterior-panels/wpc-rawe-01/",
-      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "destination": "/products/exterior-panels/wpc-exterior-panels/",
       "permanent": true
     },
     {
       "source": "/products/wpc-exterior-panels/wpc-rawe-02/",
-      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "destination": "/products/exterior-panels/wpc-exterior-panels/",
       "permanent": true
     },
     {
       "source": "/products/wpc-exterior-panels/wpc-rawe-03/",
-      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "destination": "/products/exterior-panels/wpc-exterior-panels/",
       "permanent": true
     },
     {
       "source": "/products/wpc-exterior-panels/wpc-rawe-04/",
-      "destination": "/products/wpc-exterior-panels/wpc-exterior-panel/",
+      "destination": "/products/exterior-panels/wpc-exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/seamless-pvc-panels/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior-panels/",
+      "destination": "/products/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pastel-panels/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings/",
+      "destination": "/products/decor-and-profiles/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ps-louvers/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/metal-groove-panels/",
+      "destination": "/products/wall-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-cladding/",
+      "destination": "/products/exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-carpets/",
+      "destination": "/products/flooring-and-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/turf-and-garden-mats/",
+      "destination": "/products/flooring-and-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-decor/",
+      "destination": "/products/decor-and-profiles/",
       "permanent": true
     }
   ],

@@ -18,7 +18,7 @@ for _p in PRODUCTS:   # schema: Product { id, name, colours[], slideImages[], de
     _p['colourImages'] = _p.get('colourImages') or []   # one photo per colour, parallel to colours[]; shown when a colour is chosen
     _p['gallery'] = [i for i in _p['images'] if i not in _p['colourImages']] or _p['images'][:1]
     if not _p.get('code'):
-        _n = len(_p['colours']); _p['code'] = '%d colours' % _n if _n > 1 else (_p['colours'][0] if _n == 1 else _p['material'])
+        _n = len(_p['colours']); _p['code'] = '%d designs' % _n if _n > 1 else (_p['colours'][0] if _n == 1 else _p['material'])
 DOMAIN = CFG['domain'].rstrip('/'); NAME = CFG['name']; TODAY = datetime.date.today().isoformat()
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -28,54 +28,36 @@ def W(rel, content):
 
 # ---------------------------------------------------------------- categories & slugs
 CATS = [
- dict(key='seamless', slug='seamless-pvc-panels', name='Seamless PVC Panels', short='Interior walls and ceilings',
-      title='Seamless PVC Wall Panels in Salem', h1='Seamless PVC wall panels',
-      desc='Seamless PVC wall panels for interior walls and ceilings in Salem, Tamil Nadu. Browse RF designs, sizes and photos, then enquire for a quote.',
-      intro='Seamless PVC panels give interior walls and ceilings a clean, joint-free finish. Each board is 12 inches wide and 10 ft long with three panels attached, so a wall goes up quickly. Browse the RF designs below and open any product for photos and details.',
-      hero='assets/images/gallery/seamless-bedroom-clean.jpg', og='assets/images/gallery/hero-living-room.jpg', alt='Bedroom wall finished with seamless wood-finish PVC panels'),
- dict(key='pastel', slug='pastel-panels', name='Pastel Panels', short='Fluted feature walls',
-      title='Pastel Fluted Wall Panels in Salem', h1='Pastel fluted wall panels',
-      desc='Pastel fluted PVC wall panels in soft white, ivory, mint green, butterfly blue and slate grey. View sizes and photos, then enquire in Salem.',
-      intro='Pastel panels bring a soft, fluted texture to feature walls and living spaces. One 6 inch × 9.5 ft panel in five soft colours. Open the product to see every colour and photo.',
-      hero='assets/images/gallery/pastel-room.jpg', alt='Living room with pastel fluted wall panels'),
- dict(key='wpc-exterior', slug='wpc-exterior-panels', name='WPC Exterior', short='Louvres and cladding',
-      title='WPC Exterior Louvre Panels in Salem', h1='WPC exterior louvre panels',
-      desc='WPC exterior louvre panels (RAWE series) for facades, elevations and outdoor feature walls. Termite and water resistant. Enquire in Salem.',
-      intro='The RAWE series of WPC (wood plastic composite) louvre panels is made for facades, elevations, pergolas and outdoor feature walls. Panels are 8 inches wide and 9.5 ft long and come in four tones.',
-      hero='assets/images/gallery/wpc-all-colours.jpg', og='assets/images/gallery/wpc-exterior-house.jpg', alt='WPC louvre panels in four colours'),
- dict(key='moulding', slug='mouldings', name='Mouldings', short='Round and half-round profiles',
-      title='Decorative PVC Mouldings in Salem', h1='Decorative mouldings',
-      desc='Full round and half round decorative mouldings in several widths, supplied in 8 ft lengths. See profiles and sizes, then enquire in Salem.',
-      intro='Decorative mouldings finish edges, corners and panel joins. Choose full round or half round profiles, in several widths, supplied in 8 ft lengths.',
-      hero='assets/images/gallery/moulding-room.jpg', alt='Room finished with decorative mouldings'),
- dict(key='louvers', slug='ps-louvers', name='PS Louvers', short='Slatted feature walls', title='PS Louver Wall Panels in Salem', h1='PS louver wall panels',
-      desc='PS louver wall panels in 6, 10 and 4.75 inch widths with wood, metallic and coloured finishes. Water and termite proof. Enquire in Salem.',
-      intro='PS louver panels add a slatted, sculptural finish to feature walls, TV walls and partitions. Choose from coloured 6 inch louvers, wide 10 inch louvers, parametric profiles and a classic wood-tone collection. All are water proof and quick to install.',
-      hero='assets/images/products/louver-wide-10in-4.jpg', alt='Living room wall finished with wide wood-finish PS louver panels'),
- dict(key='ceiling', slug='ceiling-panels', name='Ceiling Panels', short='Soffit panels and ceiling tiles', title='Soffit Panels and Ceiling Tiles in Salem', h1='Ceiling panels and tiles',
-      desc='Wood-finish soffit ceiling panels with matching trims and decorative embossed ceiling tiles for homes and offices in Salem. Enquire for a quote.',
-      intro='Soffit panels give ceilings, porches and balconies a warm timber finish, and decorative embossed tiles turn a plain ceiling into a feature. Open any product for photos and details.',
-      hero='assets/images/products/soffit-ceiling-panel-2.jpg', alt='Office ceiling and wall finished with wood-finish soffit panels'),
- dict(key='groove', slug='metal-groove-panels', name='Metal Groove Panels', short='Jointless wall panels', title='Metal Groove Wall Panels in Salem', h1='Metal groove wall panels',
-      desc='1 ft wide wall panels with engraved metal grooves for jointless interior walls, in 8 ft and 9.5 ft heights. Browse designs and enquire in Salem.',
-      intro='Extruded 1 ft wide panels with engraved metal grooves give interior walls a jointless, premium look and go up quickly. Choose a 9.5 ft or an 8 ft height and open any product for photos.',
-      hero='assets/images/products/groove-panel-8ft-4.jpg', alt='Living room wall finished with textured metal groove wall panels'),
- dict(key='cladding', slug='exterior-cladding', name='Exterior Cladding', short='Louvers, boards and trims', title='Exterior Composite Cladding in Salem', h1='Exterior composite cladding',
-      desc='Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes for facades and soffits. Enquire in Salem.',
-      intro='Composite cladding gives facades, soffits and outdoor feature walls a natural timber look. Choose louvers in several slat styles, siding boards and matching L-profile trims.',
-      hero='assets/images/products/cladding-l-profile-4.jpg', alt='House corner finished with timber-look composite cladding'),
- dict(key='flooring', slug='flooring-and-carpets', name='Flooring and Carpets', short='LVT planks and carpet rolls', title='LVT Flooring and Carpet Rolls in Salem', h1='Flooring and carpets',
-      desc='Wood-look luxury vinyl (LVT) plank flooring and wall-to-wall loop pile carpet rolls for homes and offices in Salem. Enquire for a quote.',
-      intro='Luxury vinyl planks give the look of natural wood with easy upkeep, and loop pile carpet rolls suit offices, hotels and homes. Open any product for photos and details.',
-      hero='assets/images/products/lvt-flooring-2.jpg', alt='Bedroom with wood-look luxury vinyl plank flooring'),
- dict(key='garden', slug='turf-and-garden-mats', name='Turf and Garden Mats', short='Artificial grass and green walls', title='Artificial Turf and Vertical Garden Mats', h1='Artificial turf and vertical garden mats',
-      desc='Artificial grass turf and 1 m x 1 m vertical garden wall mats for lawns, terraces, balconies and green walls in Salem. Enquire for a quote.',
-      intro='Artificial turf gives a lush lawn with no watering or mowing, and vertical garden mats create a green wall without real plants. Open any product for photos and details.',
-      hero='assets/images/products/artificial-turf-6.jpg', alt='Green artificial turf lawn beside a garden path'),
- dict(key='decor', slug='wall-decor', name='Wall Decor', short='Wallpaper, decorative and PU panels', title='Wallpaper and Decorative Wall Panels in Salem', h1='Wallpaper and decorative wall panels',
-      desc='Silk wallpaper, 2 x 2 ft decorative wall panels and lightweight PU stone-effect panels for feature walls in Salem. Enquire for a quote.',
-      intro='Feature wall finishes beyond the ordinary: silk wallpaper with gold highlights, embossed 2 × 2 ft decorative panels and lightweight PU stone-effect panels.',
-      hero='assets/images/products/decorative-wall-panel-2x2-2.jpg', alt='Armchair in front of a decorative embossed blue wall panel feature wall'),
+ dict(key='wall', slug='wall-panels', name='Wall Panels', short='Charcoal, fluted, 7D, PU and 3D panels',
+      title='Wall Panels in Salem: Charcoal, Fluted, PU', h1='Wall panels',
+      desc='Charcoal panels, PVC fluted and gold line panels, 7D artwork panels, PU stone panels, 3D PVC and WPC pastel panels in Salem. Delivered across India.',
+      intro='Everything for a feature wall: charcoal panels and louvers, coloured charcoal panels, PVC fluted and gold line panels, 7D artwork panels, heavy metallic panels, PU stone panels, 3D PVC panels and WPC pastel panels. Open a product to see every design.',
+      hero='assets/images/products/pu-panels-feather-dark-grey.jpg', alt='Living room wall finished with dark grey PU feather panels'),
+ dict(key='sheets', slug='marble-and-mosaic-sheets', name='Marble and Mosaic Sheets', short='UV marble sheets and mirror tiles',
+      title='UV Marble Sheets and Mosaic Tiles in Salem', h1='UV marble sheets and glass mosaic tiles',
+      desc='Self-adhesive UV marble sheets, gold foil and metal colour sheets, and mirror and acrylic mosaic tiles in Salem. Delivered across India.',
+      intro='Self-adhesive sheets and tiles that give walls and columns a marble, metal or mirror finish without heavy stone or tiling work. Open a product to see every design.',
+      hero='assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', alt='Dining room wall finished with a silver and gold UV marble sheet'),
+ dict(key='ceiling', slug='ceiling-panels', name='Ceiling Panels', short='3D ceiling tiles, baffles and soffits',
+      title='Ceiling Panels and 3D Tiles in Salem', h1='Ceiling panels',
+      desc='3D PVC ceiling tiles, PVC baffle ceiling panels and wood-finish soffit panels for homes, offices and shops in Salem. Delivered across India.',
+      intro='Turn a plain ceiling into a feature with embossed 3D ceiling tiles, linear PVC baffles or warm wood-finish soffit panels.',
+      hero='assets/images/products/3d-ceiling-pvc-panels-room-1.jpg', alt='Dining room ceiling finished with dark and gold 3D ceiling tiles'),
+ dict(key='exterior', slug='exterior-panels', name='Exterior', short='Cladding, WPC panels and tubes',
+      title='Exterior Panels and WPC in Salem', h1='Exterior panels and WPC',
+      desc='Exterior cladding panels, WPC exterior louvre panels and WPC hollow tubes for facades, elevations and partitions in Salem. Delivered across India.',
+      intro='Weather-ready panels for facades, elevations, pergolas and partitions: composite exterior cladding, WPC exterior louvre panels and WPC hollow tubes.',
+      hero='assets/images/gallery/wpc-exterior-house.jpg', alt='House exterior finished with WPC louvre panels'),
+ dict(key='garden', slug='flooring-and-garden', name='Carpet, Grass and Garden', short='Carpets, artificial grass, vertical garden',
+      title='Carpets, Grass and Vertical Garden in Salem', h1='Carpets, artificial grass and vertical garden',
+      desc='Wall-to-wall carpets, artificial grass turf and artificial vertical garden mats for homes, offices and terraces in Salem. Delivered across India.',
+      intro='Soft floors and green spaces: wall-to-wall loop pile carpets, artificial grass in four pile heights and artificial vertical garden mats.',
+      hero='assets/images/products/artificial-grass-room-1.jpg', alt='Garden lawn finished with artificial grass'),
+ dict(key='decor', slug='decor-and-profiles', name='Decor and Profiles', short='UPVC boards, wallpaper, mouldings',
+      title='UPVC Profiles and Wall Decor in Salem', h1='UPVC profiles, wall decor and wall mounting',
+      desc='UPVC furniture profile boards, designer wallpaper and wall mouldings for kitchens, wardrobes and feature walls in Salem. Delivered across India.',
+      intro='Finishing touches: UPVC profile boards for kitchens and wardrobes, designer wallpaper, and Even and Classic wall mouldings for panelled walls.',
+      hero='assets/images/products/wall-mounting-room-2.jpg', alt='Red panelled accent wall made with wall mouldings'),
 ]
 CAT = {c['key']: c for c in CATS}
 for p in PRODUCTS:
@@ -98,7 +80,7 @@ def make_variant(src_rel, folder, width, q):
         im.save(op, 'JPEG', quality=q, optimize=True, progressive=True)
     return out
 VARS = {}
-all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/gallery/hero-living-room.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
+all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
 def imgtag(rel, alt, cls='', lazy=True, variant=None):
@@ -145,11 +127,11 @@ def og_product(out, src, title, sub):
     lines.append(cur)
     for i, l in enumerate(lines[:4]): d.text((760, 220 + i * 54), l, font=font(SERIF, 40), fill='#FFFFFF')
     d.text((760, 540), sub, font=font(SANS, 22), fill='#B8C7EA'); save_og(c, out)
-og_cover('assets/og/home.jpg', 'assets/images/gallery/hero-living-room.jpg', NAME, 'Interior & Exterior Products  |  All India Delivery', 0.35)
-og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Panels, louvres and mouldings', 0.4)
+og_cover('assets/og/home.jpg', 'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', NAME, 'Interior & Exterior Products  |  All India Delivery', 0.35)
+og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Wall, ceiling, exterior and garden', 0.4)
 og_cover('assets/og/about.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'About ' + NAME, 'Salem, Tamil Nadu', 0.4)
 og_cover('assets/og/contact.jpg', 'assets/images/gallery/pastel-room.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
-og_cover('assets/og/faq.jpg', 'assets/images/gallery/moulding-room.jpg', 'Questions and answers', NAME, 0.3)
+og_cover('assets/og/faq.jpg', 'assets/images/products/wall-mounting-room-2.jpg', 'Questions and answers', NAME, 0.3)
 for c in CATS: og_cover('assets/og/%s.jpg' % c['slug'], c.get('og', c['hero']), c['name'], NAME + '  |  Salem', 0.4)
 for p in PRODUCTS: og_product('assets/og/%s.jpg' % p['slug'], p['images'][0], p['name'], p['cat']['name'])
 
@@ -218,7 +200,7 @@ def business_ld():
     sa = [u for u in CFG['social'].values() if u]
     return {'@type': 'HomeGoodsStore', '@id': ORG_ID, 'name': NAME, 'url': DOMAIN + '/',
         'keywords': 'interior products in Salem, Salem interior products, interior shop in Salem, interior designer materials Salem',
-        'description': 'One-stop supplier of interior and exterior products — wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf, wallpaper and mouldings — based in Salem, Tamil Nadu and delivering across India to homeowners and businesses.',
+        'description': 'One-stop supplier of interior and exterior products — charcoal panels, PVC fluted and 7D panels, PU and 3D panels, UV marble sheets, mosaic tiles, ceiling panels, exterior cladding, WPC, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings — based in Salem, Tamil Nadu and delivering across India to homeowners and businesses.',
         'hasMap': MAP_DIR, 'logo': DOMAIN + '/android-chrome-512x512.png', 'image': [DOMAIN + '/assets/og/home.jpg'], 'telephone': CFG['phone1_tel'],
         **({'email': EMAIL} if EMAIL else {}),
         'address': {'@type': 'PostalAddress', 'streetAddress': CFG['street'], 'addressLocality': CFG['city'], 'postalCode': CFG['postal'], 'addressRegion': CFG['region'], 'addressCountry': 'IN'},
@@ -283,18 +265,18 @@ def formblock():
      '<div class="field check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><label for="f-consent">I agree that Skandha Interiors may contact me about this enquiry. See the <a href="/privacy/">privacy policy</a>. <span class="req">*</span></label><span class="err" id="e-consent" role="alert"></span></div>'
      '<button class="btn btn-primary btn-block" type="submit" id="lead-submit">Send enquiry</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form>')
 FAQ = [
- ('Where can I buy interior products in Salem?', 'Skandha Interiors is an interior and exterior products shop at 23/216 Trichy Main Road, Dadagapatty, Salem 636006. You can find wall panels, louvers, ceiling panels, cladding, flooring, carpets, turf and wallpaper in one place. Call or WhatsApp us before you visit.'),
+ ('Where can I buy interior products in Salem?', 'Skandha Interiors is an interior and exterior products shop at 23/216 Trichy Main Road, Dadagapatty, Salem 636006. You can find wall panels, UV marble sheets, ceiling panels, exterior panels, UPVC profiles, carpets, artificial grass, vertical garden and wallpaper in one place. Call or WhatsApp us before you visit.'),
  ('Do you supply interior designers and contractors in Salem?', 'Yes. Interior designers, architects and contractors in Salem and across India buy from us for client projects. Share the quantity and timeline for a trade quote.'),
  ('What is the difference between PVC, UPVC and WPC?', 'PVC panels are light and moisture-resistant, ideal for interior walls and ceilings. UPVC is a rigid, weather-resistant form used for exterior work. WPC (wood plastic composite) combines wood fibre and polymer for a wood-like look that resists water and termites.'),
- ('Can WPC exterior panels be used outdoors?', 'Yes. Our WPC exterior louvre panels (RAWE series) are made for facades and outdoor feature walls and are termite-resistant and waterproof.'),
+ ('Can WPC exterior panels be used outdoors?', 'Yes. Our WPC exterior panels and WPC hollow tubes are made for facades and outdoor feature walls and are termite-resistant and waterproof.'),
  ('Do you supply only, or also install?', 'Both near Salem: we can measure your site, supply the products and fit them, or supply only if you have your own team. Anywhere else in India we supply and deliver.'),
- ('What sizes do the panels come in?', 'Seamless panels: 12 inches × 10 ft (3 panels attached). Pastel panels: 6 inches × 9.5 ft. WPC exterior: 8 inches × 9.5 ft. Mouldings: 8 ft lengths in several widths.'),
+ ('What sizes do the panels come in?', 'Charcoal panels: 1 ft × 9.5 ft, 1 ft × 8 ft, 10 in × 9.5 ft and 4.75 in × 8 ft. PVC fluted panels: 1 × 10 ft and 1 × 12 ft. PU panels: mostly 2 × 4 ft. 3D PVC panels: 20 × 20 in. WPC exterior: 8 in × 9.5 ft. Wall mouldings: 8 ft lengths. Each product page lists its exact sizes.'),
  ('Will the colour match the photos exactly?', 'Colours may vary slightly from photos because of lighting, screen settings and production variations. Ask us for a sample or visit our store to confirm the shade.'),
  ('How do I get a price?', 'Pricing depends on the product, area and quantity. Send an enquiry with the green chat button or the enquiry form and we will share a quote after confirming details.'),
  ('Do you deliver across India?', 'Yes. We deliver our interior and exterior products all over India. Message us your city or pin code with the products you need and we will confirm delivery and share a quote.'),
  ('Is fitting available?', 'Yes, in and around Salem our team can measure your site and fit the products. Outside Salem we supply and deliver the material, and you can use your own installer.'),
  ('Do you sell to businesses and to individuals?', 'Both. We sell business to customer (homeowners and individuals) and business to business (architects, interior designers, contractors and dealers), from a single room to a full project.'),
- ('What products can I buy from Skandha Interiors?', 'Wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings. You can choose interior and exterior products in one place instead of searching shop to shop.'),
+ ('What products can I buy from Skandha Interiors?', 'Charcoal panels, PVC fluted, gold line and 7D panels, PU and 3D panels, UV marble sheets, glass mosaic tiles, ceiling tiles, baffles and soffits, exterior panels, WPC, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and wall mouldings. You can choose interior and exterior products in one place instead of searching shop to shop.'),
 ]
 def faq_html(items):
     return '<div class="faq">%s</div>' % ''.join('<details class="faq-item"><summary>%s<span aria-hidden="true">+</span></summary><div class="faq-a"><p>%s</p></div></details>' % (esc(q), esc(a)) for q, a in items)
@@ -313,13 +295,13 @@ def shopmap(h='Visit our shop in Salem'):
             '<div class="map-wrap"><iframe class="map-frame" src="%s" title="Map showing the Skandha Interiors shop in Dadagapatty, Salem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>'
             ) % (esc(h), esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), esc(MAP_DIR), CFG['phone1_tel'], esc(MAP_EMBED))
 # ---------------------------------------------------------------- HOME
-feat_ids = ['seamless-rf-01', 'pastel-fluted-panel', 'wpc-exterior-panel', 'louver-wide-10in', 'lvt-flooring', 'cladding-l-profile']
+feat_ids = ['charcoal-panels', 'pvc-7d-fluted-panels', 'pu-panels', 'uv-marble-sheet-gold-foil', '3d-ceiling-pvc-panels', 'vertical-garden']
 feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
 tiles = ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS)
 SALEM_LINKS = ''.join('<li><a href="/products/%s/">%s in Salem</a></li>' % (c['slug'], esc(c['name'])) for c in CATS)
 home = '''<section id="top" class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="kicker">Salem, Tamil Nadu · Delivering across India</p><h1>Every interior and exterior product, in one place.</h1>
-<p class="lede">Wall panels, louvers, ceilings, cladding, flooring, carpets, turf, wallpaper and mouldings. No more searching shop after shop for your home: choose it all here, and we deliver anywhere in India.</p>
+<p class="lede">Charcoal and fluted wall panels, PU and 3D panels, UV marble sheets, ceilings, exterior cladding, carpets, artificial grass and vertical gardens. No more searching shop after shop for your home: choose it all here, and we deliver anywhere in India.</p>
 <div class="hero-cta"><a class="btn btn-primary" href="/products/">Explore products</a><a class="btn btn-outline" href="/contact/">Request a quote</a>
 <a class="icon-btn wa lg" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a></div>
 <dl class="facts"><div><dt>All India</dt><dd>Delivery to every state</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div><div><dt>Salem</dt><dd>Fitting available</dd></div></dl></div>
@@ -331,7 +313,7 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <ul class="why-list"><li><h3>One place for everything</h3><p>Interior walls, ceilings, floors, gardens and exterior facades from a single supplier.</p></li><li><h3>Delivery across India</h3><p>Order from any state. We pack and dispatch to your site or shop.</p></li>
 <li><h3>Retail and trade</h3><p>Homeowners (B2C) and architects, designers, contractors and dealers (B2B), from one room to a full project.</p></li><li><h3>Fitting near Salem</h3><p>In and around Salem our team measures and fits the products for you.</p></li></ul></div></section>
 <section class="soft"><div class="container narrow"><div class="section-head"><h2>Interior products in Salem, delivered across India</h2></div>
-<p class="lede">Looking for interior products in Salem? Skandha Interiors on Trichy Main Road, Dadagapatty, is a one-stop shop for Salem interior products: wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, wallpaper and mouldings. We supply homeowners, and also interior designers, architects and contractors in Salem who need dependable materials for their projects.</p>
+<p class="lede">Looking for interior products in Salem? Skandha Interiors on Trichy Main Road, Dadagapatty, is a one-stop shop for Salem interior products: wall panels, UV marble sheets, mosaic tiles, ceiling panels, exterior panels, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings. We supply homeowners, and also interior designers, architects and contractors in Salem who need dependable materials for their projects.</p>
 <ul class="inline-links">%s</ul>
 <p>Outside Salem? We deliver interior products to every state in India, so you can order from wherever your site is.</p></div></section>
 <section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
@@ -340,14 +322,14 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 %s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/gallery/hero-living-room.jpg', 'Living room TV wall finished with seamless wood-finish PVC panels', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     len(CATS), tiles, ''.join(pcard(p) for p in feat), len(PRODUCTS), SALEM_LINKS,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
-     'Interior products and interior designer materials in Salem: wall panels, louvers, ceilings, cladding, flooring, turf. Delivered across India. Skandha Interiors.',
-     home, og='assets/og/home.jpg', og_alt='Living room finished with seamless PVC wall panels — Skandha Interiors, Salem',
+     'Interior products and interior designer materials in Salem: wall panels, marble sheets, ceilings, exterior, carpets, grass. Delivered across India.',
+     home, og='assets/og/home.jpg', og_alt='Dining room finished with a UV marble sheet — Skandha Interiors, Salem',
      ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Interior Products in Salem | Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
 
 # ---------------------------------------------------------------- PRODUCTS INDEX
@@ -356,7 +338,7 @@ for c in CATS:
     ps = [p for p in PRODUCTS if p['category'] == c['key']]
     sections += '<section class="prod-sec" id="%s"><div class="container"><div class="sec-title"><h2><a href="/products/%s/">%s</a></h2><a class="link-more" href="/products/%s/">View collection</a></div><div class="product-grid">%s</div></div></section>' % (c['slug'], c['slug'], esc(c['name']), c['slug'], ''.join(pcard(p) for p in ps))
 page('/products/', 'Interior & Exterior Products in Salem | Skandha Interiors',
-     'Buy interior and exterior products in Salem: wall panels, louvers, ceiling panels, cladding, flooring, turf, wall decor. Delivered across India.',
+     'Buy interior and exterior products in Salem: wall panels, marble sheets, ceiling panels, exterior panels, carpets, grass, decor. Delivered across India.',
      phead('Product range', '%d collections for interior walls, ceilings, floors, gardens and exterior facades. Open any product for photos, colours and details.' % len(CATS)) + sections + cta_band(),
      active='/products/', og='assets/og/products.jpg', og_alt='Room with pastel fluted wall panels — Skandha Interiors product range', trail=[('Home', '/'), ('Products', '/products/')],
      ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/products/#page', 'url': DOMAIN + '/products/', 'name': 'Product range', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID},
@@ -390,8 +372,14 @@ for p in PRODUCTS:
             wi, hi = dims(ci[k])
             return '<li><button type="button" class="swatch" aria-pressed="false" data-src="/%s" data-w="%d" data-h="%d" data-alt="%s">%s</button></li>' % (ci[k], wi, hi, esc('%s in %s — %s' % (p['name'], c_, c['name'])), esc(c_))
         return '<li>%s</li>' % esc(c_)
-    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2>%s<ul class="swatches">%s</ul></div>' % (
-        'Colours' if len(cl) > 1 else 'Colour', len(cl), '<p class="muted small">Tap a colour to see it in the photo.</p>' if len(ci) == len(cl) and cl else '', ''.join(chip(k, c_) for k, c_ in enumerate(cl)))) if cl else ''
+    gr = p.get('groups') or [''] * len(cl); lists = ''; k = 0
+    while k < len(cl):
+        g = gr[k]; j = k
+        while j < len(cl) and gr[j] == g: j += 1
+        lists += ('<h3 class="swatch-group">%s <span class="muted">(%d)</span></h3>' % (esc(g), j - k) if g else '') + '<ul class="swatches">%s</ul>' % ''.join(chip(i, cl[i]) for i in range(k, j))
+        k = j
+    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2>%s%s</div>' % (
+        'Designs and colours' if len(cl) > 1 else 'Colour', len(cl), '<p class="muted small">Tap a design to see it in the photo.</p>' if len(ci) == len(cl) and cl else '', lists)) if cl else ''
     rel = [q for q in PRODUCTS if q['category'] == p['category'] and q is not p][:3]
     if len(rel) < 3: rel += [q for q in PRODUCTS if q['category'] != p['category']][:3 - len(rel)]
     body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
@@ -415,7 +403,7 @@ for p in PRODUCTS:
 # ---------------------------------------------------------------- ABOUT
 about = phead('About Skandha Interiors', 'One place for every interior and exterior product, delivered across India, with fitting in and around Salem.') + '''
 <section><div class="container about-grid"><div class="prose"><h2>Who we are</h2>
-<p>Skandha Interiors is an interior and exterior products business based at %s. We supply wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings.</p>
+<p>Skandha Interiors is an interior and exterior products business based at %s. We supply charcoal panels, PVC fluted and 7D panels, PU and 3D panels, UV marble sheets, mosaic tiles, ceiling panels, exterior cladding, WPC, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings.</p>
 <h2>Why we exist</h2>
 <p>Finishing a house or a project normally means going from shop to shop: one for wall panels, another for flooring, another for facade material, another for ceilings. We built Skandha Interiors so you do not have to. Everything for the inside and outside of a building is in one place, with one team to ask, one quote to compare and one delivery to plan.</p>
 <h2>What makes us different</h2>
@@ -435,7 +423,7 @@ page('/about/', 'About Skandha Interiors | Interior Shop in Salem', 'Skandha Int
 # ---------------------------------------------------------------- FAQ
 page('/faq/', 'Interior Products in Salem: FAQ | Skandha Interiors', 'Where to buy interior products in Salem, delivery across India, fitting, trade orders for interior designers, colours, sizes and pricing.',
      phead('Questions and answers', 'Quick answers about our products, sizes, installation and pricing.') + '<section><div class="container narrow">%s<p class="more">Still have a question? <a class="link-more" href="/contact/">Contact us</a></p></div></section>' % faq_html(FAQ) + cta_band(),
-     active='/faq/', og='assets/og/faq.jpg', og_alt='Room finished with decorative mouldings — questions and answers', trail=[('Home', '/'), ('Questions and answers', '/faq/')], ld=[faq_ld(FAQ)])
+     active='/faq/', og='assets/og/faq.jpg', og_alt='Panelled accent wall made with wall mouldings — questions and answers', trail=[('Home', '/'), ('Questions and answers', '/faq/')], ld=[faq_ld(FAQ)])
 
 # ---------------------------------------------------------------- CONTACT
 maps = 'https://www.google.com/maps/search/?api=1&query=' + quote('%s, %s, %s' % (NAME, CFG['street'], CFG['city']))
@@ -445,7 +433,7 @@ contact = phead('Contact Skandha Interiors', 'Visit the store, call us, or send 
 <p class="muted">Find us on social media</p>%s</div><div class="form-card" id="enquiry"><h2 class="h3like">Send an enquiry</h2>%s</div></div></section>''' % (
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), esc(maps), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), socials(' big'), formblock()) + shopmap('Find our shop on the map')
 page('/contact/', 'Contact Skandha Interiors | Interior Shop in Salem', 'Interior products shop in Salem: 23/216 Trichy Main Road, Dadagapatty, Salem 636006. Call, visit or send an enquiry. Open Monday to Sunday.',
-     contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Bedroom with seamless PVC panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
+     contact, active='/contact/', og='assets/og/contact.jpg', og_alt='Room with pastel fluted wall panels — contact Skandha Interiors', trail=[('Home', '/'), ('Contact', '/contact/')],
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- PRIVACY
@@ -473,7 +461,7 @@ page('/404.html', 'Page not found | Skandha Interiors', 'The page you are lookin
 urls = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, TODAY, '1.0' if p == '/' else ('0.8' if p.count('/') <= 2 else '0.6')) for u, p in SITEMAP)
 W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
 W('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n' % DOMAIN)
-llms = ['# %s' % NAME, '', '> One-stop supplier of interior and exterior products (wall panels, louvers, ceiling panels, exterior cladding, flooring, carpets, artificial turf, vertical garden mats, wallpaper, decorative panels and mouldings) based in Salem, Tamil Nadu, India. Delivers across India. Sells to homeowners (B2C) and to architects, contractors and dealers (B2B). Fitting is available in and around Salem. Prices are on request.', '',
+llms = ['# %s' % NAME, '', '> One-stop supplier of interior and exterior products (charcoal panels, PVC fluted and 7D panels, PU and 3D panels, UV marble sheets, mosaic tiles, ceiling panels, exterior cladding, WPC, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings) based in Salem, Tamil Nadu, India. Delivers across India. Sells to homeowners (B2C) and to architects, contractors and dealers (B2B). Fitting is available in and around Salem. Prices are on request.', '',
          '## Key pages', '', '- [Home](%s/): overview of the business and featured products' % DOMAIN, '- [Products](%s/products/): all collections and products' % DOMAIN]
 llms += ['- [%s](%s/products/%s/): %s' % (c['name'], DOMAIN, c['slug'], c['desc']) for c in CATS]
 llms += ['- [About](%s/about/): who we are and how we work' % DOMAIN, '- [Questions and answers](%s/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing' % DOMAIN, '- [Contact](%s/contact/): address, phone numbers, opening hours, enquiry form' % DOMAIN, '', '## Products', '']
@@ -498,8 +486,27 @@ patch('.htaccess', r'(Header always set Content-Security-Policy ")[^"]*(")', lam
 sec = [('Content-Security-Policy', csp(True)), ('Strict-Transport-Security', 'max-age=31536000; includeSubDomains'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'DENY'),
        ('Referrer-Policy', 'strict-origin-when-cross-origin'), ('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'), ('Cross-Origin-Opener-Policy', 'same-origin')]
 # old product URLs (colours are now merged into one product each) keep working
-REDIRECTS = [('/products/pastel-panels/%s/' % i, '/products/pastel-panels/pastel-fluted-panel/') for i in ('pastel-butterfly-blue', 'pastel-soft-white', 'pastel-mint-green', 'pastel-ivory', 'pastel-slate-grey')] + \
-            [('/products/wpc-exterior-panels/wpc-rawe-0%d/' % i, '/products/wpc-exterior-panels/wpc-exterior-panel/') for i in (1, 2, 3, 4)]
+_V1 = json.load(open(os.path.join(TOOLS, 'data', 'products_v1.json'), encoding='utf-8'))['products']
+_V1CAT = {'seamless': 'seamless-pvc-panels', 'pastel': 'pastel-panels', 'wpc-exterior': 'wpc-exterior-panels', 'moulding': 'mouldings', 'louvers': 'ps-louvers', 'ceiling': 'ceiling-panels',
+          'groove': 'metal-groove-panels', 'cladding': 'exterior-cladding', 'flooring': 'flooring-and-carpets', 'garden': 'turf-and-garden-mats', 'decor': 'wall-decor'}
+_MOVE = {'groove-panel-9ft': 'charcoal-panels', 'groove-panel-8ft': 'charcoal-panels', 'louver-wide-10in': 'charcoal-panels', 'louver-master-8ft': 'charcoal-panels',
+         'louver-parametric-10in': 'charcoal-panels', 'louver-coloured-6in': 'coloured-charcoal-panels', 'pastel-fluted-panel': 'wpc-pastel-panels', 'wpc-exterior-panel': 'wpc-exterior-panels',
+         'soffit-ceiling-panel': 'soffit-panels', 'decorative-ceiling-tile': '3d-ceiling-pvc-panels', 'carpet-loop-pile-block': 'carpet-collection', 'carpet-loop-pile-pattern': 'carpet-collection',
+         'artificial-turf': 'artificial-grass', 'vertical-garden-mat': 'vertical-garden', 'designer-wallpaper': 'wall-decor', 'pu-stone-panel': 'pu-panels',
+         'accent-wall-moulding': 'wall-mounting', 'moulding-full-round': 'wall-mounting', 'moulding-half-round-22-38': 'wall-mounting', 'moulding-half-round-45-65': 'wall-mounting',
+         'decorative-wall-panel-2x2': 'wall-mounting', 'lvt-flooring': 'carpet-collection'}
+_NEWP = {p['id']: p['path'] for p in PRODUCTS}
+def _dest(oid):
+    if oid in _MOVE: return _NEWP[_MOVE[oid]]
+    if oid.startswith('cladding-'): return _NEWP['exterior-panels']
+    return '/products/wall-panels/'
+REDIRECTS = [('/products/%s/%s/' % (_V1CAT[o['category']], o['id']), _dest(o['id'])) for o in _V1]
+REDIRECTS += [('/products/pastel-panels/%s/' % i, _NEWP['wpc-pastel-panels']) for i in ('pastel-butterfly-blue', 'pastel-soft-white', 'pastel-mint-green', 'pastel-ivory', 'pastel-slate-grey')]
+REDIRECTS += [('/products/wpc-exterior-panels/wpc-rawe-0%d/' % i, _NEWP['wpc-exterior-panels']) for i in (1, 2, 3, 4)]
+_OLDCATS = {'seamless-pvc-panels': 'wall-panels', 'wpc-exterior-panels': 'exterior-panels', 'pastel-panels': 'wall-panels', 'mouldings': 'decor-and-profiles', 'ps-louvers': 'wall-panels', 'metal-groove-panels': 'wall-panels',
+            'exterior-cladding': 'exterior-panels', 'flooring-and-carpets': 'flooring-and-garden', 'turf-and-garden-mats': 'flooring-and-garden', 'wall-decor': 'decor-and-profiles'}
+REDIRECTS += [('/products/%s/' % a, '/products/%s/' % b) for a, b in _OLDCATS.items()]
+REDIRECTS = [r for r in REDIRECTS if r[0] != r[1] and r[0] not in set(_NEWP.values()) and not any(r[0] == '/products/%s/' % c['slug'] for c in CATS)]
 W('vercel.json', json.dumps({'trailingSlash': True, 'redirects': [{'source': s, 'destination': d, 'permanent': True} for s, d in REDIRECTS], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},
     {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
@@ -538,9 +545,7 @@ for _dp, _dn, _fs in os.walk(ROOT):
 # Pages are re-written with relative links and live in local-only/ (not published); css/js/assets are shared with the real site.
 def offline_copy():
     O = os.path.join(ROOT, 'local-only', 'offline-preview'); shutil.rmtree(O, ignore_errors=True)
-    for d in ('assets', 'css', 'js'): shutil.copytree(os.path.join(ROOT, d), os.path.join(O, d))     # self-contained: the folder can be zipped and shared
-    for f in os.listdir(ROOT):
-        if re.match(r'^[\w\-]+\.(png|ico|webmanifest)$', f): shutil.copy(os.path.join(ROOT, f), os.path.join(O, f))
+    # assets, css and js are read from the project folder itself (no copy, so the build stays fast)
     n = 0
     for dp, dn, fs in os.walk(ROOT):
         dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
@@ -548,7 +553,7 @@ def offline_copy():
             if not f.endswith('.html') or f == 'OPEN-WEBSITE.html': continue
             rel = os.path.relpath(dp, ROOT); depth = 0 if rel == '.' else rel.count(os.sep) + 1
             od = O if rel == '.' else os.path.join(O, rel); os.makedirs(od, exist_ok=True)
-            site = pre = '../' * depth
+            pre = '../' * depth; site = '../' * (depth + 2)
             t = open(os.path.join(dp, f), encoding='utf-8').read()
             t = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', t)   # CSP is for the hosted site; file:// pages do not need it
             t = t.replace('href="/"', 'href="%sindex.html"' % pre)

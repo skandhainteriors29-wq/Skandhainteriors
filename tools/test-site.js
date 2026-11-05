@@ -18,6 +18,6 @@ nb.click();console.log('menu opens',nav.classList.contains('open'));nb.click();c
 const form=d.getElementById('lead-form');let opened=0;w.open=()=>{opened++;return {}};
 form.dispatchEvent(new w.Event('submit',{cancelable:true}));console.log('empty form blocked',d.querySelectorAll('.field[data-invalid=true]').length===5&&!opened);
 const e=form.elements;e.name.value='Test';e.email.value='a@b.co';e.phone.value='9363777836';e.message.value='Need panels for my hall';e.consent.checked=true;form.dispatchEvent(new w.Event('submit',{cancelable:true}));console.log('valid form opens WhatsApp',opened===1);
-const pf=files.find(x=>x.includes('louver-master'));w=load(pf);d=w.document;const chips=[...d.querySelectorAll('.swatch')],img=d.querySelector('.gallery-main img'),s0=img.src;chips[1].click();
+const pf=files.find(x=>x.includes('charcoal-panels'+path.sep));w=load(pf);d=w.document;const chips=[...d.querySelectorAll('.swatch')],img=d.querySelector('.gallery-main img'),s0=img.src;chips[1].click();
 console.log('colour chip swaps photo',s0!==img.src&&chips[1].getAttribute('aria-pressed')==='true');const a=img.src;d.querySelector('.s-next').click();console.log('next arrow',a!==img.src);const th=d.querySelectorAll('.thumbs a');th[1].click();console.log('thumbnail',img.getAttribute('src')===th[1].getAttribute('href'));
 process.exit(bad?1:0);

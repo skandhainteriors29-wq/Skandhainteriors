@@ -1,0 +1,2407 @@
+{
+ "categories": [
+  [
+   "all",
+   "All Products"
+  ],
+  [
+   "seamless",
+   "Seamless PVC Panels"
+  ],
+  [
+   "pastel",
+   "Pastel Panels"
+  ],
+  [
+   "wpc-exterior",
+   "WPC Exterior"
+  ],
+  [
+   "moulding",
+   "Mouldings"
+  ]
+ ],
+ "products": [
+  {
+   "id": "moulding-full-round",
+   "name": "Full Round Moulding",
+   "code": "FR 22 · FR 30 · FR 38",
+   "category": "moulding",
+   "material": "Moulding",
+   "size": "8 ft length",
+   "summary": "Full round profiles in three sizes for panel frames, wall mouldings and ceiling detailing.",
+   "description": "Full round profiles in three sizes for panel frames, wall mouldings and ceiling detailing. Decorative profiles bring timeless character and refined detail to any interior — perfect for wall frames, panel mouldings and custom architectural features with a clean, sophisticated finish.",
+   "specs": [
+    [
+     "Profiles",
+     "FR 22 · FR 30 · FR 38"
+    ],
+    [
+     "Standard length",
+     "8 ft"
+    ],
+    [
+     "FR 22",
+     "22 mm wide × 10 mm thick"
+    ],
+    [
+     "FR 30",
+     "30 mm wide × 15 mm thick"
+    ],
+    [
+     "FR 38",
+     "38 mm wide × 18 mm thick"
+    ]
+   ],
+   "features": [
+    "Premium quality",
+    "Versatile use",
+    "Lightweight & easy to install",
+    "Clean finish",
+    "Ready to paint",
+    "Moisture resistant",
+    "Termite resistant",
+    "Eco friendly"
+   ],
+   "images": [
+    "assets/images/products/moulding-full-round.jpg",
+    "assets/images/gallery/moulding-room.jpg",
+    "assets/images/gallery/moulding-profiles.jpg"
+   ]
+  },
+  {
+   "id": "moulding-half-round-22-38",
+   "name": "Half Round Moulding (Small)",
+   "code": "HR 22 · HR 30 · HR 38",
+   "category": "moulding",
+   "material": "Moulding",
+   "size": "8 ft length",
+   "summary": "Half round profiles in three sizes for wall frames, panel moulding and decorative trims.",
+   "description": "Half round profiles in three sizes for wall frames, panel moulding and decorative trims. Decorative profiles bring timeless character and refined detail to any interior — perfect for wall frames, panel mouldings and custom architectural features with a clean, sophisticated finish.",
+   "specs": [
+    [
+     "Profiles",
+     "HR 22 · HR 30 · HR 38"
+    ],
+    [
+     "Standard length",
+     "8 ft"
+    ],
+    [
+     "HR 22",
+     "22 mm wide × 12 mm thick"
+    ],
+    [
+     "HR 30",
+     "30 mm wide × 10 mm thick"
+    ],
+    [
+     "HR 38",
+     "38 mm wide × 18 mm thick"
+    ]
+   ],
+   "features": [
+    "Premium quality",
+    "Versatile use",
+    "Lightweight & easy to install",
+    "Clean finish",
+    "Ready to paint",
+    "Moisture resistant",
+    "Termite resistant",
+    "Eco friendly"
+   ],
+   "images": [
+    "assets/images/products/moulding-half-round-22-38.jpg",
+    "assets/images/gallery/moulding-room.jpg",
+    "assets/images/gallery/moulding-profiles.jpg"
+   ]
+  },
+  {
+   "id": "moulding-half-round-45-65",
+   "name": "Half Round Moulding (Large)",
+   "code": "HR 45 · HR 65",
+   "category": "moulding",
+   "material": "Moulding",
+   "size": "8 ft length",
+   "summary": "Wider half round profiles for bold wall frames, cornices and architectural features.",
+   "description": "Wider half round profiles for bold wall frames, cornices and architectural features. Decorative profiles bring timeless character and refined detail to any interior — perfect for wall frames, panel mouldings and custom architectural features with a clean, sophisticated finish.",
+   "specs": [
+    [
+     "Profiles",
+     "HR 45 · HR 65"
+    ],
+    [
+     "Standard length",
+     "8 ft"
+    ],
+    [
+     "HR 45",
+     "45 mm wide × 20 mm thick"
+    ],
+    [
+     "HR 65",
+     "65 mm wide × 18 mm thick"
+    ]
+   ],
+   "features": [
+    "Premium quality",
+    "Versatile use",
+    "Lightweight & easy to install",
+    "Clean finish",
+    "Ready to paint",
+    "Moisture resistant",
+    "Termite resistant",
+    "Eco friendly"
+   ],
+   "images": [
+    "assets/images/products/moulding-half-round-45-65.jpg",
+    "assets/images/gallery/moulding-room.jpg",
+    "assets/images/gallery/moulding-profiles.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-01",
+   "name": "Seamless Panel RF 01",
+   "code": "RF 01",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — walnut wood-grain look.",
+   "description": "RF 01 is a premium-quality PVC seamless wall panel with a walnut wood-grain look. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 01"
+    ],
+    [
+     "Look",
+     "walnut wood-grain look"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-01.jpg",
+    "assets/images/gallery/seamless-livingroom.jpg",
+    "assets/images/gallery/seamless-bedroom.jpg",
+    "assets/images/gallery/seamless-before-after.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-101",
+   "name": "Seamless Panel RF 101",
+   "code": "RF 101",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — dark grey marble with gold veins.",
+   "description": "RF 101 is a premium-quality PVC seamless wall panel with a dark grey marble with gold veins. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 101"
+    ],
+    [
+     "Look",
+     "dark grey marble with gold veins"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-101.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-102",
+   "name": "Seamless Panel RF 102",
+   "code": "RF 102",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — black with gold streaks.",
+   "description": "RF 102 is a premium-quality PVC seamless wall panel with a black with gold streaks. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 102"
+    ],
+    [
+     "Look",
+     "black with gold streaks"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-102.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-103",
+   "name": "Seamless Panel RF 103",
+   "code": "RF 103",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — grey-white marble with gold veins.",
+   "description": "RF 103 is a premium-quality PVC seamless wall panel with a grey-white marble with gold veins. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 103"
+    ],
+    [
+     "Look",
+     "grey-white marble with gold veins"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-103.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-104",
+   "name": "Seamless Panel RF 104",
+   "code": "RF 104",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — white with fine gold lines.",
+   "description": "RF 104 is a premium-quality PVC seamless wall panel with a white with fine gold lines. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 104"
+    ],
+    [
+     "Look",
+     "white with fine gold lines"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-104.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-107",
+   "name": "Seamless Panel RF 107",
+   "code": "RF 107",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — white marble with gold veining.",
+   "description": "RF 107 is a premium-quality PVC seamless wall panel with a white marble with gold veining. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 107"
+    ],
+    [
+     "Look",
+     "white marble with gold veining"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-107.jpg"
+   ]
+  },
+  {
+   "id": "seamless-rf-22",
+   "name": "Seamless Panel RF 22",
+   "code": "RF 22",
+   "category": "seamless",
+   "material": "PVC",
+   "size": "12 inches × 10 ft (3 panels attached)",
+   "summary": "Premium PVC seamless wall panel — light wood-grain look.",
+   "description": "RF 22 is a premium-quality PVC seamless wall panel with a light wood-grain look. Warm, elegant, timeless — water resistant, easy to clean, durable and long lasting, with easy installation. Supplied as 3 panels attached.",
+   "specs": [
+    [
+     "Code",
+     "RF 22"
+    ],
+    [
+     "Look",
+     "light wood-grain look"
+    ],
+    [
+     "Standard size",
+     "12 inches × 10 ft"
+    ],
+    [
+     "Supplied as",
+     "3 panels attached"
+    ],
+    [
+     "Material",
+     "PVC"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "images": [
+    "assets/images/products/seamless-rf-22.jpg"
+   ]
+  },
+  {
+   "id": "pastel-fluted-panel",
+   "name": "Pastel Fluted Wall Panel",
+   "category": "pastel",
+   "material": "Fluted PVC panel",
+   "size": "6 in × 9.5 ft",
+   "colours": [
+    "Butterfly Blue",
+    "Soft White",
+    "Mint Green",
+    "Ivory",
+    "Slate Grey"
+   ],
+   "slideImages": [
+    "assets/images/gallery/pastel-room.jpg",
+    "assets/images/gallery/pastel-all-colours.jpg",
+    "assets/images/products/pastel-fluted-panel-c-butterfly-blue.jpg",
+    "assets/images/products/pastel-fluted-panel-c-soft-white.jpg",
+    "assets/images/products/pastel-fluted-panel-c-mint-green.jpg",
+    "assets/images/products/pastel-fluted-panel-c-ivory.jpg",
+    "assets/images/products/pastel-fluted-panel-c-slate-grey.jpg"
+   ],
+   "summary": "Fluted pastel wall panel in five soft colours. Modern, stylish, durable.",
+   "description": "A modern, stylish and durable fluted wall panel for feature walls and living spaces, available in Butterfly Blue, Soft White, Mint Green, Ivory and Slate Grey. Note: product colour may slightly vary from the photos due to lighting, screen settings and production variations.",
+   "specs": [
+    [
+     "Standard size",
+     "6 inches × 9.5 ft"
+    ],
+    [
+     "Use",
+     "Interior walls"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "colourImages": [
+    "assets/images/products/pastel-fluted-panel-c-butterfly-blue.jpg",
+    "assets/images/products/pastel-fluted-panel-c-soft-white.jpg",
+    "assets/images/products/pastel-fluted-panel-c-mint-green.jpg",
+    "assets/images/products/pastel-fluted-panel-c-ivory.jpg",
+    "assets/images/products/pastel-fluted-panel-c-slate-grey.jpg"
+   ]
+  },
+  {
+   "id": "wpc-exterior-panel",
+   "name": "WPC Exterior Louvre Panel",
+   "category": "wpc-exterior",
+   "material": "WPC (wood plastic composite)",
+   "size": "8 in × 9.5 ft",
+   "colours": [
+    "Grey",
+    "Deep Brown",
+    "Warm Brown",
+    "Copper Brown"
+   ],
+   "slideImages": [
+    "assets/images/gallery/wpc-exterior-house.jpg",
+    "assets/images/gallery/wpc-all-colours.jpg",
+    "assets/images/products/wpc-exterior-panel-c-grey.jpg",
+    "assets/images/products/wpc-exterior-panel-c-deep-brown.jpg",
+    "assets/images/products/wpc-exterior-panel-c-warm-brown.jpg",
+    "assets/images/products/wpc-exterior-panel-c-copper-brown.jpg"
+   ],
+   "summary": "Premium WPC exterior louvre panel in four tones. Stronger than wood, smarter than ever.",
+   "description": "A premium-quality WPC (wood plastic composite) exterior louvre panel in four tones: grey, deep brown, warm brown and copper brown. Built for today and designed to impress forever, naturally beautiful and remarkably durable. Ideal for facades, elevations, pergolas and outdoor feature walls.",
+   "specs": [
+    [
+     "Material",
+     "WPC (wood plastic composite)"
+    ],
+    [
+     "Standard size",
+     "8 inches × 9.5 ft"
+    ],
+    [
+     "Use",
+     "Exterior"
+    ]
+   ],
+   "features": [
+    "100% termite resistant",
+    "100% waterproof",
+    "Fire retardant",
+    "Soundproof",
+    "Budget friendly",
+    "High strength",
+    "Recyclable",
+    "Long lifespan",
+    "Lightweight"
+   ],
+   "colourImages": [
+    "assets/images/products/wpc-exterior-panel-c-grey.jpg",
+    "assets/images/products/wpc-exterior-panel-c-deep-brown.jpg",
+    "assets/images/products/wpc-exterior-panel-c-warm-brown.jpg",
+    "assets/images/products/wpc-exterior-panel-c-copper-brown.jpg"
+   ]
+  },
+  {
+   "id": "louver-coloured-6in",
+   "name": "Coloured PS Louver Panel (6 in)",
+   "category": "louvers",
+   "material": "PS (polystyrene)",
+   "size": "6 in × 9.5 ft",
+   "colours": [
+    "Deep Teal",
+    "Emerald",
+    "Forest Green",
+    "Fern Green",
+    "Sage Grey",
+    "Pistachio",
+    "Seafoam",
+    "Navy",
+    "Mustard",
+    "Orange",
+    "Plum",
+    "Maroon",
+    "Crimson",
+    "Blush Pink",
+    "Terracotta",
+    "Dusty Mauve",
+    "Clay",
+    "Chocolate",
+    "Steel Blue",
+    "Pale Mint",
+    "Walnut",
+    "Dark Olive",
+    "Khaki",
+    "Dusty Olive",
+    "Pale Sage",
+    "Sand",
+    "Dove Grey",
+    "Taupe",
+    "Ivory",
+    "Stone",
+    "Charcoal",
+    "Black",
+    "Slate",
+    "Umber",
+    "Smoke",
+    "Moss Grey",
+    "Bronze",
+    "Olive Grey",
+    "Cloud Grey",
+    "Silver"
+   ],
+   "summary": "Slim 6 inch coloured louver panel in 40 shades with matching laminates. Water proof and quick to install.",
+   "description": "A sleek 6 inch wide louver panel in 40 bold and soft colours, from deep teal and emerald to mustard, terracotta, taupe and charcoal. Matching laminates are available for doors and furniture, and overlapping wastage is low. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9.5 ft"
+    ],
+    [
+     "Width",
+     "6 inches"
+    ],
+    [
+     "Thickness",
+     "Up to 7 mm"
+    ],
+    [
+     "Coverage per panel",
+     "4.75 sq ft"
+    ],
+    [
+     "Shades",
+     "40"
+    ]
+   ],
+   "features": [
+    "40 colours available",
+    "Matching laminates",
+    "Less wastage on overlapping",
+    "Quick installation",
+    "Water proof"
+   ],
+   "slideImages": [
+    "assets/images/products/louver-coloured-6in-1.jpg",
+    "assets/images/products/louver-coloured-6in-2.jpg",
+    "assets/images/products/louver-coloured-6in-3.jpg",
+    "assets/images/products/louver-coloured-6in-4.jpg",
+    "assets/images/products/louver-coloured-6in-5.jpg",
+    "assets/images/products/louver-coloured-6in-6.jpg",
+    "assets/images/products/louver-coloured-6in-c-deep-teal.jpg",
+    "assets/images/products/louver-coloured-6in-c-emerald.jpg",
+    "assets/images/products/louver-coloured-6in-c-forest-green.jpg",
+    "assets/images/products/louver-coloured-6in-c-fern-green.jpg",
+    "assets/images/products/louver-coloured-6in-c-sage-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-pistachio.jpg",
+    "assets/images/products/louver-coloured-6in-c-seafoam.jpg",
+    "assets/images/products/louver-coloured-6in-c-navy.jpg",
+    "assets/images/products/louver-coloured-6in-c-mustard.jpg",
+    "assets/images/products/louver-coloured-6in-c-orange.jpg",
+    "assets/images/products/louver-coloured-6in-c-plum.jpg",
+    "assets/images/products/louver-coloured-6in-c-maroon.jpg",
+    "assets/images/products/louver-coloured-6in-c-crimson.jpg",
+    "assets/images/products/louver-coloured-6in-c-blush-pink.jpg",
+    "assets/images/products/louver-coloured-6in-c-terracotta.jpg",
+    "assets/images/products/louver-coloured-6in-c-dusty-mauve.jpg",
+    "assets/images/products/louver-coloured-6in-c-clay.jpg",
+    "assets/images/products/louver-coloured-6in-c-chocolate.jpg",
+    "assets/images/products/louver-coloured-6in-c-steel-blue.jpg",
+    "assets/images/products/louver-coloured-6in-c-pale-mint.jpg",
+    "assets/images/products/louver-coloured-6in-c-walnut.jpg",
+    "assets/images/products/louver-coloured-6in-c-dark-olive.jpg",
+    "assets/images/products/louver-coloured-6in-c-khaki.jpg",
+    "assets/images/products/louver-coloured-6in-c-dusty-olive.jpg",
+    "assets/images/products/louver-coloured-6in-c-pale-sage.jpg",
+    "assets/images/products/louver-coloured-6in-c-sand.jpg",
+    "assets/images/products/louver-coloured-6in-c-dove-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-taupe.jpg",
+    "assets/images/products/louver-coloured-6in-c-ivory.jpg",
+    "assets/images/products/louver-coloured-6in-c-stone.jpg",
+    "assets/images/products/louver-coloured-6in-c-charcoal.jpg",
+    "assets/images/products/louver-coloured-6in-c-black.jpg",
+    "assets/images/products/louver-coloured-6in-c-slate.jpg",
+    "assets/images/products/louver-coloured-6in-c-umber.jpg",
+    "assets/images/products/louver-coloured-6in-c-smoke.jpg",
+    "assets/images/products/louver-coloured-6in-c-moss-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-bronze.jpg",
+    "assets/images/products/louver-coloured-6in-c-olive-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-cloud-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-silver.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/louver-coloured-6in-c-deep-teal.jpg",
+    "assets/images/products/louver-coloured-6in-c-emerald.jpg",
+    "assets/images/products/louver-coloured-6in-c-forest-green.jpg",
+    "assets/images/products/louver-coloured-6in-c-fern-green.jpg",
+    "assets/images/products/louver-coloured-6in-c-sage-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-pistachio.jpg",
+    "assets/images/products/louver-coloured-6in-c-seafoam.jpg",
+    "assets/images/products/louver-coloured-6in-c-navy.jpg",
+    "assets/images/products/louver-coloured-6in-c-mustard.jpg",
+    "assets/images/products/louver-coloured-6in-c-orange.jpg",
+    "assets/images/products/louver-coloured-6in-c-plum.jpg",
+    "assets/images/products/louver-coloured-6in-c-maroon.jpg",
+    "assets/images/products/louver-coloured-6in-c-crimson.jpg",
+    "assets/images/products/louver-coloured-6in-c-blush-pink.jpg",
+    "assets/images/products/louver-coloured-6in-c-terracotta.jpg",
+    "assets/images/products/louver-coloured-6in-c-dusty-mauve.jpg",
+    "assets/images/products/louver-coloured-6in-c-clay.jpg",
+    "assets/images/products/louver-coloured-6in-c-chocolate.jpg",
+    "assets/images/products/louver-coloured-6in-c-steel-blue.jpg",
+    "assets/images/products/louver-coloured-6in-c-pale-mint.jpg",
+    "assets/images/products/louver-coloured-6in-c-walnut.jpg",
+    "assets/images/products/louver-coloured-6in-c-dark-olive.jpg",
+    "assets/images/products/louver-coloured-6in-c-khaki.jpg",
+    "assets/images/products/louver-coloured-6in-c-dusty-olive.jpg",
+    "assets/images/products/louver-coloured-6in-c-pale-sage.jpg",
+    "assets/images/products/louver-coloured-6in-c-sand.jpg",
+    "assets/images/products/louver-coloured-6in-c-dove-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-taupe.jpg",
+    "assets/images/products/louver-coloured-6in-c-ivory.jpg",
+    "assets/images/products/louver-coloured-6in-c-stone.jpg",
+    "assets/images/products/louver-coloured-6in-c-charcoal.jpg",
+    "assets/images/products/louver-coloured-6in-c-black.jpg",
+    "assets/images/products/louver-coloured-6in-c-slate.jpg",
+    "assets/images/products/louver-coloured-6in-c-umber.jpg",
+    "assets/images/products/louver-coloured-6in-c-smoke.jpg",
+    "assets/images/products/louver-coloured-6in-c-moss-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-bronze.jpg",
+    "assets/images/products/louver-coloured-6in-c-olive-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-cloud-grey.jpg",
+    "assets/images/products/louver-coloured-6in-c-silver.jpg"
+   ]
+  },
+  {
+   "id": "louver-parametric-10in",
+   "name": "Parametric PS Louver Panel (10 in)",
+   "category": "louvers",
+   "material": "PS (polystyrene)",
+   "size": "10 in × 8 ft",
+   "colours": [
+    "Natural Walnut",
+    "Chestnut",
+    "Smoked Oak",
+    "Light Oak",
+    "Honey Oak",
+    "Dark Walnut",
+    "Ash Brown",
+    "Champagne Ash",
+    "Bronze Fleck",
+    "Wenge Metallic",
+    "Teak",
+    "Ebony Gold",
+    "Pale Oak",
+    "Grey Oak",
+    "Silver White",
+    "Natural Ash",
+    "Espresso",
+    "Sage Grey",
+    "Black Marble",
+    "Ivory Stripe"
+   ],
+   "summary": "10 inch parametric wall panel with fluid, sculptural profiles in 20 wood and metallic finishes.",
+   "description": "A 10 inch parametric wall panel with a fluid, sculptural profile. Made from high-quality PS in 20 timber, textured and metallic finishes, with acoustic benefits and a seamless, precision-fit finish. Water, termite and borer proof, with low maintenance.",
+   "specs": [
+    [
+     "Height",
+     "8 ft"
+    ],
+    [
+     "Width",
+     "10 inches"
+    ],
+    [
+     "Thickness",
+     "20 mm"
+    ],
+    [
+     "Coverage per panel",
+     "6.66 sq ft"
+    ],
+    [
+     "Designs",
+     "20 (two with a metallic finish)"
+    ]
+   ],
+   "features": [
+    "Parametric, sculptural profile",
+    "Acoustic benefits",
+    "Precision fit with seamless finish",
+    "Water proof",
+    "Termite and borer proof"
+   ],
+   "slideImages": [
+    "assets/images/products/louver-parametric-10in-1.jpg",
+    "assets/images/products/louver-parametric-10in-2.jpg",
+    "assets/images/products/louver-parametric-10in-3.jpg",
+    "assets/images/products/louver-parametric-10in-4.jpg",
+    "assets/images/products/louver-parametric-10in-5.jpg",
+    "assets/images/products/louver-parametric-10in-6.jpg",
+    "assets/images/products/louver-parametric-10in-c-natural-walnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-chestnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-smoked-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-light-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-honey-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-dark-walnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-ash-brown.jpg",
+    "assets/images/products/louver-parametric-10in-c-champagne-ash.jpg",
+    "assets/images/products/louver-parametric-10in-c-bronze-fleck.jpg",
+    "assets/images/products/louver-parametric-10in-c-wenge-metallic.jpg",
+    "assets/images/products/louver-parametric-10in-c-teak.jpg",
+    "assets/images/products/louver-parametric-10in-c-ebony-gold.jpg",
+    "assets/images/products/louver-parametric-10in-c-pale-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-grey-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-silver-white.jpg",
+    "assets/images/products/louver-parametric-10in-c-natural-ash.jpg",
+    "assets/images/products/louver-parametric-10in-c-espresso.jpg",
+    "assets/images/products/louver-parametric-10in-c-sage-grey.jpg",
+    "assets/images/products/louver-parametric-10in-c-black-marble.jpg",
+    "assets/images/products/louver-parametric-10in-c-ivory-stripe.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/louver-parametric-10in-c-natural-walnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-chestnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-smoked-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-light-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-honey-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-dark-walnut.jpg",
+    "assets/images/products/louver-parametric-10in-c-ash-brown.jpg",
+    "assets/images/products/louver-parametric-10in-c-champagne-ash.jpg",
+    "assets/images/products/louver-parametric-10in-c-bronze-fleck.jpg",
+    "assets/images/products/louver-parametric-10in-c-wenge-metallic.jpg",
+    "assets/images/products/louver-parametric-10in-c-teak.jpg",
+    "assets/images/products/louver-parametric-10in-c-ebony-gold.jpg",
+    "assets/images/products/louver-parametric-10in-c-pale-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-grey-oak.jpg",
+    "assets/images/products/louver-parametric-10in-c-silver-white.jpg",
+    "assets/images/products/louver-parametric-10in-c-natural-ash.jpg",
+    "assets/images/products/louver-parametric-10in-c-espresso.jpg",
+    "assets/images/products/louver-parametric-10in-c-sage-grey.jpg",
+    "assets/images/products/louver-parametric-10in-c-black-marble.jpg",
+    "assets/images/products/louver-parametric-10in-c-ivory-stripe.jpg"
+   ]
+  },
+  {
+   "id": "louver-wide-10in",
+   "name": "Wide PS Louver Panel (10 in)",
+   "category": "louvers",
+   "material": "PS (polystyrene)",
+   "size": "10 in × 9.5 ft",
+   "colours": [
+    "Frosted White",
+    "Walnut",
+    "Mocha Brown",
+    "Dark Walnut",
+    "Rose Beige",
+    "Sand Oak",
+    "Teak",
+    "Charcoal Stripe",
+    "Ivory Stripe",
+    "Rose Mocha",
+    "Olive Walnut",
+    "Pearl Stripe",
+    "Bronze Brown",
+    "Espresso",
+    "Chestnut",
+    "Snow Stripe",
+    "Olive Gold",
+    "Greige",
+    "Cocoa",
+    "Red Mahogany",
+    "Light Walnut",
+    "Cream Stripe",
+    "Olive Brown",
+    "Graphite Stripe",
+    "Cement Grey",
+    "Charcoal Oak",
+    "Nutmeg",
+    "Beige Oak"
+   ],
+   "summary": "Extra-wide 10 inch louver panel in 28 timber and abstract textured finishes with less overlapping.",
+   "description": "A designer louver panel that is wider than the regular 4.75 inch louver, so there is less overlapping and a more seamless finish. Multiple moulds are combined with timber and abstract textured foiling in 28 designs, bringing a premium look to custom interiors. Water proof, termite and borer proof.",
+   "specs": [
+    [
+     "Height",
+     "9.5 ft"
+    ],
+    [
+     "Width",
+     "10 inches"
+    ],
+    [
+     "Coverage per panel",
+     "7.88 sq ft"
+    ],
+    [
+     "Designs",
+     "28"
+    ]
+   ],
+   "features": [
+    "Wider than regular louvers",
+    "Less overlapping for a seamless finish",
+    "Diverse design options",
+    "Water proof",
+    "Termite and borer proof"
+   ],
+   "slideImages": [
+    "assets/images/products/louver-wide-10in-1.jpg",
+    "assets/images/products/louver-wide-10in-2.jpg",
+    "assets/images/products/louver-wide-10in-3.jpg",
+    "assets/images/products/louver-wide-10in-4.jpg",
+    "assets/images/products/louver-wide-10in-5.jpg",
+    "assets/images/products/louver-wide-10in-6.jpg",
+    "assets/images/products/louver-wide-10in-c-frosted-white.jpg",
+    "assets/images/products/louver-wide-10in-c-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-mocha-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-dark-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-rose-beige.jpg",
+    "assets/images/products/louver-wide-10in-c-sand-oak.jpg",
+    "assets/images/products/louver-wide-10in-c-teak.jpg",
+    "assets/images/products/louver-wide-10in-c-charcoal-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-ivory-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-rose-mocha.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-pearl-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-bronze-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-espresso.jpg",
+    "assets/images/products/louver-wide-10in-c-chestnut.jpg",
+    "assets/images/products/louver-wide-10in-c-snow-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-gold.jpg",
+    "assets/images/products/louver-wide-10in-c-greige.jpg",
+    "assets/images/products/louver-wide-10in-c-cocoa.jpg",
+    "assets/images/products/louver-wide-10in-c-red-mahogany.jpg",
+    "assets/images/products/louver-wide-10in-c-light-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-cream-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-graphite-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-cement-grey.jpg",
+    "assets/images/products/louver-wide-10in-c-charcoal-oak.jpg",
+    "assets/images/products/louver-wide-10in-c-nutmeg.jpg",
+    "assets/images/products/louver-wide-10in-c-beige-oak.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/louver-wide-10in-c-frosted-white.jpg",
+    "assets/images/products/louver-wide-10in-c-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-mocha-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-dark-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-rose-beige.jpg",
+    "assets/images/products/louver-wide-10in-c-sand-oak.jpg",
+    "assets/images/products/louver-wide-10in-c-teak.jpg",
+    "assets/images/products/louver-wide-10in-c-charcoal-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-ivory-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-rose-mocha.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-pearl-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-bronze-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-espresso.jpg",
+    "assets/images/products/louver-wide-10in-c-chestnut.jpg",
+    "assets/images/products/louver-wide-10in-c-snow-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-gold.jpg",
+    "assets/images/products/louver-wide-10in-c-greige.jpg",
+    "assets/images/products/louver-wide-10in-c-cocoa.jpg",
+    "assets/images/products/louver-wide-10in-c-red-mahogany.jpg",
+    "assets/images/products/louver-wide-10in-c-light-walnut.jpg",
+    "assets/images/products/louver-wide-10in-c-cream-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-olive-brown.jpg",
+    "assets/images/products/louver-wide-10in-c-graphite-stripe.jpg",
+    "assets/images/products/louver-wide-10in-c-cement-grey.jpg",
+    "assets/images/products/louver-wide-10in-c-charcoal-oak.jpg",
+    "assets/images/products/louver-wide-10in-c-nutmeg.jpg",
+    "assets/images/products/louver-wide-10in-c-beige-oak.jpg"
+   ]
+  },
+  {
+   "id": "louver-master-8ft",
+   "name": "PS Louver Panel Collection (4.75 in)",
+   "category": "louvers",
+   "material": "PS (polystyrene)",
+   "size": "4.75 in × 8 ft",
+   "colours": [
+    "Burnt Oak",
+    "Golden Oak",
+    "Dark Walnut",
+    "Ebony",
+    "Grey Stone",
+    "Amber Teak",
+    "Dusty Rose",
+    "Charcoal Stone",
+    "Midnight Gold",
+    "Bronze Gold",
+    "Espresso",
+    "Slate Grey",
+    "Charcoal",
+    "Maple",
+    "Rosewood",
+    "Cherry Brown",
+    "Marble White",
+    "Walnut",
+    "Gold Taupe",
+    "Mocha Gold",
+    "Copper Fleck",
+    "Chestnut",
+    "Cocoa",
+    "Mahogany",
+    "Coffee",
+    "Smoked Walnut",
+    "Mocha",
+    "Pink Marble",
+    "Hazel",
+    "Dark Chocolate",
+    "Tobacco",
+    "Rose Brown",
+    "Graphite",
+    "Cork Brown",
+    "Dusty Mauve",
+    "Light Silver",
+    "Snow White",
+    "Pearl Grey"
+   ],
+   "summary": "Classic 4.75 inch louver panel in a wide range of rich wood tones and bold patterns. High-grade PS, zero maintenance.",
+   "description": "A curated collection of louver panels with rich wood tones, refined textures and bold patterns that turn plain walls into feature walls. Crafted from high-grade PS with precision-cut grooves and smooth finishes. Long-lasting strength with no maintenance.",
+   "specs": [
+    [
+     "Height",
+     "8 ft"
+    ],
+    [
+     "Width",
+     "4.75 inches"
+    ],
+    [
+     "Coverage per panel",
+     "3.16 sq ft"
+    ],
+    [
+     "Thickness",
+     "Up to 12 mm"
+    ]
+   ],
+   "features": [
+    "High-grade PS",
+    "Precision-cut grooves",
+    "Zero maintenance",
+    "Long-lasting strength"
+   ],
+   "slideImages": [
+    "assets/images/products/louver-master-8ft-1.jpg",
+    "assets/images/products/louver-master-8ft-2.jpg",
+    "assets/images/products/louver-master-8ft-3.jpg",
+    "assets/images/products/louver-master-8ft-4.jpg",
+    "assets/images/products/louver-master-8ft-5.jpg",
+    "assets/images/products/louver-master-8ft-6.jpg",
+    "assets/images/products/louver-master-8ft-c-burnt-oak.jpg",
+    "assets/images/products/louver-master-8ft-c-golden-oak.jpg",
+    "assets/images/products/louver-master-8ft-c-dark-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-ebony.jpg",
+    "assets/images/products/louver-master-8ft-c-grey-stone.jpg",
+    "assets/images/products/louver-master-8ft-c-amber-teak.jpg",
+    "assets/images/products/louver-master-8ft-c-dusty-rose.jpg",
+    "assets/images/products/louver-master-8ft-c-charcoal-stone.jpg",
+    "assets/images/products/louver-master-8ft-c-midnight-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-bronze-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-espresso.jpg",
+    "assets/images/products/louver-master-8ft-c-slate-grey.jpg",
+    "assets/images/products/louver-master-8ft-c-charcoal.jpg",
+    "assets/images/products/louver-master-8ft-c-maple.jpg",
+    "assets/images/products/louver-master-8ft-c-rosewood.jpg",
+    "assets/images/products/louver-master-8ft-c-cherry-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-marble-white.jpg",
+    "assets/images/products/louver-master-8ft-c-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-gold-taupe.jpg",
+    "assets/images/products/louver-master-8ft-c-mocha-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-copper-fleck.jpg",
+    "assets/images/products/louver-master-8ft-c-chestnut.jpg",
+    "assets/images/products/louver-master-8ft-c-cocoa.jpg",
+    "assets/images/products/louver-master-8ft-c-mahogany.jpg",
+    "assets/images/products/louver-master-8ft-c-coffee.jpg",
+    "assets/images/products/louver-master-8ft-c-smoked-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-mocha.jpg",
+    "assets/images/products/louver-master-8ft-c-pink-marble.jpg",
+    "assets/images/products/louver-master-8ft-c-hazel.jpg",
+    "assets/images/products/louver-master-8ft-c-dark-chocolate.jpg",
+    "assets/images/products/louver-master-8ft-c-tobacco.jpg",
+    "assets/images/products/louver-master-8ft-c-rose-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-graphite.jpg",
+    "assets/images/products/louver-master-8ft-c-cork-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-dusty-mauve.jpg",
+    "assets/images/products/louver-master-8ft-c-light-silver.jpg",
+    "assets/images/products/louver-master-8ft-c-snow-white.jpg",
+    "assets/images/products/louver-master-8ft-c-pearl-grey.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/louver-master-8ft-c-burnt-oak.jpg",
+    "assets/images/products/louver-master-8ft-c-golden-oak.jpg",
+    "assets/images/products/louver-master-8ft-c-dark-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-ebony.jpg",
+    "assets/images/products/louver-master-8ft-c-grey-stone.jpg",
+    "assets/images/products/louver-master-8ft-c-amber-teak.jpg",
+    "assets/images/products/louver-master-8ft-c-dusty-rose.jpg",
+    "assets/images/products/louver-master-8ft-c-charcoal-stone.jpg",
+    "assets/images/products/louver-master-8ft-c-midnight-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-bronze-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-espresso.jpg",
+    "assets/images/products/louver-master-8ft-c-slate-grey.jpg",
+    "assets/images/products/louver-master-8ft-c-charcoal.jpg",
+    "assets/images/products/louver-master-8ft-c-maple.jpg",
+    "assets/images/products/louver-master-8ft-c-rosewood.jpg",
+    "assets/images/products/louver-master-8ft-c-cherry-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-marble-white.jpg",
+    "assets/images/products/louver-master-8ft-c-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-gold-taupe.jpg",
+    "assets/images/products/louver-master-8ft-c-mocha-gold.jpg",
+    "assets/images/products/louver-master-8ft-c-copper-fleck.jpg",
+    "assets/images/products/louver-master-8ft-c-chestnut.jpg",
+    "assets/images/products/louver-master-8ft-c-cocoa.jpg",
+    "assets/images/products/louver-master-8ft-c-mahogany.jpg",
+    "assets/images/products/louver-master-8ft-c-coffee.jpg",
+    "assets/images/products/louver-master-8ft-c-smoked-walnut.jpg",
+    "assets/images/products/louver-master-8ft-c-mocha.jpg",
+    "assets/images/products/louver-master-8ft-c-pink-marble.jpg",
+    "assets/images/products/louver-master-8ft-c-hazel.jpg",
+    "assets/images/products/louver-master-8ft-c-dark-chocolate.jpg",
+    "assets/images/products/louver-master-8ft-c-tobacco.jpg",
+    "assets/images/products/louver-master-8ft-c-rose-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-graphite.jpg",
+    "assets/images/products/louver-master-8ft-c-cork-brown.jpg",
+    "assets/images/products/louver-master-8ft-c-dusty-mauve.jpg",
+    "assets/images/products/louver-master-8ft-c-light-silver.jpg",
+    "assets/images/products/louver-master-8ft-c-snow-white.jpg",
+    "assets/images/products/louver-master-8ft-c-pearl-grey.jpg"
+   ]
+  },
+  {
+   "id": "soffit-ceiling-panel",
+   "name": "Soffit Ceiling Panel",
+   "category": "ceiling",
+   "material": "Wood-finish panel",
+   "size": "12 in × 9.5 ft",
+   "colours": [
+    "Wood Ochre",
+    "Flamed Teak",
+    "Burma Teak",
+    "Oak Rift",
+    "Royal Walnut",
+    "Rosewood"
+   ],
+   "summary": "Wood-finish soffit panel for ceilings and feature walls in six timber shades, with matching J, L and H trims.",
+   "description": "A sophisticated soffit panel system for ceilings, porch and balcony soffits and feature walls. Six warm timber shades with a 9.5 ft panel height, supplied with matching J, L and H trims for clean edges and corners. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9.5 ft"
+    ],
+    [
+     "Width",
+     "12 inches"
+    ],
+    [
+     "Coverage per panel",
+     "9.5 sq ft"
+    ],
+    [
+     "Trims",
+     "J, L and H trims, 2900 mm long"
+    ]
+   ],
+   "features": [
+    "For ceilings and walls",
+    "Six timber shades",
+    "Matching J, L and H trims"
+   ],
+   "slideImages": [
+    "assets/images/products/soffit-ceiling-panel-1.jpg",
+    "assets/images/products/soffit-ceiling-panel-2.jpg",
+    "assets/images/products/soffit-ceiling-panel-3.jpg",
+    "assets/images/products/soffit-ceiling-panel-4.jpg",
+    "assets/images/products/soffit-ceiling-panel-5.jpg",
+    "assets/images/products/soffit-ceiling-panel-6.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-wood-ochre.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-flamed-teak.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-burma-teak.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-oak-rift.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-royal-walnut.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-rosewood.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/soffit-ceiling-panel-c-wood-ochre.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-flamed-teak.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-burma-teak.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-oak-rift.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-royal-walnut.jpg",
+    "assets/images/products/soffit-ceiling-panel-c-rosewood.jpg"
+   ]
+  },
+  {
+   "id": "decorative-ceiling-tile",
+   "name": "Decorative Ceiling Tile",
+   "category": "ceiling",
+   "material": "Embossed decorative tile",
+   "size": "Sizes on request",
+   "colours": [],
+   "summary": "Embossed decorative ceiling tiles in classic ornate patterns and metallic finishes.",
+   "description": "Embossed decorative tiles that turn a plain ceiling into a feature, in classic ornate, geometric and floral patterns with antique metallic, copper, silver and painted finishes. Available in many patterns. Contact us with your ceiling size and we will help you choose.",
+   "specs": [
+    [
+     "Finish",
+     "Embossed, metallic and painted"
+    ],
+    [
+     "Use",
+     "Ceilings and feature walls"
+    ]
+   ],
+   "features": [
+    "Many pattern designs",
+    "Antique metallic finishes",
+    "Transforms a plain ceiling"
+   ],
+   "slideImages": [
+    "assets/images/products/decorative-ceiling-tiles-1.jpg",
+    "assets/images/products/decorative-ceiling-tiles-2.jpg",
+    "assets/images/products/decorative-ceiling-tiles-3.jpg",
+    "assets/images/products/decorative-ceiling-tiles-4.jpg",
+    "assets/images/products/decorative-ceiling-tiles-5.jpg"
+   ]
+  },
+  {
+   "id": "groove-panel-9ft",
+   "name": "Metal Groove Wall Panel (9.5 ft)",
+   "category": "groove",
+   "material": "Extruded panel",
+   "size": "1 ft × 9.5 ft",
+   "colours": [
+    "Walnut Teak",
+    "Honey Teak",
+    "Cherry Oak",
+    "Sand Oak",
+    "Mahogany",
+    "Rosewood",
+    "Red Cherry",
+    "Amber Oak",
+    "Beige Oak",
+    "Grey Ash",
+    "Olive Gold",
+    "Espresso Fleck",
+    "Rose Fleck",
+    "Olive Sand",
+    "Cream Sand",
+    "Light Stone",
+    "Marble White",
+    "Black Marble",
+    "Grey Marble",
+    "Black Gold"
+   ],
+   "summary": "1 ft wide panels with engraved metal grooves for jointless interior walls, in 20 designs.",
+   "description": "Extruded 1 ft wide wall panels with engraved metal grooves that give a jointless, premium look to interior walls. A quick and easy groove installation, in 20 wood and stone-effect designs with a full 9.5 ft height.",
+   "specs": [
+    [
+     "Height",
+     "9.5 ft"
+    ],
+    [
+     "Width",
+     "1 ft"
+    ],
+    [
+     "Designs",
+     "20"
+    ],
+    [
+     "Use",
+     "Interior walls"
+    ]
+   ],
+   "features": [
+    "Engraved metal grooves",
+    "Extruded panel",
+    "Quick and easy groove installation",
+    "Jointless look"
+   ],
+   "slideImages": [
+    "assets/images/products/groove-panel-9ft-1.jpg",
+    "assets/images/products/groove-panel-9ft-2.jpg",
+    "assets/images/products/groove-panel-9ft-3.jpg",
+    "assets/images/products/groove-panel-9ft-4.jpg",
+    "assets/images/products/groove-panel-9ft-5.jpg",
+    "assets/images/products/groove-panel-9ft-6.jpg",
+    "assets/images/products/groove-panel-9ft-c-walnut-teak.jpg",
+    "assets/images/products/groove-panel-9ft-c-honey-teak.jpg",
+    "assets/images/products/groove-panel-9ft-c-cherry-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-sand-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-mahogany.jpg",
+    "assets/images/products/groove-panel-9ft-c-rosewood.jpg",
+    "assets/images/products/groove-panel-9ft-c-red-cherry.jpg",
+    "assets/images/products/groove-panel-9ft-c-amber-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-beige-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-grey-ash.jpg",
+    "assets/images/products/groove-panel-9ft-c-olive-gold.jpg",
+    "assets/images/products/groove-panel-9ft-c-espresso-fleck.jpg",
+    "assets/images/products/groove-panel-9ft-c-rose-fleck.jpg",
+    "assets/images/products/groove-panel-9ft-c-olive-sand.jpg",
+    "assets/images/products/groove-panel-9ft-c-cream-sand.jpg",
+    "assets/images/products/groove-panel-9ft-c-light-stone.jpg",
+    "assets/images/products/groove-panel-9ft-c-marble-white.jpg",
+    "assets/images/products/groove-panel-9ft-c-black-marble.jpg",
+    "assets/images/products/groove-panel-9ft-c-grey-marble.jpg",
+    "assets/images/products/groove-panel-9ft-c-black-gold.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/groove-panel-9ft-c-walnut-teak.jpg",
+    "assets/images/products/groove-panel-9ft-c-honey-teak.jpg",
+    "assets/images/products/groove-panel-9ft-c-cherry-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-sand-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-mahogany.jpg",
+    "assets/images/products/groove-panel-9ft-c-rosewood.jpg",
+    "assets/images/products/groove-panel-9ft-c-red-cherry.jpg",
+    "assets/images/products/groove-panel-9ft-c-amber-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-beige-oak.jpg",
+    "assets/images/products/groove-panel-9ft-c-grey-ash.jpg",
+    "assets/images/products/groove-panel-9ft-c-olive-gold.jpg",
+    "assets/images/products/groove-panel-9ft-c-espresso-fleck.jpg",
+    "assets/images/products/groove-panel-9ft-c-rose-fleck.jpg",
+    "assets/images/products/groove-panel-9ft-c-olive-sand.jpg",
+    "assets/images/products/groove-panel-9ft-c-cream-sand.jpg",
+    "assets/images/products/groove-panel-9ft-c-light-stone.jpg",
+    "assets/images/products/groove-panel-9ft-c-marble-white.jpg",
+    "assets/images/products/groove-panel-9ft-c-black-marble.jpg",
+    "assets/images/products/groove-panel-9ft-c-grey-marble.jpg",
+    "assets/images/products/groove-panel-9ft-c-black-gold.jpg"
+   ]
+  },
+  {
+   "id": "groove-panel-8ft",
+   "name": "Metal Groove Wall Panel (8 ft)",
+   "category": "groove",
+   "material": "Extruded panel",
+   "size": "1 ft × 8 ft",
+   "colours": [
+    "Gold Sand",
+    "Bronze Sand",
+    "Rose Quartz",
+    "Mocha Bronze",
+    "White Gold Marble",
+    "Silver Stone",
+    "Bronze Brown",
+    "Olive Bronze",
+    "Ivory Gold",
+    "Antique Gold",
+    "Silver Frost",
+    "Champagne",
+    "Taupe Bronze",
+    "Slate Gold",
+    "Black Marble",
+    "Walnut Brown",
+    "Dark Chocolate",
+    "Light Stone",
+    "Umber",
+    "Espresso"
+   ],
+   "summary": "1 ft wide 8 ft panels with engraved metal grooves in 20 stone, marble and textured designs.",
+   "description": "1 ft wide wall panels with engraved metal grooves for jointless interior spaces, in 20 marble, stone, bronze and textured designs. An 8 ft height suits standard rooms and feature walls.",
+   "specs": [
+    [
+     "Height",
+     "8 ft"
+    ],
+    [
+     "Width",
+     "1 ft"
+    ],
+    [
+     "Designs",
+     "20"
+    ],
+    [
+     "Use",
+     "Interior walls"
+    ]
+   ],
+   "features": [
+    "Engraved metal grooves",
+    "Jointless look",
+    "Marble, stone and textured designs"
+   ],
+   "slideImages": [
+    "assets/images/products/groove-panel-8ft-1.jpg",
+    "assets/images/products/groove-panel-8ft-2.jpg",
+    "assets/images/products/groove-panel-8ft-3.jpg",
+    "assets/images/products/groove-panel-8ft-4.jpg",
+    "assets/images/products/groove-panel-8ft-5.jpg",
+    "assets/images/products/groove-panel-8ft-6.jpg",
+    "assets/images/products/groove-panel-8ft-c-gold-sand.jpg",
+    "assets/images/products/groove-panel-8ft-c-bronze-sand.jpg",
+    "assets/images/products/groove-panel-8ft-c-rose-quartz.jpg",
+    "assets/images/products/groove-panel-8ft-c-mocha-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-white-gold-marble.jpg",
+    "assets/images/products/groove-panel-8ft-c-silver-stone.jpg",
+    "assets/images/products/groove-panel-8ft-c-bronze-brown.jpg",
+    "assets/images/products/groove-panel-8ft-c-olive-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-ivory-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-antique-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-silver-frost.jpg",
+    "assets/images/products/groove-panel-8ft-c-champagne.jpg",
+    "assets/images/products/groove-panel-8ft-c-taupe-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-slate-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-black-marble.jpg",
+    "assets/images/products/groove-panel-8ft-c-walnut-brown.jpg",
+    "assets/images/products/groove-panel-8ft-c-dark-chocolate.jpg",
+    "assets/images/products/groove-panel-8ft-c-light-stone.jpg",
+    "assets/images/products/groove-panel-8ft-c-umber.jpg",
+    "assets/images/products/groove-panel-8ft-c-espresso.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/groove-panel-8ft-c-gold-sand.jpg",
+    "assets/images/products/groove-panel-8ft-c-bronze-sand.jpg",
+    "assets/images/products/groove-panel-8ft-c-rose-quartz.jpg",
+    "assets/images/products/groove-panel-8ft-c-mocha-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-white-gold-marble.jpg",
+    "assets/images/products/groove-panel-8ft-c-silver-stone.jpg",
+    "assets/images/products/groove-panel-8ft-c-bronze-brown.jpg",
+    "assets/images/products/groove-panel-8ft-c-olive-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-ivory-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-antique-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-silver-frost.jpg",
+    "assets/images/products/groove-panel-8ft-c-champagne.jpg",
+    "assets/images/products/groove-panel-8ft-c-taupe-bronze.jpg",
+    "assets/images/products/groove-panel-8ft-c-slate-gold.jpg",
+    "assets/images/products/groove-panel-8ft-c-black-marble.jpg",
+    "assets/images/products/groove-panel-8ft-c-walnut-brown.jpg",
+    "assets/images/products/groove-panel-8ft-c-dark-chocolate.jpg",
+    "assets/images/products/groove-panel-8ft-c-light-stone.jpg",
+    "assets/images/products/groove-panel-8ft-c-umber.jpg",
+    "assets/images/products/groove-panel-8ft-c-espresso.jpg"
+   ]
+  },
+  {
+   "id": "cladding-louvers-xl",
+   "name": "Exterior Cladding Louver XL",
+   "category": "cladding",
+   "material": "Composite cladding",
+   "size": "136 mm × 9 ft",
+   "colours": [
+    "Planked Walnut",
+    "Golden Oak",
+    "Super Black"
+   ],
+   "summary": "Wide composite louver for facades, soffits and exterior feature walls in three finishes.",
+   "description": "A wide composite louver panel for exterior facades, soffits and feature walls, with a natural timber finish in Planked Walnut, Golden Oak and Super Black. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9 ft (2750 mm)"
+    ],
+    [
+     "Width",
+     "136 mm"
+    ],
+    [
+     "Thickness",
+     "20 mm"
+    ],
+    [
+     "Coverage per panel",
+     "4 sq ft"
+    ]
+   ],
+   "features": [
+    "Composite cladding for exteriors and interiors in natural timber finishes."
+   ],
+   "slideImages": [
+    "assets/images/products/cladding-louvers-xl-1.jpg",
+    "assets/images/products/cladding-louvers-xl-2.jpg",
+    "assets/images/products/cladding-louvers-xl-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-xl-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-xl-c-super-black.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/cladding-louvers-xl-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-xl-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-xl-c-super-black.jpg"
+   ]
+  },
+  {
+   "id": "cladding-louvers-5-slat",
+   "name": "Exterior Cladding Louver (5 Slat)",
+   "category": "cladding",
+   "material": "Composite cladding",
+   "size": "115 mm × 9 ft",
+   "colours": [
+    "Planked Walnut",
+    "Golden Oak",
+    "Nogal",
+    "Latin Walnut",
+    "Natural Oak"
+   ],
+   "summary": "Five-slat composite louver for facades and exterior feature walls in five timber finishes.",
+   "description": "A five-slat composite louver for facades, ceilings and exterior feature walls, in five natural timber finishes. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9 ft (2750 mm)"
+    ],
+    [
+     "Width",
+     "115 mm"
+    ],
+    [
+     "Thickness",
+     "14.5 mm"
+    ],
+    [
+     "Coverage per panel",
+     "3.4 sq ft"
+    ]
+   ],
+   "features": [
+    "Composite cladding for exteriors and interiors in natural timber finishes."
+   ],
+   "slideImages": [
+    "assets/images/products/cladding-louvers-5-slat-1.jpg",
+    "assets/images/products/cladding-louvers-5-slat-2.jpg",
+    "assets/images/products/cladding-louvers-5-slat-3.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-nogal.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-latin-walnut.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-natural-oak.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/cladding-louvers-5-slat-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-nogal.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-latin-walnut.jpg",
+    "assets/images/products/cladding-louvers-5-slat-c-natural-oak.jpg"
+   ]
+  },
+  {
+   "id": "cladding-louvers-3-slat",
+   "name": "Exterior Cladding Louver (3 Slat)",
+   "category": "cladding",
+   "material": "Composite cladding",
+   "size": "115 mm × 9 ft",
+   "colours": [
+    "Latin Walnut",
+    "Planked Walnut",
+    "Golden Oak",
+    "Nogal"
+   ],
+   "summary": "Three-slat composite louver for facades and exterior feature walls in four timber finishes.",
+   "description": "A bold three-slat composite louver for facades and exterior feature walls, in four natural timber finishes. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9 ft (2750 mm)"
+    ],
+    [
+     "Width",
+     "115 mm"
+    ],
+    [
+     "Thickness",
+     "14.5 mm"
+    ],
+    [
+     "Coverage per panel",
+     "3.4 sq ft"
+    ]
+   ],
+   "features": [
+    "Composite cladding for exteriors and interiors in natural timber finishes."
+   ],
+   "slideImages": [
+    "assets/images/products/cladding-louvers-3-slat-1.jpg",
+    "assets/images/products/cladding-louvers-3-slat-2.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-latin-walnut.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-nogal.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/cladding-louvers-3-slat-c-latin-walnut.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-planked-walnut.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-golden-oak.jpg",
+    "assets/images/products/cladding-louvers-3-slat-c-nogal.jpg"
+   ]
+  },
+  {
+   "id": "cladding-siding-boards",
+   "name": "Exterior Cladding Siding Board",
+   "category": "cladding",
+   "material": "Composite cladding",
+   "size": "115 mm × 9 ft",
+   "colours": [
+    "Siberian Pine",
+    "Golden Oak",
+    "Natural Teak",
+    "Planked Walnut",
+    "Natural Oak"
+   ],
+   "summary": "Composite siding boards for exterior walls in five wood-grain finishes.",
+   "description": "Composite siding boards that give exterior walls a classic horizontal timber look, in five wood-grain finishes. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Height",
+     "9 ft (2750 mm)"
+    ],
+    [
+     "Width",
+     "115 mm"
+    ],
+    [
+     "Thickness",
+     "16 mm"
+    ],
+    [
+     "Coverage per panel",
+     "3.4 sq ft"
+    ]
+   ],
+   "features": [
+    "Composite cladding for exteriors and interiors in natural timber finishes."
+   ],
+   "slideImages": [
+    "assets/images/products/cladding-siding-boards-1.jpg",
+    "assets/images/products/cladding-siding-boards-2.jpg",
+    "assets/images/products/cladding-siding-boards-3.jpg",
+    "assets/images/products/cladding-siding-boards-c-siberian-pine.jpg",
+    "assets/images/products/cladding-siding-boards-c-golden-oak.jpg",
+    "assets/images/products/cladding-siding-boards-c-natural-teak.jpg",
+    "assets/images/products/cladding-siding-boards-c-planked-walnut.jpg",
+    "assets/images/products/cladding-siding-boards-c-natural-oak.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/cladding-siding-boards-c-siberian-pine.jpg",
+    "assets/images/products/cladding-siding-boards-c-golden-oak.jpg",
+    "assets/images/products/cladding-siding-boards-c-natural-teak.jpg",
+    "assets/images/products/cladding-siding-boards-c-planked-walnut.jpg",
+    "assets/images/products/cladding-siding-boards-c-natural-oak.jpg"
+   ]
+  },
+  {
+   "id": "cladding-l-profile",
+   "name": "Exterior Cladding L-Profile Trim",
+   "category": "cladding",
+   "material": "Composite cladding",
+   "size": "Corner trim",
+   "colours": [
+    "Natural Oak",
+    "Nogal",
+    "Golden Oak",
+    "Super Black",
+    "Siberian Pine",
+    "Natural Teak",
+    "Latin Walnut",
+    "Planked Walnut"
+   ],
+   "summary": "L-shaped edge trim that finishes the corners and edges of composite cladding in eight matching finishes.",
+   "description": "An L-shaped edge trim used for finishing corners, columns and edges of composite facade cladding, matched to eight cladding finishes for a clean, continuous look. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Use",
+     "Corners and edges of cladding"
+    ],
+    [
+     "Finishes",
+     "8"
+    ]
+   ],
+   "features": [
+    "Matches the cladding finishes",
+    "Clean corner and edge finish"
+   ],
+   "slideImages": [
+    "assets/images/products/cladding-l-profile-1.jpg",
+    "assets/images/products/cladding-l-profile-2.jpg",
+    "assets/images/products/cladding-l-profile-3.jpg",
+    "assets/images/products/cladding-l-profile-4.jpg",
+    "assets/images/products/cladding-l-profile-c-natural-oak.jpg",
+    "assets/images/products/cladding-l-profile-c-nogal.jpg",
+    "assets/images/products/cladding-l-profile-c-golden-oak.jpg",
+    "assets/images/products/cladding-l-profile-c-super-black.jpg",
+    "assets/images/products/cladding-l-profile-c-siberian-pine.jpg",
+    "assets/images/products/cladding-l-profile-c-natural-teak.jpg",
+    "assets/images/products/cladding-l-profile-c-latin-walnut.jpg",
+    "assets/images/products/cladding-l-profile-c-planked-walnut.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/cladding-l-profile-c-natural-oak.jpg",
+    "assets/images/products/cladding-l-profile-c-nogal.jpg",
+    "assets/images/products/cladding-l-profile-c-golden-oak.jpg",
+    "assets/images/products/cladding-l-profile-c-super-black.jpg",
+    "assets/images/products/cladding-l-profile-c-siberian-pine.jpg",
+    "assets/images/products/cladding-l-profile-c-natural-teak.jpg",
+    "assets/images/products/cladding-l-profile-c-latin-walnut.jpg",
+    "assets/images/products/cladding-l-profile-c-planked-walnut.jpg"
+   ]
+  },
+  {
+   "id": "lvt-flooring",
+   "name": "Luxury Vinyl (LVT) Flooring Plank",
+   "category": "flooring",
+   "material": "Luxury vinyl tile",
+   "size": "6 × 36 in plank",
+   "colours": [
+    "Natural Oak",
+    "Driftwood",
+    "Sand Oak",
+    "Golden Oak",
+    "Misty Blue",
+    "Cream Oak",
+    "Maple",
+    "Grey Oak",
+    "Tobacco Oak",
+    "Amber Oak",
+    "Teak",
+    "Chestnut",
+    "Steel Blue",
+    "Beige Oak",
+    "Dark Walnut",
+    "Pale Oak",
+    "Copper",
+    "Auburn Oak"
+   ],
+   "summary": "Wood-look luxury vinyl plank flooring in 18 shades. Durable, scratch resistant and easy to maintain.",
+   "description": "Luxury vinyl plank flooring with the look of natural wood and the durability of advanced vinyl. Detailed wood-inspired textures in 18 shades, scratch and stain resistant, comfortable underfoot and easy to maintain for homes, offices, retail and hospitality. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Plank size",
+     "6 × 36 inches"
+    ],
+    [
+     "Thickness",
+     "1.5 mm (1500 series) · 2.0 mm (2100 series)"
+    ],
+    [
+     "Pack",
+     "36 planks per box, 54 sq ft"
+    ],
+    [
+     "Shades",
+     "18"
+    ]
+   ],
+   "features": [
+    "Durable and scratch resistant",
+    "Realistic wood designs",
+    "Comfortable underfoot",
+    "Easy to clean and maintain",
+    "For homes and commercial spaces"
+   ],
+   "slideImages": [
+    "assets/images/products/lvt-flooring-1.jpg",
+    "assets/images/products/lvt-flooring-2.jpg",
+    "assets/images/products/lvt-flooring-3.jpg",
+    "assets/images/products/lvt-flooring-4.jpg",
+    "assets/images/products/lvt-flooring-5.jpg",
+    "assets/images/products/lvt-flooring-6.jpg",
+    "assets/images/products/lvt-flooring-c-natural-oak.jpg",
+    "assets/images/products/lvt-flooring-c-driftwood.jpg",
+    "assets/images/products/lvt-flooring-c-sand-oak.jpg",
+    "assets/images/products/lvt-flooring-c-golden-oak.jpg",
+    "assets/images/products/lvt-flooring-c-misty-blue.jpg",
+    "assets/images/products/lvt-flooring-c-cream-oak.jpg",
+    "assets/images/products/lvt-flooring-c-maple.jpg",
+    "assets/images/products/lvt-flooring-c-grey-oak.jpg",
+    "assets/images/products/lvt-flooring-c-tobacco-oak.jpg",
+    "assets/images/products/lvt-flooring-c-amber-oak.jpg",
+    "assets/images/products/lvt-flooring-c-teak.jpg",
+    "assets/images/products/lvt-flooring-c-chestnut.jpg",
+    "assets/images/products/lvt-flooring-c-steel-blue.jpg",
+    "assets/images/products/lvt-flooring-c-beige-oak.jpg",
+    "assets/images/products/lvt-flooring-c-dark-walnut.jpg",
+    "assets/images/products/lvt-flooring-c-pale-oak.jpg",
+    "assets/images/products/lvt-flooring-c-copper.jpg",
+    "assets/images/products/lvt-flooring-c-auburn-oak.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/lvt-flooring-c-natural-oak.jpg",
+    "assets/images/products/lvt-flooring-c-driftwood.jpg",
+    "assets/images/products/lvt-flooring-c-sand-oak.jpg",
+    "assets/images/products/lvt-flooring-c-golden-oak.jpg",
+    "assets/images/products/lvt-flooring-c-misty-blue.jpg",
+    "assets/images/products/lvt-flooring-c-cream-oak.jpg",
+    "assets/images/products/lvt-flooring-c-maple.jpg",
+    "assets/images/products/lvt-flooring-c-grey-oak.jpg",
+    "assets/images/products/lvt-flooring-c-tobacco-oak.jpg",
+    "assets/images/products/lvt-flooring-c-amber-oak.jpg",
+    "assets/images/products/lvt-flooring-c-teak.jpg",
+    "assets/images/products/lvt-flooring-c-chestnut.jpg",
+    "assets/images/products/lvt-flooring-c-steel-blue.jpg",
+    "assets/images/products/lvt-flooring-c-beige-oak.jpg",
+    "assets/images/products/lvt-flooring-c-dark-walnut.jpg",
+    "assets/images/products/lvt-flooring-c-pale-oak.jpg",
+    "assets/images/products/lvt-flooring-c-copper.jpg",
+    "assets/images/products/lvt-flooring-c-auburn-oak.jpg"
+   ]
+  },
+  {
+   "id": "carpet-loop-pile-block",
+   "name": "Loop Pile Carpet Roll — Block and Speckle",
+   "category": "flooring",
+   "material": "Loop pile carpet",
+   "size": "Wall-to-wall roll",
+   "colours": [
+    "Olive Brown",
+    "Grey",
+    "Charcoal",
+    "Royal Blue",
+    "Denim Blue",
+    "Slate Grey",
+    "Sand Beige",
+    "Burgundy",
+    "Brick Red",
+    "Black"
+   ],
+   "summary": "Wall-to-wall loop pile carpet roll in block and speckle textures, in ten shades.",
+   "description": "A wall-to-wall loop pile carpet roll for offices, showrooms and homes, in block-weave and speckle textures. Neutral and deep shades give a clean, durable floor. Photos are for visual presentation only; ask us to see the sample colours.",
+   "specs": [
+    [
+     "Type",
+     "Loop pile"
+    ],
+    [
+     "Supply",
+     "Roll"
+    ],
+    [
+     "Use",
+     "Wall-to-wall flooring"
+    ]
+   ],
+   "features": [
+    "Loop pile construction",
+    "Wall-to-wall roll",
+    "Suits offices and homes"
+   ],
+   "slideImages": [
+    "assets/images/products/carpet-loop-pile-block-1.jpg",
+    "assets/images/products/carpet-loop-pile-block-2.jpg",
+    "assets/images/products/carpet-loop-pile-block-3.jpg",
+    "assets/images/products/carpet-loop-pile-block-4.jpg",
+    "assets/images/products/carpet-loop-pile-block-5.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-olive-brown.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-grey.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-charcoal.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-royal-blue.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-denim-blue.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-slate-grey.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-sand-beige.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-burgundy.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-brick-red.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-black.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/carpet-loop-pile-block-c-olive-brown.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-grey.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-charcoal.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-royal-blue.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-denim-blue.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-slate-grey.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-sand-beige.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-burgundy.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-brick-red.jpg",
+    "assets/images/products/carpet-loop-pile-block-c-black.jpg"
+   ]
+  },
+  {
+   "id": "carpet-loop-pile-pattern",
+   "name": "Loop Pile Carpet Roll — Patterned",
+   "category": "flooring",
+   "material": "Loop pile carpet",
+   "size": "Wall-to-wall roll",
+   "colours": [
+    "Brown",
+    "Grey",
+    "Red",
+    "Black",
+    "Dark Blue",
+    "Green",
+    "Blue",
+    "Camel"
+   ],
+   "summary": "Patterned wall-to-wall loop pile carpet roll with herringbone, stripe and chevron textures in eight shades.",
+   "description": "A patterned wall-to-wall loop pile carpet roll with herringbone, stripe and chevron textures, in classic and bold shades for offices, hotels and homes. Photos are for visual presentation only; ask us to see the sample colours.",
+   "specs": [
+    [
+     "Type",
+     "Loop pile"
+    ],
+    [
+     "Supply",
+     "Roll"
+    ],
+    [
+     "Use",
+     "Wall-to-wall flooring"
+    ]
+   ],
+   "features": [
+    "Loop pile construction",
+    "Wall-to-wall roll",
+    "Herringbone, stripe and chevron textures"
+   ],
+   "slideImages": [
+    "assets/images/products/carpet-loop-pile-pattern-1.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-2.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-3.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-4.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-5.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-brown.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-grey.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-red.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-black.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-dark-blue.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-green.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-blue.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-camel.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/carpet-loop-pile-pattern-c-brown.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-grey.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-red.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-black.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-dark-blue.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-green.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-blue.jpg",
+    "assets/images/products/carpet-loop-pile-pattern-c-camel.jpg"
+   ]
+  },
+  {
+   "id": "artificial-turf",
+   "name": "Artificial Grass Turf",
+   "category": "garden",
+   "material": "Artificial turf",
+   "size": "25–50 mm pile",
+   "colours": [
+    "Green",
+    "Mix"
+   ],
+   "summary": "Soft, natural-looking artificial grass turf in 25, 35, 40 and 50 mm pile heights. UV protected and low maintenance.",
+   "description": "Premium artificial grass for lawns, balconies, terraces, green roofs and indoor decoration. No watering or mowing, soft and resilient underfoot, with UV protection that keeps the colour fast even in strong sunlight. Choose green or mixed-blade turf. Pile heights of 25, 35, 40 and 50 mm are available, with a hard green backing on the 50 mm turf.",
+   "specs": [
+    [
+     "Pile height",
+     "25 mm · 35 mm · 40 mm · 50 mm"
+    ],
+    [
+     "Use",
+     "Gardens, balconies, terraces, green roofs and indoor decoration"
+    ]
+   ],
+   "features": [
+    "Natural-looking premium feel",
+    "UV protected, colour fast",
+    "No watering or mowing",
+    "Easy installation",
+    "Safe for the environment"
+   ],
+   "slideImages": [
+    "assets/images/products/artificial-turf-1.jpg",
+    "assets/images/products/artificial-turf-2.jpg",
+    "assets/images/products/artificial-turf-3.jpg",
+    "assets/images/products/artificial-turf-4.jpg",
+    "assets/images/products/artificial-turf-5.jpg",
+    "assets/images/products/artificial-turf-6.jpg",
+    "assets/images/products/artificial-turf-7.jpg",
+    "assets/images/products/artificial-turf-c-green.jpg",
+    "assets/images/products/artificial-turf-c-mix.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/artificial-turf-c-green.jpg",
+    "assets/images/products/artificial-turf-c-mix.jpg"
+   ]
+  },
+  {
+   "id": "vertical-garden-mat",
+   "name": "Vertical Garden Wall Mat",
+   "category": "garden",
+   "material": "Artificial foliage mat",
+   "size": "1 m × 1 m",
+   "colours": [
+    "Green",
+    "Green and Red",
+    "Green and Pink"
+   ],
+   "summary": "1 m × 1 m artificial foliage mats that create a green wall with no watering, pruning or sunlight.",
+   "description": "Artificial vertical garden mats that bring a green, calming look to a wall with no real plants to look after. No watering, pruning or sunlight needed. They hide damaged walls, wires and boring facades, and work for decorative walls, reception areas and photo booths. Many foliage designs are available.",
+   "specs": [
+    [
+     "Size",
+     "100 × 100 cm"
+    ],
+    [
+     "Area",
+     "10.76 sq ft per mat"
+    ],
+    [
+     "Use",
+     "Indoor and outdoor walls"
+    ]
+   ],
+   "features": [
+    "No watering or pruning",
+    "No sunlight needed",
+    "Hides damaged walls and wires",
+    "Many foliage designs"
+   ],
+   "slideImages": [
+    "assets/images/products/vertical-garden-mat-1.jpg",
+    "assets/images/products/vertical-garden-mat-2.jpg",
+    "assets/images/products/vertical-garden-mat-3.jpg",
+    "assets/images/products/vertical-garden-mat-4.jpg",
+    "assets/images/products/vertical-garden-mat-5.jpg",
+    "assets/images/products/vertical-garden-mat-6.jpg",
+    "assets/images/products/vertical-garden-mat-7.jpg",
+    "assets/images/products/vertical-garden-mat-c-green.jpg",
+    "assets/images/products/vertical-garden-mat-c-green-and-red.jpg",
+    "assets/images/products/vertical-garden-mat-c-green-and-pink.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/vertical-garden-mat-c-green.jpg",
+    "assets/images/products/vertical-garden-mat-c-green-and-red.jpg",
+    "assets/images/products/vertical-garden-mat-c-green-and-pink.jpg"
+   ]
+  },
+  {
+   "id": "designer-wallpaper",
+   "name": "Designer Silk Wallpaper",
+   "category": "decor",
+   "material": "Silk wall covering",
+   "size": "Roll",
+   "colours": [
+    "Rose Pink",
+    "White",
+    "Cream",
+    "Blush",
+    "Rust Red",
+    "Antique Gold",
+    "Cool Grey",
+    "Champagne Gold",
+    "Silver Gold",
+    "Lilac Pink",
+    "Soft White",
+    "Teal and Yellow",
+    "Sage Green",
+    "Eucalyptus",
+    "Dusty Lilac",
+    "Fern Green",
+    "Autumn Gold"
+   ],
+   "summary": "Premium silk wall covering in floral, marble and abstract designs with gold highlights.",
+   "description": "Premium silk wall covering in floral, botanical, marble and abstract designs, many with gold highlights, for living rooms, bedrooms and feature walls. Many designs and colourways are available. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Finish",
+     "Silk wall covering"
+    ],
+    [
+     "Supply",
+     "Roll"
+    ],
+    [
+     "Use",
+     "Interior feature walls"
+    ]
+   ],
+   "features": [
+    "Many designs and colourways",
+    "Gold-highlight finishes",
+    "For interior feature walls"
+   ],
+   "slideImages": [
+    "assets/images/products/designer-wallpaper-1.jpg",
+    "assets/images/products/designer-wallpaper-2.jpg",
+    "assets/images/products/designer-wallpaper-3.jpg",
+    "assets/images/products/designer-wallpaper-4.jpg",
+    "assets/images/products/designer-wallpaper-5.jpg",
+    "assets/images/products/designer-wallpaper-c-rose-pink.jpg",
+    "assets/images/products/designer-wallpaper-c-white.jpg",
+    "assets/images/products/designer-wallpaper-c-cream.jpg",
+    "assets/images/products/designer-wallpaper-c-blush.jpg",
+    "assets/images/products/designer-wallpaper-c-rust-red.jpg",
+    "assets/images/products/designer-wallpaper-c-antique-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-cool-grey.jpg",
+    "assets/images/products/designer-wallpaper-c-champagne-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-silver-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-lilac-pink.jpg",
+    "assets/images/products/designer-wallpaper-c-soft-white.jpg",
+    "assets/images/products/designer-wallpaper-c-teal-and-yellow.jpg",
+    "assets/images/products/designer-wallpaper-c-sage-green.jpg",
+    "assets/images/products/designer-wallpaper-c-eucalyptus.jpg",
+    "assets/images/products/designer-wallpaper-c-dusty-lilac.jpg",
+    "assets/images/products/designer-wallpaper-c-fern-green.jpg",
+    "assets/images/products/designer-wallpaper-c-autumn-gold.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/designer-wallpaper-c-rose-pink.jpg",
+    "assets/images/products/designer-wallpaper-c-white.jpg",
+    "assets/images/products/designer-wallpaper-c-cream.jpg",
+    "assets/images/products/designer-wallpaper-c-blush.jpg",
+    "assets/images/products/designer-wallpaper-c-rust-red.jpg",
+    "assets/images/products/designer-wallpaper-c-antique-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-cool-grey.jpg",
+    "assets/images/products/designer-wallpaper-c-champagne-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-silver-gold.jpg",
+    "assets/images/products/designer-wallpaper-c-lilac-pink.jpg",
+    "assets/images/products/designer-wallpaper-c-soft-white.jpg",
+    "assets/images/products/designer-wallpaper-c-teal-and-yellow.jpg",
+    "assets/images/products/designer-wallpaper-c-sage-green.jpg",
+    "assets/images/products/designer-wallpaper-c-eucalyptus.jpg",
+    "assets/images/products/designer-wallpaper-c-dusty-lilac.jpg",
+    "assets/images/products/designer-wallpaper-c-fern-green.jpg",
+    "assets/images/products/designer-wallpaper-c-autumn-gold.jpg"
+   ]
+  },
+  {
+   "id": "decorative-wall-panel-2x2",
+   "name": "Decorative Wall Panel (2 × 2 ft)",
+   "category": "decor",
+   "material": "Embossed decorative panel",
+   "size": "2 × 2 ft",
+   "colours": [
+    "Antique Gold",
+    "Silver",
+    "Antique Teak Wood",
+    "Teak Wood",
+    "Antique Silver",
+    "Antique Mocha",
+    "Natural Patina",
+    "Patina Deep and Dark",
+    "Midnight Gold",
+    "Artists Dream",
+    "Royal Grey",
+    "Desert Sand",
+    "Antique Copper",
+    "Damaged Tin",
+    "Golden Swan",
+    "Gold Mine",
+    "Copper",
+    "Antique White Pearl",
+    "Medieval Blue",
+    "Blue Curacao",
+    "Gold",
+    "Blue Dove",
+    "Sandstone",
+    "Silver Robin",
+    "Antique Cream Pearl",
+    "Dark Lava",
+    "Rosewood",
+    "Royal Green",
+    "Dusty Copper",
+    "Weathered Silver",
+    "Mocha",
+    "Sunny Brown",
+    "Antique White",
+    "Patina Copper",
+    "Aqua Satin",
+    "Aqua Tin",
+    "Chocolate and Vanilla",
+    "Rustic Ocean",
+    "Antique Rose Wood",
+    "White Glossy",
+    "Stained Metal"
+   ],
+   "summary": "2 × 2 ft embossed decorative wall panels in 41 antique metallic, patina and glossy finishes.",
+   "description": "Embossed 2 × 2 ft decorative panels for interior feature walls, in many ornate, geometric and textured patterns and antique metallic, patina and glossy finishes. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Size",
+     "2 × 2 feet"
+    ],
+    [
+     "Use",
+     "Interior feature walls"
+    ]
+   ],
+   "features": [
+    "Many patterns and finishes",
+    "Antique metallic looks",
+    "Easy to tile in a grid"
+   ],
+   "slideImages": [
+    "assets/images/products/decorative-wall-panel-2x2-1.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-2.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-3.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-4.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-teak-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-teak-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-mocha.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-natural-patina.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-patina-deep-and-dark.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-midnight-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-artists-dream.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-royal-grey.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-desert-sand.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-damaged-tin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-golden-swan.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-gold-mine.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-white-pearl.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-medieval-blue.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-blue-curacao.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-blue-dove.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-sandstone.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-silver-robin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-cream-pearl.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-dark-lava.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-rosewood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-royal-green.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-dusty-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-weathered-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-mocha.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-sunny-brown.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-white.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-patina-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-aqua-satin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-aqua-tin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-chocolate-and-vanilla.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-rustic-ocean.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-rose-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-white-glossy.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-stained-metal.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-teak-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-teak-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-mocha.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-natural-patina.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-patina-deep-and-dark.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-midnight-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-artists-dream.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-royal-grey.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-desert-sand.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-damaged-tin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-golden-swan.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-gold-mine.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-white-pearl.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-medieval-blue.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-blue-curacao.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-gold.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-blue-dove.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-sandstone.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-silver-robin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-cream-pearl.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-dark-lava.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-rosewood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-royal-green.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-dusty-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-weathered-silver.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-mocha.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-sunny-brown.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-white.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-patina-copper.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-aqua-satin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-aqua-tin.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-chocolate-and-vanilla.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-rustic-ocean.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-antique-rose-wood.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-white-glossy.jpg",
+    "assets/images/products/decorative-wall-panel-2x2-c-stained-metal.jpg"
+   ]
+  },
+  {
+   "id": "pu-stone-panel",
+   "name": "PU Stone-Effect Wall Panel",
+   "category": "decor",
+   "material": "Polyurethane (PU)",
+   "size": "Panel",
+   "colours": [
+    "Cream",
+    "Stone Grey",
+    "Tan",
+    "Charcoal",
+    "Sand",
+    "Ivory",
+    "Black",
+    "Silver Grey",
+    "Pearl White"
+   ],
+   "summary": "Lightweight PU wall panels in stone, rock and geometric textures. Waterproof and fire resistant.",
+   "description": "Lightweight polyurethane wall panels that are built to look solid and feel premium, in stacked stone, rock, fluted and geometric textures. Waterproof, fire resistant and termite proof, and rated for exterior use as well as interiors. Shades shown in photos may vary slightly from the actual product due to lighting and screen settings.",
+   "specs": [
+    [
+     "Material",
+     "Polyurethane (PU)"
+    ],
+    [
+     "Use",
+     "Interior and exterior walls"
+    ]
+   ],
+   "features": [
+    "Light weight",
+    "Waterproof",
+    "Fire resistant",
+    "Termite proof",
+    "Exterior grade"
+   ],
+   "slideImages": [
+    "assets/images/products/pu-stone-panel-1.jpg",
+    "assets/images/products/pu-stone-panel-c-cream.jpg",
+    "assets/images/products/pu-stone-panel-c-stone-grey.jpg",
+    "assets/images/products/pu-stone-panel-c-tan.jpg",
+    "assets/images/products/pu-stone-panel-c-charcoal.jpg",
+    "assets/images/products/pu-stone-panel-c-sand.jpg",
+    "assets/images/products/pu-stone-panel-c-ivory.jpg",
+    "assets/images/products/pu-stone-panel-c-black.jpg",
+    "assets/images/products/pu-stone-panel-c-silver-grey.jpg",
+    "assets/images/products/pu-stone-panel-c-pearl-white.jpg"
+   ],
+   "colourImages": [
+    "assets/images/products/pu-stone-panel-c-cream.jpg",
+    "assets/images/products/pu-stone-panel-c-stone-grey.jpg",
+    "assets/images/products/pu-stone-panel-c-tan.jpg",
+    "assets/images/products/pu-stone-panel-c-charcoal.jpg",
+    "assets/images/products/pu-stone-panel-c-sand.jpg",
+    "assets/images/products/pu-stone-panel-c-ivory.jpg",
+    "assets/images/products/pu-stone-panel-c-black.jpg",
+    "assets/images/products/pu-stone-panel-c-silver-grey.jpg",
+    "assets/images/products/pu-stone-panel-c-pearl-white.jpg"
+   ]
+  },
+  {
+   "id": "accent-wall-moulding",
+   "name": "Accent Wall Moulding",
+   "category": "moulding",
+   "material": "High-grade raw material",
+   "size": "Up to 45 mm × 8 ft",
+   "colours": [
+    "White"
+   ],
+   "summary": "Slim wall mouldings in Even and Classic profiles for panelled and framed accent walls. 100% paintable.",
+   "description": "Slim wall mouldings in plain Even profiles and decorative Classic profiles, used to create panelled walls, door frames, cabinet trims and framed accent walls. Made from a high-grade raw material, supplied ready to paint in any colour.",
+   "specs": [
+    [
+     "Profiles",
+     "Even: E22 · E30 · E38; Classic: C22 · C30 · C38 · C45 · C65"
+    ],
+    [
+     "Width",
+     "Up to 45 mm (C65 is 65 mm)"
+    ],
+    [
+     "Length",
+     "8 ft"
+    ],
+    [
+     "Finish",
+     "100% paintable"
+    ]
+   ],
+   "features": [
+    "High-grade raw material",
+    "Up to 45 mm wide",
+    "100% paintable",
+    "Panelled walls, doors and cabinets"
+   ],
+   "slideImages": [
+    "assets/images/products/accent-wall-moulding-1.jpg",
+    "assets/images/products/accent-wall-moulding-2.jpg",
+    "assets/images/products/accent-wall-moulding-3.jpg",
+    "assets/images/products/accent-wall-moulding-4.jpg",
+    "assets/images/products/accent-wall-moulding-5.jpg"
+   ]
+  }
+ ]
+}
