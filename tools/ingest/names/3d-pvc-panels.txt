@@ -1,0 +1,27 @@
+3 | Dome
+5 | Polka
+7 | Arch
+9 | Hexagon
+11 | Golden Pyramid
+13 | Classic Coffer
+15 | Square Gold Inlay
+17 | Bronze Triangle
+19 | Waves
+20 | Golden Petal
+22 | Honeycomb
+24 | Wooden Cube
+26 | Diamond Star
+28 | Half Moon
+30 | Golden Drop
+32 | Black Crystal
+33 | Silver Prism
+35 | Dark Damask
+36 | White Star
+37 | White Wave
+39 | Golden Crystal Facet
+40 | Golden Leaf Star
+41 | Golden Ripple
+42 | Golden Lattice Flower
+43 | Golden Weave
+44 | Platina Holographic Facet
+45 | Platina Silver Wave
