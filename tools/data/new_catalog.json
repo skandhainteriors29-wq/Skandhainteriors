@@ -1790,5 +1790,509 @@
     "src": 42
    }
   ]
+ },
+ "pu-panels": {
+  "designs": [
+   {
+    "name": "Feather Magnolia",
+    "image": "assets/images/products/pu-panels-feather-magnolia.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 3
+   },
+   {
+    "name": "Feather Cream",
+    "image": "assets/images/products/pu-panels-feather-cream.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 4
+   },
+   {
+    "name": "Feather Dark Grey",
+    "image": "assets/images/products/pu-panels-feather-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 5
+   },
+   {
+    "name": "Feather Light Grey",
+    "image": "assets/images/products/pu-panels-feather-light-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 6
+   },
+   {
+    "name": "Feather Volcanic Grey",
+    "image": "assets/images/products/pu-panels-feather-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 7
+   },
+   {
+    "name": "Feather Black",
+    "image": "assets/images/products/pu-panels-feather-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 8
+   },
+   {
+    "name": "Feather White",
+    "image": "assets/images/products/pu-panels-feather-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 9
+   },
+   {
+    "name": "Feather Beige",
+    "image": "assets/images/products/pu-panels-feather-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 10
+   },
+   {
+    "name": "Feather Light Black",
+    "image": "assets/images/products/pu-panels-feather-light-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 11
+   },
+   {
+    "name": "Fluted Wings Black",
+    "image": "assets/images/products/pu-panels-fluted-wings-black.jpg",
+    "w": 825,
+    "h": 846,
+    "src": 13
+   },
+   {
+    "name": "Fluted Wings Volcanic Grey",
+    "image": "assets/images/products/pu-panels-fluted-wings-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 14
+   },
+   {
+    "name": "Fluted Wings Dark Grey",
+    "image": "assets/images/products/pu-panels-fluted-wings-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 15
+   },
+   {
+    "name": "Fluted Wings Beige",
+    "image": "assets/images/products/pu-panels-fluted-wings-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 16
+   },
+   {
+    "name": "Fluted Wings White",
+    "image": "assets/images/products/pu-panels-fluted-wings-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 17
+   },
+   {
+    "name": "Crystawave Dark Grey",
+    "image": "assets/images/products/pu-panels-crystawave-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 19
+   },
+   {
+    "name": "Crystawave White",
+    "image": "assets/images/products/pu-panels-crystawave-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 20
+   },
+   {
+    "name": "Crystawave Beige",
+    "image": "assets/images/products/pu-panels-crystawave-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 21
+   },
+   {
+    "name": "Lineacurve Magnolia",
+    "image": "assets/images/products/pu-panels-lineacurve-magnolia.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 23
+   },
+   {
+    "name": "Lineacurve Volcanic Grey",
+    "image": "assets/images/products/pu-panels-lineacurve-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 24
+   },
+   {
+    "name": "Lineacurve Brown",
+    "image": "assets/images/products/pu-panels-lineacurve-brown.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 25
+   },
+   {
+    "name": "Lineacurve Cream",
+    "image": "assets/images/products/pu-panels-lineacurve-cream.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 26
+   },
+   {
+    "name": "Fluid Stone White",
+    "image": "assets/images/products/pu-panels-fluid-stone-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 28
+   },
+   {
+    "name": "Fluid Stone Brown",
+    "image": "assets/images/products/pu-panels-fluid-stone-brown.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 29
+   },
+   {
+    "name": "Fluid Stone Magnolia",
+    "image": "assets/images/products/pu-panels-fluid-stone-magnolia.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 30
+   },
+   {
+    "name": "Fluid Stone Cement Grey",
+    "image": "assets/images/products/pu-panels-fluid-stone-cement-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 31
+   },
+   {
+    "name": "Novapetal Cream",
+    "image": "assets/images/products/pu-panels-novapetal-cream.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 33
+   },
+   {
+    "name": "Prismora Light Grey",
+    "image": "assets/images/products/pu-panels-prismora-light-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 35
+   },
+   {
+    "name": "Prismora Black",
+    "image": "assets/images/products/pu-panels-prismora-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 36
+   },
+   {
+    "name": "Prismora Beige",
+    "image": "assets/images/products/pu-panels-prismora-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 37
+   },
+   {
+    "name": "Prismora Dark Grey",
+    "image": "assets/images/products/pu-panels-prismora-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 38
+   },
+   {
+    "name": "Grovastone Mirror Beige",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 40
+   },
+   {
+    "name": "Grovastone Mirror White",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 41
+   },
+   {
+    "name": "Grovastone Mirror Dark Grey",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 42
+   },
+   {
+    "name": "Grovastone Mirror Light Grey",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-light-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 43
+   },
+   {
+    "name": "Grovastone Mirror Volcanic Grey",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 44
+   },
+   {
+    "name": "Grovastone Mirror Black",
+    "image": "assets/images/products/pu-panels-grovastone-mirror-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 45
+   },
+   {
+    "name": "Grovastone Light Grey",
+    "image": "assets/images/products/pu-panels-grovastone-light-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 47
+   },
+   {
+    "name": "Grovastone Dark Grey",
+    "image": "assets/images/products/pu-panels-grovastone-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 48
+   },
+   {
+    "name": "Grovastone Beige",
+    "image": "assets/images/products/pu-panels-grovastone-beige.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 49
+   },
+   {
+    "name": "Grovastone White",
+    "image": "assets/images/products/pu-panels-grovastone-white.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 50
+   },
+   {
+    "name": "Grovastone Volcanic Grey",
+    "image": "assets/images/products/pu-panels-grovastone-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 51
+   },
+   {
+    "name": "Grovastone Black",
+    "image": "assets/images/products/pu-panels-grovastone-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 52
+   },
+   {
+    "name": "Orbix Dark Grey",
+    "image": "assets/images/products/pu-panels-orbix-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 54
+   },
+   {
+    "name": "Orbix Black",
+    "image": "assets/images/products/pu-panels-orbix-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 55
+   },
+   {
+    "name": "Orbix Volcanic Grey",
+    "image": "assets/images/products/pu-panels-orbix-volcanic-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 56
+   },
+   {
+    "name": "Stone Forge Mirror Dark Grey",
+    "image": "assets/images/products/pu-panels-stone-forge-mirror-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 58
+   },
+   {
+    "name": "Stone Forge Mirror Black",
+    "image": "assets/images/products/pu-panels-stone-forge-mirror-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 59
+   },
+   {
+    "name": "Stone Forge Black",
+    "image": "assets/images/products/pu-panels-stone-forge-black.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 61
+   },
+   {
+    "name": "Stone Forge Dark Grey",
+    "image": "assets/images/products/pu-panels-stone-forge-dark-grey.jpg",
+    "w": 825,
+    "h": 940,
+    "src": 62
+   },
+   {
+    "name": "Striamax Dark Grey 2 x 8 ft",
+    "image": "assets/images/products/pu-panels-striamax-dark-grey-2-x-8-ft.jpg",
+    "w": 822,
+    "h": 940,
+    "src": 64
+   },
+   {
+    "name": "Striamax Black 2 x 8 ft",
+    "image": "assets/images/products/pu-panels-striamax-black-2-x-8-ft.jpg",
+    "w": 822,
+    "h": 940,
+    "src": 65
+   },
+   {
+    "name": "Striamax Dark Grey 2 x 9.5 ft",
+    "image": "assets/images/products/pu-panels-striamax-dark-grey-2-x-9-5-ft.jpg",
+    "w": 824,
+    "h": 940,
+    "src": 66
+   },
+   {
+    "name": "Striamax Black 2 x 9.5 ft",
+    "image": "assets/images/products/pu-panels-striamax-black-2-x-9-5-ft.jpg",
+    "w": 822,
+    "h": 940,
+    "src": 67
+   }
+  ]
+ },
+ "pvc-heavy-metallic-panels": {
+  "designs": [
+   {
+    "name": "Platinum Gold",
+    "image": "assets/images/products/pvc-heavy-metallic-panels-platinum-gold.jpg",
+    "w": 373,
+    "h": 1032,
+    "src": 1
+   },
+   {
+    "name": "Metallic Grey",
+    "image": "assets/images/products/pvc-heavy-metallic-panels-metallic-grey.jpg",
+    "w": 368,
+    "h": 1015,
+    "src": 2
+   },
+   {
+    "name": "Gold",
+    "image": "assets/images/products/pvc-heavy-metallic-panels-gold.jpg",
+    "w": 370,
+    "h": 1015,
+    "src": 3
+   },
+   {
+    "name": "Rose Gold",
+    "image": "assets/images/products/pvc-heavy-metallic-panels-rose-gold.jpg",
+    "w": 376,
+    "h": 1031,
+    "src": 4
+   },
+   {
+    "name": "Silver",
+    "image": "assets/images/products/pvc-heavy-metallic-panels-silver.jpg",
+    "w": 376,
+    "h": 1035,
+    "src": 5
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/pvc-heavy-metallic-panels-room-1.jpg",
+    "w": 1013,
+    "h": 1350
+   }
+  ]
+ },
+ "pvc-baffle-ceiling-panels": {
+  "designs": [
+   {
+    "name": "Teak",
+    "image": "assets/images/products/pvc-baffle-ceiling-panels-teak.jpg",
+    "w": 131,
+    "h": 922,
+    "src": 3
+   },
+   {
+    "name": "Pine Wood",
+    "image": "assets/images/products/pvc-baffle-ceiling-panels-pine-wood.jpg",
+    "w": 149,
+    "h": 944,
+    "src": 4
+   },
+   {
+    "name": "Grey",
+    "image": "assets/images/products/pvc-baffle-ceiling-panels-grey.jpg",
+    "w": 155,
+    "h": 944,
+    "src": 5
+   },
+   {
+    "name": "Dark Walnut",
+    "image": "assets/images/products/pvc-baffle-ceiling-panels-dark-walnut.jpg",
+    "w": 168,
+    "h": 944,
+    "src": 6
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/pvc-baffle-ceiling-panels-room-1.jpg",
+    "w": 1013,
+    "h": 1350
+   }
+  ]
+ },
+ "wpc-hollow-tube": {
+  "designs": [
+   {
+    "name": "Teak 10 x 5 cm",
+    "image": "assets/images/products/wpc-hollow-tube-teak-10-x-5-cm.jpg",
+    "w": 972,
+    "h": 635,
+    "src": 1
+   },
+   {
+    "name": "Dark Walnut 10 x 5 cm",
+    "image": "assets/images/products/wpc-hollow-tube-dark-walnut-10-x-5-cm.jpg",
+    "w": 972,
+    "h": 635,
+    "src": 2
+   },
+   {
+    "name": "Teak 5 x 5 cm",
+    "image": "assets/images/products/wpc-hollow-tube-teak-5-x-5-cm.jpg",
+    "w": 972,
+    "h": 635,
+    "src": 5
+   },
+   {
+    "name": "Dark Walnut 5 x 5 cm",
+    "image": "assets/images/products/wpc-hollow-tube-dark-walnut-5-x-5-cm.jpg",
+    "w": 972,
+    "h": 635,
+    "src": 6
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/wpc-hollow-tube-room-1.jpg",
+    "w": 811,
+    "h": 1350
+   },
+   {
+    "image": "assets/images/products/wpc-hollow-tube-room-2.jpg",
+    "w": 1013,
+    "h": 1350
+   }
+  ]
  }
 }

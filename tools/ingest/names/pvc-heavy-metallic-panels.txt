@@ -1,0 +1,5 @@
+1 | Platinum Gold
+2 | Metallic Grey
+3 | Gold
+4 | Rose Gold
+5 | Silver
