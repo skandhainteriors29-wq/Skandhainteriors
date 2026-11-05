@@ -3632,5 +3632,184 @@
     "h": 316
    }
   ]
+ },
+ "carpet-collection": {
+  "designs": [
+   {
+    "name": "Coastal Beige",
+    "image": "assets/images/products/carpet-collection-coastal-beige.jpg",
+    "w": 293,
+    "h": 388,
+    "src": 4
+   },
+   {
+    "name": "Coastal Ginger",
+    "image": "assets/images/products/carpet-collection-coastal-ginger.jpg",
+    "w": 297,
+    "h": 371,
+    "src": 6
+   },
+   {
+    "name": "Coastal Grey",
+    "image": "assets/images/products/carpet-collection-coastal-grey.jpg",
+    "w": 292,
+    "h": 388,
+    "src": 8
+   },
+   {
+    "name": "Coastal Charcoal",
+    "image": "assets/images/products/carpet-collection-coastal-charcoal.jpg",
+    "w": 282,
+    "h": 361,
+    "src": 10
+   },
+   {
+    "name": "Coastal Blue",
+    "image": "assets/images/products/carpet-collection-coastal-blue.jpg",
+    "w": 292,
+    "h": 388,
+    "src": 12
+   },
+   {
+    "name": "Titan Carbon",
+    "image": "assets/images/products/carpet-collection-titan-carbon.jpg",
+    "w": 270,
+    "h": 541,
+    "src": 14
+   },
+   {
+    "name": "Titan Blue",
+    "image": "assets/images/products/carpet-collection-titan-blue.jpg",
+    "w": 269,
+    "h": 540,
+    "src": 16
+   },
+   {
+    "name": "Titan Chocolate",
+    "image": "assets/images/products/carpet-collection-titan-chocolate.jpg",
+    "w": 283,
+    "h": 545,
+    "src": 18
+   },
+   {
+    "name": "Titan Grey",
+    "image": "assets/images/products/carpet-collection-titan-grey.jpg",
+    "w": 272,
+    "h": 539,
+    "src": 20
+   },
+   {
+    "name": "Titan Slate",
+    "image": "assets/images/products/carpet-collection-titan-slate.jpg",
+    "w": 270,
+    "h": 542,
+    "src": 22
+   },
+   {
+    "name": "Titan Brown",
+    "image": "assets/images/products/carpet-collection-titan-brown.jpg",
+    "w": 269,
+    "h": 516,
+    "src": 24
+   },
+   {
+    "name": "Fort Beige",
+    "image": "assets/images/products/carpet-collection-fort-beige.jpg",
+    "w": 352,
+    "h": 345,
+    "src": 26
+   },
+   {
+    "name": "Fort Red",
+    "image": "assets/images/products/carpet-collection-fort-red.jpg",
+    "w": 345,
+    "h": 339,
+    "src": 28
+   },
+   {
+    "name": "Fort Blue",
+    "image": "assets/images/products/carpet-collection-fort-blue.jpg",
+    "w": 351,
+    "h": 345,
+    "src": 30
+   },
+   {
+    "name": "Fort Grey",
+    "image": "assets/images/products/carpet-collection-fort-grey.jpg",
+    "w": 351,
+    "h": 345,
+    "src": 32
+   },
+   {
+    "name": "Fort Camel",
+    "image": "assets/images/products/carpet-collection-fort-camel.jpg",
+    "w": 354,
+    "h": 328,
+    "src": 34
+   },
+   {
+    "name": "Remix Grey",
+    "image": "assets/images/products/carpet-collection-remix-grey.jpg",
+    "w": 363,
+    "h": 339,
+    "src": 36
+   },
+   {
+    "name": "Remix Beige",
+    "image": "assets/images/products/carpet-collection-remix-beige.jpg",
+    "w": 357,
+    "h": 340,
+    "src": 38
+   },
+   {
+    "name": "Remix Red",
+    "image": "assets/images/products/carpet-collection-remix-red.jpg",
+    "w": 363,
+    "h": 349,
+    "src": 40
+   },
+   {
+    "name": "Remix Black",
+    "image": "assets/images/products/carpet-collection-remix-black.jpg",
+    "w": 363,
+    "h": 348,
+    "src": 43
+   },
+   {
+    "name": "Remix Blue",
+    "image": "assets/images/products/carpet-collection-remix-blue.jpg",
+    "w": 357,
+    "h": 340,
+    "src": 45
+   },
+   {
+    "name": "Marigold Brown",
+    "image": "assets/images/products/carpet-collection-marigold-brown.jpg",
+    "w": 285,
+    "h": 411,
+    "src": 47
+   },
+   {
+    "name": "Marigold Blue",
+    "image": "assets/images/products/carpet-collection-marigold-blue.jpg",
+    "w": 280,
+    "h": 412,
+    "src": 48
+   },
+   {
+    "name": "Marigold Grey",
+    "image": "assets/images/products/carpet-collection-marigold-grey.jpg",
+    "w": 285,
+    "h": 411,
+    "src": 49
+   },
+   {
+    "name": "Marigold Red",
+    "image": "assets/images/products/carpet-collection-marigold-red.jpg",
+    "w": 285,
+    "h": 411,
+    "src": 50
+   }
+  ]
  }
 }
