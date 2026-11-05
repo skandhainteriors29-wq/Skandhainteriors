@@ -1,0 +1,8 @@
+1 | Even Series 22 mm
+2 | Even Series 30 mm
+3 | Even Series 38 mm
+4 | Classic Series 22 mm
+5 | Classic Series 30 mm
+6 | Classic Series 38 mm
+7 | Classic Series 45 mm
+8 | Classic Series 65 mm

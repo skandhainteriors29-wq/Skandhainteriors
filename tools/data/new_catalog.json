@@ -4280,18 +4280,151 @@
   "gallery": [
    {
     "image": "assets/images/products/3d-ceiling-pvc-panels-room-1.jpg",
-    "w": 873,
-    "h": 483
+    "w": 865,
+    "h": 457
    },
    {
     "image": "assets/images/products/3d-ceiling-pvc-panels-room-2.jpg",
-    "w": 873,
-    "h": 483
+    "w": 865,
+    "h": 457
    },
    {
     "image": "assets/images/products/3d-ceiling-pvc-panels-room-3.jpg",
-    "w": 873,
-    "h": 483
+    "w": 865,
+    "h": 457
+   }
+  ]
+ },
+ "artificial-grass": {
+  "designs": [
+   {
+    "name": "25 mm Green",
+    "image": "assets/images/products/artificial-grass-25-mm-green.jpg",
+    "w": 309,
+    "h": 308,
+    "src": 3
+   },
+   {
+    "name": "35 mm Green",
+    "image": "assets/images/products/artificial-grass-35-mm-green.jpg",
+    "w": 349,
+    "h": 308,
+    "src": 4
+   },
+   {
+    "name": "40 mm Mix",
+    "image": "assets/images/products/artificial-grass-40-mm-mix.jpg",
+    "w": 349,
+    "h": 312,
+    "src": 5
+   },
+   {
+    "name": "40 mm Green",
+    "image": "assets/images/products/artificial-grass-40-mm-green.jpg",
+    "w": 348,
+    "h": 308,
+    "src": 6
+   },
+   {
+    "name": "50 mm Green Hard Backing",
+    "image": "assets/images/products/artificial-grass-50-mm-green-hard-backing.jpg",
+    "w": 346,
+    "h": 309,
+    "src": 7
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/artificial-grass-room-1.jpg",
+    "w": 600,
+    "h": 320
+   },
+   {
+    "image": "assets/images/products/artificial-grass-room-2.jpg",
+    "w": 600,
+    "h": 320
+   },
+   {
+    "image": "assets/images/products/artificial-grass-room-3.jpg",
+    "w": 600,
+    "h": 320
+   }
+  ]
+ },
+ "wall-mounting": {
+  "designs": [
+   {
+    "name": "Even Series 22 mm",
+    "image": "assets/images/products/wall-mounting-even-series-22-mm.jpg",
+    "w": 341,
+    "h": 115,
+    "src": 1
+   },
+   {
+    "name": "Even Series 30 mm",
+    "image": "assets/images/products/wall-mounting-even-series-30-mm.jpg",
+    "w": 341,
+    "h": 140,
+    "src": 2
+   },
+   {
+    "name": "Even Series 38 mm",
+    "image": "assets/images/products/wall-mounting-even-series-38-mm.jpg",
+    "w": 341,
+    "h": 163,
+    "src": 3
+   },
+   {
+    "name": "Classic Series 22 mm",
+    "image": "assets/images/products/wall-mounting-classic-series-22-mm.jpg",
+    "w": 341,
+    "h": 115,
+    "src": 4
+   },
+   {
+    "name": "Classic Series 30 mm",
+    "image": "assets/images/products/wall-mounting-classic-series-30-mm.jpg",
+    "w": 341,
+    "h": 138,
+    "src": 5
+   },
+   {
+    "name": "Classic Series 38 mm",
+    "image": "assets/images/products/wall-mounting-classic-series-38-mm.jpg",
+    "w": 341,
+    "h": 158,
+    "src": 6
+   },
+   {
+    "name": "Classic Series 45 mm",
+    "image": "assets/images/products/wall-mounting-classic-series-45-mm.jpg",
+    "w": 341,
+    "h": 193,
+    "src": 7
+   },
+   {
+    "name": "Classic Series 65 mm",
+    "image": "assets/images/products/wall-mounting-classic-series-65-mm.jpg",
+    "w": 341,
+    "h": 211,
+    "src": 8
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/wall-mounting-room-1.jpg",
+    "w": 648,
+    "h": 1400
+   },
+   {
+    "image": "assets/images/products/wall-mounting-room-2.jpg",
+    "w": 648,
+    "h": 1400
+   },
+   {
+    "image": "assets/images/products/wall-mounting-room-3.jpg",
+    "w": 648,
+    "h": 1400
    }
   ]
  }
