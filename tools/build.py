@@ -385,7 +385,7 @@ for p in PRODUCTS:
     body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
         '<table class="spec"><tbody>%s</tbody></table>%s<ul class="chips">%s</ul>'
         '<div class="p-actions"><a class="btn btn-wa" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Enquire now</span></a><a class="btn btn-outline" href="/contact/">Request a quote</a></div>'
-        '<p class="muted small">Price on request, shared after site measurement and quantity.</p></div></div></section>'
+        '<ul class="service-note"><li><b>Fitting available</b> in and around Salem by our own team.</li><li><b>Delivery anywhere</b> in Tamil Nadu, other districts and all states of India.</li><li>Price on request, based on area and quantity.</li></ul></div></div></section>'
         '<section class="soft"><div class="container"><div class="sec-title"><h2>You may also like</h2><a class="link-more" href="%s">All %s</a></div><div class="product-grid">%s</div></div></section>') % (
         gallery, p['catpath'], esc(c['name']), esc(p['code']), esc(p['name']), esc(p['description']), specs, colours_html, feats, esc(wa_url(wa_msg_for(p) + '\nMy requirement: ')), SVG_WA, p['catpath'], esc(c['name'].lower()), ''.join(pcard(q) for q in rel))
     desc = '%s Size: %s. Price on request. Skandha Interiors, Salem.' % (p['summary'], p['size'])

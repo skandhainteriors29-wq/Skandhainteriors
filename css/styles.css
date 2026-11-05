@@ -186,3 +186,8 @@ button.swatch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* grouped design chips */
 .swatch-group{font-size:.95rem;font-weight:600;margin:1.1rem 0 .45rem}
 .swatch-group+.swatches{margin-top:0}
+
+/* delivery and fitting note on product pages */
+.service-note{list-style:none;margin:1.1rem 0 0;padding:.9rem 1rem;border:1px solid rgba(10,27,77,.12);border-radius:12px;background:#f6f8fc;font-size:.92rem;line-height:1.5}
+.service-note li+li{margin-top:.35rem}
+.service-note b{color:#0A1B4D}
