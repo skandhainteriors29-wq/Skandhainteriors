@@ -388,10 +388,10 @@ for p in PRODUCTS:
         '<ul class="service-note"><li><b>Fitting available</b> in and around Salem by our own team.</li><li><b>Delivery anywhere</b> in Tamil Nadu, other districts and all states of India.</li><li>Price on request, based on area and quantity.</li></ul></div></div></section>'
         '<section class="soft"><div class="container"><div class="sec-title"><h2>You may also like</h2><a class="link-more" href="%s">All %s</a></div><div class="product-grid">%s</div></div></section>') % (
         gallery, p['catpath'], esc(c['name']), esc(p['code']), esc(p['name']), esc(p['description']), specs, colours_html, feats, esc(wa_url(wa_msg_for(p) + '\nMy requirement: ')), SVG_WA, p['catpath'], esc(c['name'].lower()), ''.join(pcard(q) for q in rel))
-    desc = '%s Size: %s. Price on request. Skandha Interiors, Salem.' % (p['summary'], p['size'])
-    if len(desc) > 160: desc = '%s Size: %s. Skandha Interiors, Salem.' % (p['summary'], p['size'])
+    desc = '%s Buy in Salem, delivered across India.' % p['summary']
+    if len(desc) > 160: desc = '%s In Salem.' % p['summary']
     if len(desc) > 160: desc = desc[:157].rsplit(' ', 1)[0] + '…'
-    title = '%s | %s | Skandha Interiors' % (p['name'], c['name'])
+    title = '%s in Salem | Skandha Interiors' % p['name']
     if len(title) > 66: title = '%s | Skandha Interiors' % p['name']
     trail = [('Home', '/'), ('Products', '/products/'), (c['name'], p['catpath']), (p['name'], p['path'])]
     prod_ld = {'@type': 'Product', '@id': DOMAIN + p['path'] + '#product', 'name': p['name'], 'description': p['description'], 'sku': p['id'], 'url': DOMAIN + p['path'],
@@ -458,8 +458,14 @@ nf = ('<section class="nf"><div class="container narrow"><p class="kicker">Error
 page('/404.html', 'Page not found | Skandha Interiors', 'The page you are looking for does not exist. Browse the Skandha Interiors product range or contact us.', nf, noindex=True, ig=False)
 
 # ---------------------------------------------------------------- sitemap / robots / llms / manifest
-urls = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, TODAY, '1.0' if p == '/' else ('0.8' if p.count('/') <= 2 else '0.6')) for u, p in SITEMAP)
-W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
+_PIMG = {p['path']: p for p in PRODUCTS}
+def _imgs(path):   # image sitemap: every design photo is findable in Google Images
+    p = _PIMG.get(path)
+    if not p: return ''
+    pairs = [(i, '%s %s' % (p['name'], n)) for n, i in zip(p['colours'], p['colourImages'])] + [(i, p['name']) for i in p['gallery'] if i not in p['colourImages']]
+    return ''.join('<image:image><image:loc>%s/%s</image:loc><image:title>%s</image:title></image:image>' % (DOMAIN, i, esc(tt)) for i, tt in pairs[:1000])
+urls = ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>\n' % (u, TODAY, '1.0' if p == '/' else ('0.8' if p.count('/') <= 2 else '0.6'), _imgs(p)) for u, p in SITEMAP)
+W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n%s</urlset>\n' % urls)
 W('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: %s/sitemap.xml\n' % DOMAIN)
 llms = ['# %s' % NAME, '', '> One-stop supplier of interior and exterior products (charcoal panels, PVC fluted and 7D panels, PU and 3D panels, UV marble sheets, mosaic tiles, ceiling panels, exterior cladding, WPC, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings) based in Salem, Tamil Nadu, India. Delivers across India. Sells to homeowners (B2C) and to architects, contractors and dealers (B2B). Fitting is available in and around Salem. Prices are on request.', '',
          '## Key pages', '', '- [Home](%s/): overview of the business and featured products' % DOMAIN, '- [Products](%s/products/): all collections and products' % DOMAIN]
