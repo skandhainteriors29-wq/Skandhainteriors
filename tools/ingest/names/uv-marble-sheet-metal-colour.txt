@@ -1,0 +1,12 @@
+2 | Champagne Gold Mosaic
+3 | Bright Gold Mosaic
+4 | Copper Mosaic
+5 | Light Gold Stripe
+6 | Bright Gold Stripe
+7 | Rose Copper Stripe
+8 | Champagne Gold Weave
+9 | Gold Diamond Weave
+10 | Copper Diamond Weave
+11 | Gold Hammered
+12 | Gold Crushed Foil
+13 | Copper Hammered
