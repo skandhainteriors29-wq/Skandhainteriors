@@ -8,7 +8,7 @@ for(const f of files){const d=new JSDOM(fs.readFileSync(f,'utf8')).window.docume
  if(d.querySelectorAll('h1').length!==1){console.log('h1 count',f);bad++}
  d.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^(https?:|mailto:)/.test(h))return;if(h.startsWith('tel:')){if(!/^tel:\+\d{11,13}$/.test(h)){console.log('badtel',f,h);bad++}return}if(h.startsWith('#')){if(!d.getElementById(h.slice(1))){console.log('badanchor',f,h);bad++}return}if(!exists(h)){console.log('broken',f,h);bad++}});
  d.querySelectorAll('a[target=_blank]').forEach(a=>{if(!/noopener/.test(a.rel)){console.log('noopener',f);bad++}});
- d.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(!i.getAttribute('alt')){console.log('noalt',f,s);bad++}if(!s.startsWith('http')&&!exists(s)){console.log('img',f,s);bad++}});
+ d.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(!i.getAttribute('alt')&&!i.closest('button.swatch')){console.log('noalt',f,s);bad++}if(!s.startsWith('http')&&!exists(s)){console.log('img',f,s);bad++}});
  // repeated product cards on one page
  const hrefs=[...d.querySelectorAll('.pcard .pimg')].map(a=>a.getAttribute('href'));if(new Set(hrefs).size!==hrefs.length){console.log('REPEATED product card',f);bad++}}
 console.log('pages',files.length,'problems',bad);

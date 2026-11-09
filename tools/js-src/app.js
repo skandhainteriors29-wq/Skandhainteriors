@@ -50,6 +50,19 @@
     };
     links.forEach(function (a, n) { a.addEventListener('click', function (e) { e.preventDefault(); show(n); }); });
     /* colour chips: show that colour's photo in the main frame */
+    /* show the first designs of each group; the rest open with one tap */
+    Array.prototype.forEach.call(document.querySelectorAll('.swatches'), function (ul) {
+      var items = ul.children, LIMIT = 10;
+      if (items.length <= LIMIT + 2) return;
+      for (var i = LIMIT; i < items.length; i++) items[i].className = 'more';
+      ul.classList.add('collapsed');
+      var b = el('button', { type: 'button', class: 'sw-more', 'aria-expanded': 'false' }, 'Show all ' + items.length + ' designs');
+      b.addEventListener('click', function () {
+        var open = ul.classList.toggle('collapsed') === false;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Show fewer' : 'Show all ' + items.length + ' designs';
+      });
+      ul.parentNode.insertBefore(b, ul.nextSibling);
+    });
     var chips = Array.prototype.slice.call(document.querySelectorAll('.swatches .swatch'));
     var origShow = show;
     show = function (i) { origShow(i); chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); };
@@ -59,7 +72,7 @@
         main.setAttribute('width', b.getAttribute('data-w')); main.setAttribute('height', b.getAttribute('data-h'));
         chips.forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
         links.forEach(function (l) { l.removeAttribute('aria-current'); });
-        if (count) count.textContent = 'Colour: ' + b.textContent;
+        if (count) count.textContent = 'Design: ' + b.textContent;
         var r = gal.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) gal.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     });

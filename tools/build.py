@@ -83,6 +83,21 @@ VARS = {}
 all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
+def swatch_img(src_rel):   # small square tile of a design photo for the design picker
+    out = 'assets/images/sw/%s' % base(src_rel); op = os.path.join(ROOT, out); os.makedirs(os.path.dirname(op), exist_ok=True)
+    if os.path.exists(op) and os.path.getmtime(op) >= max(os.path.getmtime(os.path.join(ROOT, src_rel)), os.path.getmtime(__file__)): return out
+    from PIL import ImageChops
+    with Image.open(os.path.join(ROOT, src_rel)) as im:
+        im = im.convert('RGB')
+        bb = ImageChops.difference(im, Image.new('RGB', im.size, (255, 255, 255))).convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
+        if bb: im = im.crop(bb)                                   # drop white page margins
+        w, h = im.size; b = base(src_rel)
+        if b.startswith(('pastel-fluted-panel', 'wpc-exterior-panel', 'wpc-hollow-tube')): im = im.crop((0, 0, int(w * 0.3), h)); w, h = im.size   # first panel of a product sheet
+        room = b.startswith(('uv-marble', 'glass-mosaic', 'pu-panels', '3d-pvc-panels'))   # photos of a whole room: take the wall
+        s = int(min(w, h) * (0.5 if room else 0.8)); cx, cy = w // 2, int(h * ((0.22 if b.startswith('glass-mosaic') else 0.3) if room else 0.45))
+        x0 = max(0, min(w - s, cx - s // 2)); y0 = max(0, min(h - s, cy - s // 2))
+        im.crop((x0, y0, x0 + s, y0 + s)).resize((128, 128), Image.LANCZOS).save(op, 'JPEG', quality=78, optimize=True, progressive=True)
+    return out
 def imgtag(rel, alt, cls='', lazy=True, variant=None):
     r = VARS[rel][variant] if variant else rel; w, h = dims(r)
     return '<img%s src="/%s" alt="%s" width="%d" height="%d"%s>' % (' class="%s"' % cls if cls else '', r, esc(alt), w, h, ' loading="lazy" decoding="async"' if lazy else '')
@@ -363,23 +378,23 @@ for p in PRODUCTS:
         thumbs = '<ul class="thumbs">%s</ul>' % ''.join('<li><a href="/%s" data-alt="%s" data-w="%d" data-h="%d"%s>%s</a></li>' % (
             im, esc(alts[i]), dims(im)[0], dims(im)[1], ' aria-current="true"' if i == 0 else '', imgtag(im, 'Photo %d of %s' % (i + 1, p['name']), variant='thumb')) for i, im in enumerate(imgs))
     gallery = '<div class="gallery" data-gallery><div class="gallery-main"><img src="/%s" alt="%s" width="%d" height="%d" fetchpriority="high"></div>%s%s</div>' % (
-        imgs[0], esc(alts[0]), w0, h0, thumbs, '<p class="gallery-count muted small" aria-live="polite">Photo 1 of %d</p>' % n if n > 1 else '')
+        imgs[0], esc(alts[0]), w0, h0, thumbs, '<p class="gallery-count muted small" aria-live="polite">%s</p>' % ('Photo 1 of %d' % n if n > 1 else ''))
     specs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in p['specs'])
     feats = ''.join('<li>%s</li>' % esc(f) for f in p['features'])
     cl = p['colours']; ci = p['colourImages']
     def chip(k, c_):
         if len(ci) == len(cl):
             wi, hi = dims(ci[k])
-            return '<li><button type="button" class="swatch" aria-pressed="false" data-src="/%s" data-w="%d" data-h="%d" data-alt="%s">%s</button></li>' % (ci[k], wi, hi, esc('%s in %s — %s' % (p['name'], c_, c['name'])), esc(c_))
+            return '<li><button type="button" class="swatch" aria-pressed="false" title="%s" data-src="/%s" data-w="%d" data-h="%d" data-alt="%s"><img src="/%s" alt="" width="128" height="128" loading="lazy" decoding="async"><span>%s</span></button></li>' % (esc(c_), ci[k], wi, hi, esc('%s in %s — %s' % (p['name'], c_, c['name'])), swatch_img(ci[k]), esc(c_))
         return '<li>%s</li>' % esc(c_)
     gr = p.get('groups') or [''] * len(cl); lists = ''; k = 0
     while k < len(cl):
         g = gr[k]; j = k
         while j < len(cl) and gr[j] == g: j += 1
-        lists += ('<h3 class="swatch-group">%s <span class="muted">(%d)</span></h3>' % (esc(g), j - k) if g else '') + '<ul class="swatches">%s</ul>' % ''.join(chip(i, cl[i]) for i in range(k, j))
+        lists += ('<h3 class="swatch-group">%s</h3>' % esc(g) if g else '') + '<ul class="swatches">%s</ul>' % ''.join(chip(i, cl[i]) for i in range(k, j))
         k = j
-    colours_html = ('<div class="colours"><h2 class="h3like">%s <span class="muted">(%d)</span></h2>%s%s</div>' % (
-        'Designs and colours' if len(cl) > 1 else 'Colour', len(cl), '<p class="muted small">Tap a design to see it in the photo.</p>' if len(ci) == len(cl) and cl else '', lists)) if cl else ''
+    colours_html = ('<div class="colours"><h2 class="h3like">%s</h2>%s%s</div>' % (
+        'Choose a design' if len(cl) > 1 else 'Design', '<p class="muted small">%d designs. Tap one to see it in the photo.</p>' % len(cl) if len(ci) == len(cl) and len(cl) > 1 else '', lists)) if cl else ''
     rel = [q for q in PRODUCTS if q['category'] == p['category'] and q is not p][:3]
     if len(rel) < 3: rel += [q for q in PRODUCTS if q['category'] != p['category']][:3 - len(rel)]
     body = ('<section class="product-page"><div class="container product-grid-page">%s<div class="p-info"><p class="pcat"><a href="%s">%s</a> · %s</p><h1>%s</h1><p class="lede">%s</p>'
@@ -540,7 +555,7 @@ _V = {'/css/styles.css': _h('css/styles.css'), '/js/site.min.js': _h('js/site.mi
 for _img in ('assets/logo-120.png', 'favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png'): _V['/' + _img] = _h(_img)   # new logo must not be hidden by cached copies
 if GA: _V['/js/ga-init.js'] = _h('js/ga-init.js')
 for _dp, _dn, _fs in os.walk(ROOT):
-    _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
+    _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
     for _f in _fs:
         if _f.endswith('.html'):
             _p = os.path.join(_dp, _f); _t = open(_p, encoding='utf-8').read()
@@ -554,7 +569,7 @@ def offline_copy():
     # assets, css and js are read from the project folder itself (no copy, so the build stays fast)
     n = 0
     for dp, dn, fs in os.walk(ROOT):
-        dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js')]
+        dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
         for f in fs:
             if not f.endswith('.html') or f == 'OPEN-WEBSITE.html': continue
             rel = os.path.relpath(dp, ROOT); depth = 0 if rel == '.' else rel.count(os.sep) + 1
