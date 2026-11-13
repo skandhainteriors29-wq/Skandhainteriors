@@ -1,6 +1,6 @@
 // Run from the project root:  NODE_PATH=<folder with jsdom> node tools/test-site.js
 const {JSDOM}=require('jsdom');const fs=require('fs'),path=require('path');const root=process.cwd();let bad=0;const files=[];
-(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(['local-only','tools','node_modules','assets','.git'].includes(f))continue;if(fs.statSync(p).isDirectory())walk(p);else if(f.endsWith('.html')&&f!=='OPEN-WEBSITE.html')files.push(p)}})(root);
+(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(['local-only','tools','node_modules','assets','.git'].includes(f))continue;if(fs.statSync(p).isDirectory())walk(p);else if(f.endsWith('.html')&&f!=='OPEN-WEBSITE.html'&&!/^google[0-9a-f]+\.html$/.test(f))files.push(p)}})(root);
 const exists=h=>{const u=h.split('#')[0].split('?')[0];if(!u)return true;const p=path.join(root,u);return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'))};
 const titles=new Set();
 for(const f of files){const d=new JSDOM(fs.readFileSync(f,'utf8')).window.document;const t=d.title;

@@ -577,7 +577,7 @@ if GTM: _V['/js/gtm-init.js'] = _h('js/gtm-init.js')
 for _dp, _dn, _fs in os.walk(ROOT):
     _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
     for _f in _fs:
-        if _f.endswith('.html'):
+        if _f.endswith('.html') and not re.match(r'^google[0-9a-f]+\.html$', _f):
             _p = os.path.join(_dp, _f); _t = open(_p, encoding='utf-8').read()
             for _u, _v in _V.items(): _t = _t.replace('"%s"' % _u, '"%s?v=%s"' % (_u, _v))
             open(_p, 'w', encoding='utf-8', newline='\n').write(_t)
@@ -591,7 +591,7 @@ def offline_copy():
     for dp, dn, fs in os.walk(ROOT):
         dn[:] = [d for d in dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
         for f in fs:
-            if not f.endswith('.html') or f == 'OPEN-WEBSITE.html': continue
+            if not f.endswith('.html') or f == 'OPEN-WEBSITE.html' or re.match(r'^google[0-9a-f]+\.html$', f): continue   # Search Console verification file stays untouched
             rel = os.path.relpath(dp, ROOT); depth = 0 if rel == '.' else rel.count(os.sep) + 1
             od = O if rel == '.' else os.path.join(O, rel); os.makedirs(od, exist_ok=True)
             pre = '../' * depth; site = '../' * (depth + 2)
