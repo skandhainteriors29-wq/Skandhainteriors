@@ -165,13 +165,26 @@ def socials(extra=''):
     out.append('</div>'); return ''.join(out)
 
 # ---------------------------------------------------------------- shared layout
-GA = CFG.get('ga_id', '').strip()   # optional Google Analytics 4 measurement ID, e.g. G-ABCDE12345 (empty = analytics off)
+GA = CFG.get('ga_id', '').strip()     # optional GA4 measurement ID loaded directly, e.g. G-ABCDE12345 (empty = off). Not needed when GA4 runs inside GTM.
+GTM = CFG.get('gtm_id', '').strip()   # optional Google Tag Manager container ID, e.g. GTM-ABC1234 (empty = off). Copy it from tagmanager.google.com.
 if GA and not re.fullmatch(r'G-[A-Z0-9]{6,12}', GA): sys.exit('ga_id must look like G-XXXXXXXXXX')
+if GTM and not re.fullmatch(r'GTM-[A-Z0-9]{4,10}', GTM): sys.exit('gtm_id must look like GTM-XXXXXXX')
+# Google domains allowed by the CSP. Taken from Google's "Using Google Tag Manager with a Content Security Policy" guide
+# (GTM, GA4, Google Ads conversion/remarketing, Tag Assistant preview mode). No 'unsafe-inline' or 'unsafe-eval':
+# the GTM loader is an external file (/js/gtm-init.js), so no inline script is needed.
+G_SCRIPT = ('https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com '
+            'https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com')
+G_STYLE = 'https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com'            # Tag Assistant preview UI
+G_FONT = 'https://fonts.gstatic.com'
+G_IMG = ('https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com '
+         'https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.in https://td.doubleclick.net')
+G_CONNECT = ('https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://google.com '
+             'https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://tagassistant.google.com')
+G_FRAME = 'https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net https://tagassistant.google.com'
 def csp(headers=False):
-    sc = "'self'" + (' https://www.googletagmanager.com' if GA else '')
-    im = "'self' data:" + (' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com' if GA else '')
-    cn = "'self'" + (' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' if GA else '')
-    return "default-src 'self'; script-src %s; style-src 'self'; img-src %s; connect-src %s; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'%s" % (sc, im, cn, "; frame-ancestors 'none'" if headers else '')
+    sc = "'self' " + G_SCRIPT
+    return ("default-src 'self'; script-src %s; script-src-elem %s; style-src 'self' %s; font-src 'self' data: %s; img-src 'self' data: %s; connect-src 'self' %s; "
+            "frame-src https://www.google.com %s; object-src 'none'; base-uri 'self'; form-action 'self'%s") % (sc, sc, G_STYLE, G_FONT, G_IMG, G_CONNECT, G_FRAME, "; frame-ancestors 'none'" if headers else '')
 CSP = csp()
 NAV = [('/', 'Home'), ('/products/', 'Products'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
@@ -230,6 +243,8 @@ def business_ld():
 WEBSITE_LD = {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': NAME, 'inLanguage': 'en-IN', 'publisher': {'@id': ORG_ID}}
 
 ANALYTICS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n<script src="/js/ga-init.js"></script>\n' % GA) if GA else ''
+GTM_HEAD = ('<script src="/js/gtm-init.js"></script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>' % GTM) if GTM else ''   # Google tag: init file first (CSP blocks inline scripts), then the loader   # GTM asks for its loader as high in <head> as possible
+GTM_BODY = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s" height="0" width="0" class="gtm-ns" title="Google Tag Manager"></iframe></noscript>\n' % GTM) if GTM else ''
 SITEMAP = []
 BASE_KW = ['interior products in Salem', 'Salem interior products', 'interior shop in Salem', 'interior designer in Salem', 'interior materials in Salem', 'wall panels in Salem', 'PVC wall panels Salem',
            'louvers in Salem', 'flooring in Salem', 'exterior cladding in Salem', 'ceiling panels in Salem', 'artificial grass in Salem', 'wallpaper in Salem', 'interior and exterior products',
@@ -245,7 +260,7 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
         '<meta name="robots" content="%s">' % ('noindex, follow' if noindex else 'index, follow, max-image-preview:large'),
         ('<link rel="canonical" href="%s">' % canon) if not noindex else '',
         '<meta name="theme-color" content="#0A1B4D">', '<meta name="referrer" content="strict-origin-when-cross-origin">',
-        '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+        '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP, GTM_HEAD,
         '<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">',
         '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="manifest" href="/site.webmanifest">',
@@ -257,7 +272,7 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
         '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:title" content="%s">' % esc(title), '<meta name="twitter:description" content="%s">' % esc(desc),
         '<meta name="twitter:image" content="%s/%s">' % (DOMAIN, og), '<meta name="twitter:image:alt" content="%s">' % esc(og_alt or title),
         '<link rel="stylesheet" href="/css/styles.css">', jsonld(objs), '</head>']
-    doc = '\n'.join(head) + '\n<body>\n' + header(active) + '\n' + (crumbs(trail) if trail and len(trail) > 1 else '') + '\n<main id="main">\n' + body + '\n</main>\n' + footer() + '\n' + (IGPOP if ig else '') + '\n' + ANALYTICS + '<script src="/js/site.min.js" defer></script>\n</body>\n</html>\n'
+    doc = '\n'.join(head) + '\n<body>\n' + GTM_BODY + header(active) + '\n' + (crumbs(trail) if trail and len(trail) > 1 else '') + '\n<main id="main">\n' + body + '\n</main>\n' + footer() + '\n' + (IGPOP if ig else '') + '\n' + ANALYTICS + '<script src="/js/site.min.js" defer></script>\n</body>\n</html>\n'
     rel = '404.html' if path == '/404.html' else (path.strip('/') + '/index.html' if path != '/' else 'index.html')
     W(rel, doc)
     if not noindex: SITEMAP.append((canon, path))
@@ -452,7 +467,7 @@ page('/contact/', 'Contact Skandha Interiors | Interior Shop in Salem', 'Interio
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- PRIVACY
-COOKIES_P = ('<p>This website uses Google Analytics to count visits and see which pages are useful. It sets cookies and sends anonymous usage data (pages viewed, approximate location, device type) to Google. It does not collect your name or phone number this way, and it does not use advertising cookies. You can block analytics cookies in your browser settings or with a browser add-on. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>' if GA else '<p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>')
+COOKIES_P = ('<p>This website uses Google Tag Manager and Google Analytics to count visits and see which pages are useful, and may use Google Ads measurement to see which ads bring enquiries. These Google services set cookies and receive anonymous usage data (pages viewed, approximate location, device type). They do not receive your name or phone number this way. You can block analytics cookies in your browser settings or with a browser add-on. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>' if (GA or GTM) else '<p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>')
 privacy = phead('Privacy policy', 'How Skandha Interiors handles the details you share with us. Last updated %s.' % datetime.date.fromisoformat(TODAY).strftime('%d %B %Y').lstrip('0')) + '''
 <section><div class="container narrow prose">
 <h2>What we collect</h2><p>When you use the enquiry form we receive the name, email address, phone number and message you type. We use these only to reply to your enquiry and to prepare a quote.</p>
@@ -494,6 +509,8 @@ W('site.webmanifest', json.dumps({'name': NAME, 'short_name': 'Skandha', 'descri
     'background_color': '#FAF8F4', 'theme_color': '#0A1B4D', 'icons': [{'src': '/android-chrome-192x192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/android-chrome-512x512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n')
 
 # ---------------------------------------------------------------- analytics init, security header files (all share one CSP)
+if GTM: W('js/gtm-init.js', "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});\n")
+elif os.path.exists(os.path.join(ROOT, 'js', 'gtm-init.js')): os.remove(os.path.join(ROOT, 'js', 'gtm-init.js'))
 if GA: W('js/ga-init.js', "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','%s',{anonymize_ip:true});\n" % GA)
 elif os.path.exists(os.path.join(ROOT, 'js', 'ga-init.js')): os.remove(os.path.join(ROOT, 'js', 'ga-init.js'))
 def patch(rel, pattern, repl):
@@ -554,6 +571,7 @@ def _h(rel): return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexd
 _V = {'/css/styles.css': _h('css/styles.css'), '/js/site.min.js': _h('js/site.min.js')}
 for _img in ('assets/logo-120.png', 'favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png'): _V['/' + _img] = _h(_img)   # new logo must not be hidden by cached copies
 if GA: _V['/js/ga-init.js'] = _h('js/ga-init.js')
+if GTM: _V['/js/gtm-init.js'] = _h('js/gtm-init.js')
 for _dp, _dn, _fs in os.walk(ROOT):
     _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
     for _f in _fs:

@@ -211,3 +211,6 @@ button.swatch span{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
 button.swatch img{border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(10,27,77,.18)}
 button.swatch[aria-pressed=true] img{box-shadow:0 0 0 2px var(--navy)}
 .gallery-count{min-height:1.2em;font-weight:600;color:var(--navy)}
+
+/* Google Tag Manager no-JS frame stays invisible (no inline style, CSP-safe) */
+.gtm-ns{display:none;visibility:hidden}
