@@ -172,15 +172,17 @@ if GTM and not re.fullmatch(r'GTM-[A-Z0-9]{4,10}', GTM): sys.exit('gtm_id must l
 # Google domains allowed by the CSP. Taken from Google's "Using Google Tag Manager with a Content Security Policy" guide
 # (GTM, GA4, Google Ads conversion/remarketing, Tag Assistant preview mode). No 'unsafe-inline' or 'unsafe-eval':
 # the GTM loader is an external file (/js/gtm-init.js), so no inline script is needed.
-G_SCRIPT = ('https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com '
-            'https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com')
+G_SCRIPT = ('https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://tagassistant.google.com '
+            'https://www.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com')
 G_STYLE = 'https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com'            # Tag Assistant preview UI
 G_FONT = 'https://fonts.gstatic.com'
 G_IMG = ('https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com '
-         'https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.in https://td.doubleclick.net')
-G_CONNECT = ('https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://google.com '
-             'https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://tagassistant.google.com')
-G_FRAME = 'https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net https://tagassistant.google.com'
+         'https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://td.doubleclick.net https://www.googleadservices.com '
+         'https://www.google.com https://www.google.co.in')
+G_CONNECT = ('https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tagassistant.google.com '
+             'https://www.google.com https://google.com https://www.google.co.in https://googleads.g.doubleclick.net https://*.g.doubleclick.net '
+             'https://pagead2.googlesyndication.com https://www.googleadservices.com')
+G_FRAME = 'https://www.googletagmanager.com https://tagassistant.google.com https://td.doubleclick.net https://bid.g.doubleclick.net'
 def csp(headers=False):
     sc = "'self' " + G_SCRIPT
     return ("default-src 'self'; script-src %s; script-src-elem %s; style-src 'self' %s; font-src 'self' data: %s; img-src 'self' data: %s; connect-src 'self' %s; "
