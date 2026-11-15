@@ -227,8 +227,9 @@ def footer():
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
         '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
         '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu · Delivering across India</span></div></footer>'
+        '<a class="ig-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">%s</a>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
-        NAME, cl, ce, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(WA_DEFAULT), SVG_WA)
+        NAME, cl, ce, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(CFG['social']['instagram']), SVG_IG, esc(WA_DEFAULT), SVG_WA)
 IGPOP = ''   # social icons open the profile directly; no pop-up
 def crumbs(trail):
     lis = []

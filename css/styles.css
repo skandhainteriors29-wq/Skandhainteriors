@@ -271,3 +271,14 @@ button.swatch[aria-pressed=true] img{box-shadow:0 0 0 2px var(--navy)}
 .insp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
 .insp-item{display:flex;flex-direction:column;gap:8px}.insp-item img{width:100%;height:auto;border-radius:12px;display:block}
 .insp-item b{display:block;color:var(--navy)}.insp-item small{color:var(--muted)}
+
+/* v3.1: no empty gap under the product title; tidy design strip; Instagram float above WhatsApp */
+.pp-grid{grid-template-rows:auto 1fr;align-content:start}
+.pp-head,.pp-info{align-self:start}
+.pg-strip{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pg-strip::-webkit-scrollbar{height:6px}.pg-strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}.pg-strip::-webkit-scrollbar-track{background:transparent}
+.ig-float{position:fixed;right:24px;bottom:92px;z-index:90;width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.ig-float:hover{transform:scale(1.06)}.ig-float .ico{width:26px;height:26px}
+@media(max-width:780px){.ig-float{right:16px;bottom:80px;width:48px;height:48px}}
+@media(max-width:900px){body:has(.pbar) .ig-float{display:none}}
