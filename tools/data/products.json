@@ -25,6 +25,13 @@
     "Termite and borer proof",
     "Quick installation"
    ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
+   ],
    "colours": [
     "Walnut Teak",
     "Honey Teak",
@@ -499,6 +506,13 @@
     "Less wastage",
     "Quick installation"
    ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
+   ],
    "colours": [
     "Deep Teal",
     "Emerald",
@@ -693,6 +707,13 @@
     "Wood, marble and solid finishes",
     "Water proof and termite proof",
     "Easy to clean"
+   ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
    ],
    "colours": [
     "Mahogany Fine Groove",
@@ -931,6 +952,13 @@
     "Water proof and termite proof",
     "Easy to clean"
    ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
+   ],
    "colours": [
     "Walnut",
     "Teak",
@@ -1099,6 +1127,13 @@
     "3D depth from the fluted surface",
     "Spiritual, nature and abstract themes",
     "Water proof"
+   ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
    ],
    "colours": [
     "Golden Buddha Meditation",
@@ -1337,6 +1372,13 @@
     "Water proof",
     "Easy to clean"
    ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
+   ],
    "colours": [
     "Platinum Gold",
     "Metallic Grey",
@@ -1370,7 +1412,7 @@
   {
    "id": "pu-panels",
    "name": "PU Panels",
-   "category": "wall",
+   "category": "stone3d",
    "material": "PU (polyurethane) stone panel",
    "size": "2 × 4 ft (most designs)",
    "summary": "Lightweight PU 3D stone panels in 12 designs and 53 colour options, including mirror-inlay styles.",
@@ -1395,6 +1437,12 @@
     "Fire resistant",
     "Termite proof",
     "Exterior grade"
+   ],
+   "applications": [
+    "Feature wall",
+    "Living room",
+    "Lobby",
+    "Office"
    ],
    "colours": [
     "Feather Magnolia",
@@ -1620,7 +1668,7 @@
   {
    "id": "3d-pvc-panels",
    "name": "3D PVC Panels",
-   "category": "wall",
+   "category": "stone3d",
    "material": "PVC",
    "size": "20 × 20 in",
    "summary": "3D PVC wall panels in 27 designs, with or without acrylic inlay, including imported golden and platina tiles.",
@@ -1644,6 +1692,12 @@
     "Acrylic inlay option",
     "Light and easy to fix",
     "Water proof"
+   ],
+   "applications": [
+    "Feature wall",
+    "Living room",
+    "Lobby",
+    "Office"
    ],
    "colours": [
     "Dome",
@@ -1790,6 +1844,13 @@
     "Termite resistant",
     "Water proof"
    ],
+   "applications": [
+    "Living room",
+    "TV wall",
+    "Bedroom",
+    "Office",
+    "Reception"
+   ],
    "colours": [
     "Butterfly Blue",
     "Soft White",
@@ -1844,6 +1905,13 @@
     "Glossy finish",
     "Easy to clean",
     "Water resistant"
+   ],
+   "applications": [
+    "Feature wall",
+    "Columns",
+    "Living room",
+    "Bedroom",
+    "Shop interiors"
    ],
    "colours": [
     "Royal Blue Wave",
@@ -2014,6 +2082,13 @@
     "Water proof",
     "Easy to clean"
    ],
+   "applications": [
+    "Feature wall",
+    "Columns",
+    "Living room",
+    "Bedroom",
+    "Shop interiors"
+   ],
    "colours": [
     "Black Chevron Gold",
     "Silver Silk Wave",
@@ -2167,6 +2242,13 @@
     "Water resistant",
     "Easy to cut and install"
    ],
+   "applications": [
+    "Feature wall",
+    "Columns",
+    "Living room",
+    "Bedroom",
+    "Shop interiors"
+   ],
    "colours": [
     "Champagne Gold Mosaic",
     "Bright Gold Mosaic",
@@ -2247,6 +2329,13 @@
     "Mirror and acrylic options",
     "Silver, gold, rose gold and copper",
     "No grouting needed"
+   ],
+   "applications": [
+    "Feature wall",
+    "Columns",
+    "Living room",
+    "Bedroom",
+    "Shop interiors"
    ],
    "colours": [
     "Silver Diamond Mirror",
@@ -2440,6 +2529,12 @@
     "Light weight",
     "Water resistant",
     "Easy to install"
+   ],
+   "applications": [
+    "Ceiling",
+    "Living room",
+    "Office",
+    "Restaurant"
    ],
    "colours": [
     "Antique Cream Pearl",
@@ -2745,6 +2840,12 @@
     "Moisture and termite resistant",
     "Easy installation, low maintenance"
    ],
+   "applications": [
+    "Ceiling",
+    "Office",
+    "Lobby",
+    "Hall"
+   ],
    "colours": [
     "Teak",
     "Pine Wood",
@@ -2798,6 +2899,12 @@
     "Water proof",
     "Scratch resistant",
     "Click installation"
+   ],
+   "applications": [
+    "Ceiling",
+    "Porch",
+    "Balcony",
+    "Office"
    ],
    "colours": [
     "Wood Ochre",
@@ -2857,6 +2964,12 @@
     "For facades and soffits",
     "Weather resistant",
     "Matching corner trims"
+   ],
+   "applications": [
+    "Facade",
+    "Elevation",
+    "Pergola",
+    "Partition"
    ],
    "colours": [
     "Planked Walnut",
@@ -3005,6 +3118,12 @@
     "Water proof",
     "Low maintenance"
    ],
+   "applications": [
+    "Facade",
+    "Elevation",
+    "Pergola",
+    "Partition"
+   ],
    "colours": [
     "Grey",
     "Deep Brown",
@@ -3060,6 +3179,12 @@
     "Strong and light",
     "Indoor and outdoor use"
    ],
+   "applications": [
+    "Partition",
+    "Pergola",
+    "Jaali screen",
+    "Ceiling baffle"
+   ],
    "colours": [
     "Teak 10 x 5 cm",
     "Dark Walnut 10 x 5 cm",
@@ -3090,7 +3215,7 @@
   {
    "id": "carpet-collection",
    "name": "Carpet Collection",
-   "category": "garden",
+   "category": "carpet",
    "material": "100% polypropylene, solution dyed",
    "size": "Wall-to-wall roll",
    "summary": "Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours.",
@@ -3118,6 +3243,12 @@
     "Five patterns",
     "Office and home use",
     "Wall-to-wall rolls"
+   ],
+   "applications": [
+    "Office",
+    "Conference room",
+    "Hotel",
+    "Home"
    ],
    "colours": [
     "Coastal Beige",
@@ -3252,6 +3383,12 @@
     "For indoor and outdoor use",
     "Easy installation"
    ],
+   "applications": [
+    "Lawn",
+    "Terrace",
+    "Balcony",
+    "Play area"
+   ],
    "colours": [
     "25 mm Green",
     "35 mm Green",
@@ -3311,6 +3448,12 @@
     "Indoor and outdoor use",
     "Mats, half panels and trellis",
     "Easy to fix"
+   ],
+   "applications": [
+    "Green wall",
+    "Terrace",
+    "Balcony",
+    "Office"
    ],
    "colours": [
     "Classic Green Mix",
@@ -3519,7 +3662,7 @@
   {
    "id": "upvc-profile",
    "name": "UPVC Profile",
-   "category": "decor",
+   "category": "upvc",
    "material": "UPVC furniture profile board",
    "size": "Board",
    "summary": "UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes.",
@@ -3539,6 +3682,12 @@
     "Termite proof",
     "Wood, marble and solid finishes",
     "Louver profiles available"
+   ],
+   "applications": [
+    "Kitchen",
+    "Wardrobe",
+    "TV unit",
+    "Wall cladding"
    ],
    "colours": [
     "Rose Vein Marble",
@@ -4000,7 +4149,7 @@
   {
    "id": "wall-decor",
    "name": "Wall Decor",
-   "category": "decor",
+   "category": "mouldings",
    "material": "Wallpaper",
    "size": "Roll",
    "summary": "Designer wallpaper with floral, abstract and gold highlights in 17 colourways.",
@@ -4019,6 +4168,12 @@
     "Designer patterns",
     "Gold highlights",
     "For feature walls"
+   ],
+   "applications": [
+    "Panelled walls",
+    "Bedroom",
+    "Living room",
+    "Doors"
    ],
    "colours": [
     "Rose Pink",
@@ -4102,7 +4257,7 @@
   {
    "id": "wall-mounting",
    "name": "Wall Mounting",
-   "category": "decor",
+   "category": "mouldings",
    "material": "High-grade charcoal moulding, paintable",
    "size": "8 ft length",
    "summary": "Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls.",
@@ -4125,6 +4280,12 @@
     "100% paintable",
     "Even and Classic profiles",
     "For walls, doors and cabinets"
+   ],
+   "applications": [
+    "Panelled walls",
+    "Bedroom",
+    "Living room",
+    "Doors"
    ],
    "colours": [
     "Even Series 22 mm",

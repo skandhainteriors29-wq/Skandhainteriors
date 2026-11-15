@@ -3,17 +3,17 @@
   "redirects": [
     {
       "source": "/products/mouldings/moulding-full-round/",
-      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/moulding-half-round-22-38/",
-      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/moulding-half-round-45-65/",
-      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
       "permanent": true
     },
     {
@@ -128,47 +128,47 @@
     },
     {
       "source": "/products/flooring-and-carpets/lvt-flooring/",
-      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "destination": "/products/carpets/carpet-collection/",
       "permanent": true
     },
     {
       "source": "/products/flooring-and-carpets/carpet-loop-pile-block/",
-      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "destination": "/products/carpets/carpet-collection/",
       "permanent": true
     },
     {
       "source": "/products/flooring-and-carpets/carpet-loop-pile-pattern/",
-      "destination": "/products/flooring-and-garden/carpet-collection/",
+      "destination": "/products/carpets/carpet-collection/",
       "permanent": true
     },
     {
       "source": "/products/turf-and-garden-mats/artificial-turf/",
-      "destination": "/products/flooring-and-garden/artificial-grass/",
+      "destination": "/products/grass-and-garden/artificial-grass/",
       "permanent": true
     },
     {
       "source": "/products/turf-and-garden-mats/vertical-garden-mat/",
-      "destination": "/products/flooring-and-garden/vertical-garden/",
+      "destination": "/products/grass-and-garden/vertical-garden/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/designer-wallpaper/",
-      "destination": "/products/decor-and-profiles/wall-decor/",
+      "destination": "/products/mouldings-and-wallpaper/wall-decor/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/decorative-wall-panel-2x2/",
-      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/pu-stone-panel/",
-      "destination": "/products/wall-panels/pu-panels/",
+      "destination": "/products/pu-and-3d-panels/pu-panels/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/accent-wall-moulding/",
-      "destination": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
       "permanent": true
     },
     {
@@ -217,6 +217,46 @@
       "permanent": true
     },
     {
+      "source": "/products/wall-panels/pu-panels/",
+      "destination": "/products/pu-and-3d-panels/pu-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/3d-pvc-panels/",
+      "destination": "/products/pu-and-3d-panels/3d-pvc-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-garden/carpet-collection/",
+      "destination": "/products/carpets/carpet-collection/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-garden/artificial-grass/",
+      "destination": "/products/grass-and-garden/artificial-grass/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-garden/vertical-garden/",
+      "destination": "/products/grass-and-garden/vertical-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/decor-and-profiles/upvc-profile/",
+      "destination": "/products/upvc-profiles/upvc-profile/",
+      "permanent": true
+    },
+    {
+      "source": "/products/decor-and-profiles/wall-decor/",
+      "destination": "/products/mouldings-and-wallpaper/wall-decor/",
+      "permanent": true
+    },
+    {
+      "source": "/products/decor-and-profiles/wall-mounting/",
+      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "permanent": true
+    },
+    {
       "source": "/products/seamless-pvc-panels/",
       "destination": "/products/wall-panels/",
       "permanent": true
@@ -233,7 +273,7 @@
     },
     {
       "source": "/products/mouldings/",
-      "destination": "/products/decor-and-profiles/",
+      "destination": "/products/mouldings-and-wallpaper/",
       "permanent": true
     },
     {
@@ -253,17 +293,27 @@
     },
     {
       "source": "/products/flooring-and-carpets/",
-      "destination": "/products/flooring-and-garden/",
+      "destination": "/products/carpets/",
       "permanent": true
     },
     {
       "source": "/products/turf-and-garden-mats/",
-      "destination": "/products/flooring-and-garden/",
+      "destination": "/products/grass-and-garden/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/",
-      "destination": "/products/decor-and-profiles/",
+      "destination": "/products/mouldings-and-wallpaper/",
+      "permanent": true
+    },
+    {
+      "source": "/products/flooring-and-garden/",
+      "destination": "/products/grass-and-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/decor-and-profiles/",
+      "destination": "/products/mouldings-and-wallpaper/",
       "permanent": true
     }
   ],

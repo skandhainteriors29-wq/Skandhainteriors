@@ -200,6 +200,25 @@ fam('wall-mounting', 'Wall Mounting', 'decor', 'High-grade charcoal moulding, pa
     ['100% paintable', 'Even and Classic profiles', 'For walls, doors and cabinets'],
     from_new('wall-mounting'))
 
+# product-type category and where each product is used (wording from the client's PDFs)
+CATMAP = {'charcoal-panels': 'wall', 'coloured-charcoal-panels': 'wall', 'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall',
+          'pvc-7d-fluted-panels': 'wall', 'pvc-heavy-metallic-panels': 'wall', 'wpc-pastel-panels': 'wall',
+          'pu-panels': 'stone3d', '3d-pvc-panels': 'stone3d',
+          'uv-marble-sheet': 'sheets', 'uv-marble-sheet-gold-foil': 'sheets', 'uv-marble-sheet-metal-colour': 'sheets', 'glass-mosaic-tiles': 'sheets',
+          '3d-ceiling-pvc-panels': 'ceiling', 'pvc-baffle-ceiling-panels': 'ceiling', 'soffit-panels': 'ceiling',
+          'wall-mounting': 'mouldings', 'wall-decor': 'mouldings', 'upvc-profile': 'upvc', 'carpet-collection': 'carpet',
+          'exterior-panels': 'exterior', 'wpc-exterior-panels': 'exterior', 'wpc-hollow-tube': 'exterior',
+          'artificial-grass': 'garden', 'vertical-garden': 'garden'}
+APPS = {'wall': ['Living room', 'TV wall', 'Bedroom', 'Office', 'Reception'], 'stone3d': ['Feature wall', 'Living room', 'Lobby', 'Office'],
+        'sheets': ['Feature wall', 'Columns', 'Living room', 'Bedroom', 'Shop interiors'], 'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'],
+        'mouldings': ['Panelled walls', 'Bedroom', 'Living room', 'Doors'], 'upvc': ['Kitchen', 'Wardrobe', 'TV unit', 'Wall cladding'],
+        'carpet': ['Office', 'Conference room', 'Hotel', 'Home'], 'exterior': ['Facade', 'Elevation', 'Pergola', 'Partition'],
+        'garden': ['Garden', 'Terrace', 'Balcony', 'Feature wall']}
+APPS_ONE = {'pvc-baffle-ceiling-panels': ['Ceiling', 'Office', 'Lobby', 'Hall'], 'soffit-panels': ['Ceiling', 'Porch', 'Balcony', 'Office'],
+            'wpc-hollow-tube': ['Partition', 'Pergola', 'Jaali screen', 'Ceiling baffle'], 'vertical-garden': ['Green wall', 'Terrace', 'Balcony', 'Office'],
+            'artificial-grass': ['Lawn', 'Terrace', 'Balcony', 'Play area']}
+for f in F:
+    f['category'] = CATMAP[f['id']]; f['applications'] = APPS_ONE.get(f['id']) or APPS[f['category']]
 out = []
 for f in F:
     names, imgs, groups, gal = f.pop('d')

@@ -6,12 +6,15 @@
 
 - [Home](https://skandhainteriors.vercel.app/): overview of the business and featured products
 - [Products](https://skandhainteriors.vercel.app/products/): all collections and products
-- [Wall Panels](https://skandhainteriors.vercel.app/products/wall-panels/): Charcoal panels, PVC fluted and gold line panels, 7D artwork panels, PU stone panels, 3D PVC and WPC pastel panels in Salem. Delivered across India.
-- [Marble and Mosaic Sheets](https://skandhainteriors.vercel.app/products/marble-and-mosaic-sheets/): Self-adhesive UV marble sheets, gold foil and metal colour sheets, and mirror and acrylic mosaic tiles in Salem. Delivered across India.
+- [Wall Panels & Louvers](https://skandhainteriors.vercel.app/products/wall-panels/): Charcoal panels and louvers, PVC fluted and gold line panels, 7D artwork panels, heavy metallic and WPC pastel panels in Salem. Delivered across India.
+- [PU & 3D Panels](https://skandhainteriors.vercel.app/products/pu-and-3d-panels/): Lightweight PU stone-effect panels and sculpted 3D PVC wall panels, with mirror and acrylic inlay options, in Salem. Delivered across India.
+- [Marble Sheets & Mosaic](https://skandhainteriors.vercel.app/products/marble-and-mosaic-sheets/): Self-adhesive UV marble sheets, gold foil and metal colour sheets, and mirror and acrylic mosaic tiles in Salem. Delivered across India.
 - [Ceiling Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/): 3D PVC ceiling tiles, PVC baffle ceiling panels and wood-finish soffit panels for homes, offices and shops in Salem. Delivered across India.
-- [Exterior](https://skandhainteriors.vercel.app/products/exterior-panels/): Exterior cladding panels, WPC exterior louvre panels and WPC hollow tubes for facades, elevations and partitions in Salem. Delivered across India.
-- [Carpet, Grass and Garden](https://skandhainteriors.vercel.app/products/flooring-and-garden/): Wall-to-wall carpets, artificial grass turf and artificial vertical garden mats for homes, offices and terraces in Salem. Delivered across India.
-- [Decor and Profiles](https://skandhainteriors.vercel.app/products/decor-and-profiles/): UPVC furniture profile boards, designer wallpaper and wall mouldings for kitchens, wardrobes and feature walls in Salem. Delivered across India.
+- [Mouldings & Wallpaper](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/): Even and Classic wall mouldings for panelled walls, and designer silk wallpaper for feature walls, in Salem. Delivered across India.
+- [UPVC Profiles](https://skandhainteriors.vercel.app/products/upvc-profiles/): UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.
+- [Carpets](https://skandhainteriors.vercel.app/products/carpets/): Wall-to-wall loop pile carpets in Coastal, Titan, Fort, Remix and Marigold patterns for offices, hotels and homes in Salem.
+- [Exterior Cladding & WPC](https://skandhainteriors.vercel.app/products/exterior-panels/): Exterior cladding panels, WPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas in Salem. Delivered across India.
+- [Grass & Vertical Garden](https://skandhainteriors.vercel.app/products/grass-and-garden/): Artificial grass turf in four pile heights and artificial vertical garden mats for lawns, terraces and balconies in Salem.
 - [About](https://skandhainteriors.vercel.app/about/): who we are and how we work
 - [Questions and answers](https://skandhainteriors.vercel.app/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing
 - [Contact](https://skandhainteriors.vercel.app/contact/): address, phone numbers, opening hours, enquiry form
@@ -24,8 +27,8 @@
 - [PVC Fluted Panels Gold Line](https://skandhainteriors.vercel.app/products/wall-panels/pvc-fluted-panels-gold-line/): Fluted PVC panels with gold and rose gold inlay lines, in 34 wood, marble and solid finishes. Size: 1 ft × 10 ft and 1 ft × 12 ft.
 - [PVC 7D Fluted Panels](https://skandhainteriors.vercel.app/products/wall-panels/pvc-7d-fluted-panels/): Fluted louver walls printed with 51 artwork designs: Buddha, Krishna, peacocks, horses, trees and abstract art. Size: 5 ft × 10 ft artwork.
 - [PVC Heavy Metallic Panels](https://skandhainteriors.vercel.app/products/wall-panels/pvc-heavy-metallic-panels/): Heavy PVC panels with a brushed metallic finish in platinum gold, metallic grey, gold, rose gold and silver. Size: 16 in × 10 ft.
-- [PU Panels](https://skandhainteriors.vercel.app/products/wall-panels/pu-panels/): Lightweight PU 3D stone panels in 12 designs and 53 colour options, including mirror-inlay styles. Size: 2 × 4 ft (most designs).
-- [3D PVC Panels](https://skandhainteriors.vercel.app/products/wall-panels/3d-pvc-panels/): 3D PVC wall panels in 27 designs, with or without acrylic inlay, including imported golden and platina tiles. Size: 20 × 20 in.
+- [PU Panels](https://skandhainteriors.vercel.app/products/pu-and-3d-panels/pu-panels/): Lightweight PU 3D stone panels in 12 designs and 53 colour options, including mirror-inlay styles. Size: 2 × 4 ft (most designs).
+- [3D PVC Panels](https://skandhainteriors.vercel.app/products/pu-and-3d-panels/3d-pvc-panels/): 3D PVC wall panels in 27 designs, with or without acrylic inlay, including imported golden and platina tiles. Size: 20 × 20 in.
 - [WPC Pastel Panels](https://skandhainteriors.vercel.app/products/wall-panels/wpc-pastel-panels/): Pastel fluted WPC panels in butterfly blue, soft white, mint green, ivory and slate grey. Size: 6 in × 9.5 ft.
 - [UV Marble Sheet](https://skandhainteriors.vercel.app/products/marble-and-mosaic-sheets/uv-marble-sheet/): Self-adhesive UV marble sheets in 33 designs: blue, black, white, green, pink and floral marbles. Size: Sheet.
 - [UV Marble Sheet Gold Foil](https://skandhainteriors.vercel.app/products/marble-and-mosaic-sheets/uv-marble-sheet-gold-foil/): Self-adhesive UV marble sheets with gold foil detailing, in 30 designs. Size: 4 ft × 2.8 m.
@@ -37,12 +40,12 @@
 - [Exterior Panels](https://skandhainteriors.vercel.app/products/exterior-panels/exterior-panels/): Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes. Size: 115–136 mm × 9 ft.
 - [WPC Exterior Panels](https://skandhainteriors.vercel.app/products/exterior-panels/wpc-exterior-panels/): WPC exterior louvre panels for facades and elevations in four wood tones. Size: 8 in × 9.5 ft.
 - [WPC Hollow Tube](https://skandhainteriors.vercel.app/products/exterior-panels/wpc-hollow-tube/): WPC hollow tubes for partitions, pergolas and baffle walls in teak and dark walnut. Size: 10 × 5 cm and 5 × 5 cm, 9.5 ft.
-- [Carpet Collection](https://skandhainteriors.vercel.app/products/flooring-and-garden/carpet-collection/): Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours. Size: Wall-to-wall roll.
-- [Artificial Grass](https://skandhainteriors.vercel.app/products/flooring-and-garden/artificial-grass/): Artificial grass turf in 25, 35, 40 and 50 mm pile heights, in green and mixed green. Size: 25, 35, 40 and 50 mm pile.
-- [Vertical Garden](https://skandhainteriors.vercel.app/products/flooring-and-garden/vertical-garden/): Artificial vertical garden mats in 40 designs, plus half panels and expandable trellis. Size: 1 m × 1 m and 50 × 100 cm.
-- [UPVC Profile](https://skandhainteriors.vercel.app/products/decor-and-profiles/upvc-profile/): UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes. Size: Board.
-- [Wall Decor](https://skandhainteriors.vercel.app/products/decor-and-profiles/wall-decor/): Designer wallpaper with floral, abstract and gold highlights in 17 colourways. Size: Roll.
-- [Wall Mounting](https://skandhainteriors.vercel.app/products/decor-and-profiles/wall-mounting/): Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls. Size: 8 ft length.
+- [Carpet Collection](https://skandhainteriors.vercel.app/products/carpets/carpet-collection/): Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours. Size: Wall-to-wall roll.
+- [Artificial Grass](https://skandhainteriors.vercel.app/products/grass-and-garden/artificial-grass/): Artificial grass turf in 25, 35, 40 and 50 mm pile heights, in green and mixed green. Size: 25, 35, 40 and 50 mm pile.
+- [Vertical Garden](https://skandhainteriors.vercel.app/products/grass-and-garden/vertical-garden/): Artificial vertical garden mats in 40 designs, plus half panels and expandable trellis. Size: 1 m × 1 m and 50 × 100 cm.
+- [UPVC Profile](https://skandhainteriors.vercel.app/products/upvc-profiles/upvc-profile/): UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes. Size: Board.
+- [Wall Decor](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/wall-decor/): Designer wallpaper with floral, abstract and gold highlights in 17 colourways. Size: Roll.
+- [Wall Mounting](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/wall-mounting/): Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls. Size: 8 ft length.
 
 ## Business details
 
