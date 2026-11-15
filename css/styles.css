@@ -282,3 +282,7 @@ button.swatch[aria-pressed=true] img{box-shadow:0 0 0 2px var(--navy)}
 .ig-float:hover{transform:scale(1.06)}.ig-float .ico{width:26px;height:26px}
 @media(max-width:780px){.ig-float{right:16px;bottom:80px;width:48px;height:48px}}
 @media(max-width:900px){body:has(.pbar) .ig-float{display:none}}
+
+/* v3.2: 7-item menu fits on one line on laptops */
+.main-nav>a,.header-actions .btn{white-space:nowrap}
+@media(min-width:1021px) and (max-width:1279px){.main-nav{gap:18px}.main-nav>a{font-size:14px}.header-actions .social-list{display:none}}

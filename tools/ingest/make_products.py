@@ -182,9 +182,9 @@ fam('vertical-garden', 'Vertical Garden', 'garden', 'Artificial foliage mats', '
 
 # ---------------- Decor and profiles
 fam('upvc-profile', 'UPVC Profile', 'decor', 'UPVC furniture profile board', 'Board',
-    'UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes.',
+    'UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes.',
     'UPVC profile boards for kitchens, wardrobes, TV units and wall cladding. Water proof and termite proof, in wood grains, marbles, terrazzo, agate, solid colours and fluted louver profiles.',
-    [['Finishes', '112'], ['Use', 'Kitchens, wardrobes, TV units, wall cladding']],
+    [['Finishes', '111'], ['Use', 'Kitchens, wardrobes, TV units, wall cladding']],
     ['Water proof', 'Termite proof', 'Wood, marble and solid finishes', 'Louver profiles available'],
     from_new('upvc-profile', upvc_group))
 fam('wall-decor', 'Wall Decor', 'decor', 'Wallpaper', 'Roll',
@@ -219,6 +219,19 @@ APPS_ONE = {'pvc-baffle-ceiling-panels': ['Ceiling', 'Office', 'Lobby', 'Hall'],
             'artificial-grass': ['Lawn', 'Terrace', 'Balcony', 'Play area']}
 for f in F:
     f['category'] = CATMAP[f['id']]; f['applications'] = APPS_ONE.get(f['id']) or APPS[f['category']]
+SEGMENT = {'wall': 'Interior', 'stone3d': 'Interior', 'sheets': 'Interior', 'ceiling': 'Interior', 'mouldings': 'Interior', 'upvc': 'Interior', 'carpet': 'Interior',
+           'exterior': 'Exterior', 'garden': 'Exterior'}
+SUBCAT = {'wall': 'Wall Panels & Louvers', 'stone3d': 'PU & 3D Panels', 'sheets': 'Marble Sheets & Mosaic', 'ceiling': 'Ceiling Panels', 'mouldings': 'Mouldings & Wallpaper',
+          'upvc': 'UPVC Profiles', 'carpet': 'Carpets', 'exterior': 'Exterior Cladding & WPC', 'garden': 'Grass & Vertical Garden'}
+def related_ids(f, all_, n=4):
+    """Same subcategory first, then the same application (Interior / Exterior). Never crosses applications; returns fewer rather than unrelated."""
+    same = [g['id'] for g in all_ if g['id'] != f['id'] and g['category'] == f['category']]
+    side = [g['id'] for g in all_ if g['id'] != f['id'] and g['category'] != f['category'] and SEGMENT[g['category']] == SEGMENT[f['category']]]
+    return (same + side)[:n]
+for f in F:
+    f['application'] = SEGMENT[f['category']]; f['subcategory'] = SUBCAT[f['category']]
+for f in F:
+    f['related'] = related_ids(f, F)
 out = []
 for f in F:
     names, imgs, groups, gal = f.pop('d')

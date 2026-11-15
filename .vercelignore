@@ -1,0 +1,9 @@
+# Files that are part of the project but must never be published
+tools/
+local-only/
+product img pdf/
+README.md
+LAUNCH-CHECKLIST.md
+OPEN-WEBSITE.html
+.htaccess
+.gitignore

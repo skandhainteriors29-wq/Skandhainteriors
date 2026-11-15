@@ -57,7 +57,7 @@ CATS = [
       hero=P_+'wall-mounting-room-2.jpg', alt='Red panelled accent wall made with wall mouldings'),
  dict(key='upvc', seg='interior', slug='upvc-profiles', name='UPVC Profiles', short='Furniture boards for kitchens and wardrobes',
       title='UPVC Furniture Profiles in Salem', h1='UPVC furniture profiles',
-      desc='UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.',
+      desc='UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.',
       intro='Water-proof, termite-proof UPVC boards for kitchens, wardrobes, TV units and wall cladding.',
       hero=P_+'upvc-profile-golden-walnut-grain.jpg', alt='Golden walnut grain UPVC profile board'),
  dict(key='carpet', seg='interior', slug='carpets', name='Carpets', short='Wall-to-wall loop pile carpets',
@@ -205,7 +205,7 @@ def csp(headers=False):
     return ("default-src 'self'; script-src %s; script-src-elem %s; style-src 'self' %s; font-src 'self' data: %s; img-src 'self' data: %s; connect-src 'self' %s; "
             "frame-src https://www.google.com %s; object-src 'none'; base-uri 'self'; form-action 'self'%s") % (sc, sc, G_STYLE, G_FONT, G_IMG, G_CONNECT, G_FRAME, "; frame-ancestors 'none'" if headers else '')
 CSP = csp()
-NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/inspiration/', 'Inspiration'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/about/', 'About us'), ('/products/', 'All products'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
 EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
 ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
@@ -223,7 +223,7 @@ def footer():
         '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>Interior &amp; Exterior Products</small></span></a>'
         '<p class="foot-note">Every interior and exterior product in one place. Delivered across India. Fitting available in and around Salem.</p></div>'
         '<div><h2 class="foot-h">Interior</h2><ul class="foot-links">%s</ul></div>'
-        '<div><h2 class="foot-h">Exterior</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li><li><a href="/inspiration/">Inspiration</a></li></ul></div>'
+        '<div><h2 class="foot-h">Exterior</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li></ul></div>'
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
         '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
         '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu · Delivering across India</span></div></footer>'
@@ -445,10 +445,18 @@ for c in CATS:
          ld=[{'@type': 'CollectionPage', '@id': DOMAIN + path + '#page', 'url': DOMAIN + path, 'name': c['h1'], 'description': c['desc'], 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'mainEntity': itemlist(ps)}])
 
 # ---------------------------------------------------------------- PRODUCT PAGES
-def related(p, n=4):   # same category first, then the same side (interior / exterior); never crosses sides; fewer rather than unrelated
-    same = [q for q in PRODUCTS if q is not p and q['category'] == p['category']]
-    side = [q for q in PRODUCTS if q is not p and q['seg'] == p['seg'] and q['category'] != p['category']]
-    return (same + side)[:n]
+_BYID = {q['id']: q for q in PRODUCTS}
+for _q in PRODUCTS:   # data and category must agree on Interior / Exterior
+    assert _q.get('application', _q['seg'].title()).lower() == _q['seg'], (_q['id'], _q.get('application'), _q['seg'])
+def related(p, n=4):
+    """Related products from the data's 'related' list (same subcategory first, then same application).
+    Guard: anything from the other application, the product itself or a duplicate is dropped; fewer is better than unrelated."""
+    ids = p.get('related') or [q['id'] for q in PRODUCTS if q['category'] == p['category']] + [q['id'] for q in PRODUCTS if q['seg'] == p['seg']]
+    out = []
+    for i in ids:
+        q = _BYID.get(i)
+        if q and q is not p and q['seg'] == p['seg'] and q not in out: out.append(q)
+    return out[:n]
 CALL_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 for p in PRODUCTS:
     c = p['cat']; sg = SEGS[p['seg']]; cl = p['colours']; ci = p['colourImages']; gr = p.get('groups') or [''] * len(cl); N = len(cl)
@@ -511,19 +519,6 @@ for p in PRODUCTS:
         'image': [DOMAIN + '/' + i for i in (rooms + ci)[:20]], 'category': c['name'], 'material': p['material'], 'brand': {'@type': 'Brand', 'name': NAME},
         'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p['specs']], 'manufacturer': {'@id': ORG_ID}, 'color': ', '.join(cl)}
     page(p['path'], title, desc, body, active=sg['path'], kw=['%s in Salem' % p['name'].lower(), '%s Salem' % c['name'].lower()], og='assets/og/%s.jpg' % p['slug'], og_alt='%s — %s' % (p['name'], c['name']), trail=trail, ld=[prod_ld])
-
-# ---------------------------------------------------------------- INSPIRATION (application photos from the client's catalogues)
-insp = [(r, p) for p in PRODUCTS for r in p['gallery'] if r not in p['colourImages']]
-ib = phead('Inspiration', 'Design ideas from our product catalogues: see how each product looks in a real room, then open it to explore every design.')
-for seg in ('interior', 'exterior'):
-    items = [(r, p) for r, p in insp if p['seg'] == seg]
-    if not items: continue
-    ib += '<section class="tight"><div class="container"><h2>%s ideas</h2><div class="insp">%s</div></div></section>' % (SEGS[seg]['short'], ''.join(
-        '<a class="insp-item" href="%s">%s<span><b>%s</b><small>%s</small></span></a>' % (p['path'], imgtag(r, '%s — design idea' % p['name'], variant='card'), esc(p['name']), esc(p['cat']['name'])) for r, p in items))
-ib += '<section class="tight"><div class="container"><p class="muted small">Photos are design ideas from our product catalogues, shown to help you choose. Ask us for photos of work in and around Salem.</p></div></section>' + cta_band()
-page('/inspiration/', 'Interior Design Ideas in Salem | Skandha Interiors', 'Interior and exterior design ideas: wall panels, ceilings, cladding, grass and vertical garden shown in real rooms. Skandha Interiors, Salem.',
-     ib, active='/inspiration/', og='assets/og/products.jpg', og_alt='Design ideas — Skandha Interiors', trail=[('Home', '/'), ('Inspiration', '/inspiration/')],
-     ld=[{'@type': 'CollectionPage', '@id': DOMAIN + '/inspiration/#page', 'url': DOMAIN + '/inspiration/', 'name': 'Inspiration', 'isPartOf': {'@id': DOMAIN + '/#website'}}])
 
 # ---------------------------------------------------------------- ABOUT
 about = phead('About Skandha Interiors', 'One place for every interior and exterior product, delivered across India, with fitting in and around Salem.') + '''
@@ -635,7 +630,7 @@ def _dest(oid):
     return '/products/wall-panels/'
 REDIRECTS = [('/products/%s/%s/' % (_V1CAT[o['category']], o['id']), _dest(o['id'])) for o in _V1]
 REDIRECTS += [('/products/pastel-panels/%s/' % i, _NEWP['wpc-pastel-panels']) for i in ('pastel-butterfly-blue', 'pastel-soft-white', 'pastel-mint-green', 'pastel-ivory', 'pastel-slate-grey')]
-REDIRECTS += [('/products/wpc-exterior-panels/wpc-rawe-0%d/' % i, _NEWP['wpc-exterior-panels']) for i in (1, 2, 3, 4)]
+# (old supplier-series URLs from the first version are no longer redirected: they carried a supplier code)
 _OLDCATS = {'seamless-pvc-panels': 'wall-panels', 'wpc-exterior-panels': 'exterior-panels', 'pastel-panels': 'wall-panels', 'mouldings': 'mouldings-and-wallpaper', 'ps-louvers': 'wall-panels',
             'metal-groove-panels': 'wall-panels', 'exterior-cladding': 'exterior-panels', 'flooring-and-carpets': 'carpets', 'turf-and-garden-mats': 'grass-and-garden',
             'wall-decor': 'mouldings-and-wallpaper', 'flooring-and-garden': 'grass-and-garden', 'decor-and-profiles': 'mouldings-and-wallpaper'}
@@ -643,6 +638,7 @@ _V2 = {'pu-panels': 'wall-panels', '3d-pvc-panels': 'wall-panels', 'carpet-colle
        'upvc-profile': 'decor-and-profiles', 'wall-decor': 'decor-and-profiles', 'wall-mounting': 'decor-and-profiles'}   # product URLs of the 6-collection version
 REDIRECTS += [('/products/%s/%s/' % (oc, pid), _NEWP[pid]) for pid, oc in _V2.items()]
 REDIRECTS += [('/products/%s/' % a, '/products/%s/' % b) for a, b in _OLDCATS.items()]
+REDIRECTS += [('/inspiration/', '/products/')]   # page removed at the client's request
 REDIRECTS = [r for r in REDIRECTS if r[0] != r[1] and r[0] not in set(_NEWP.values()) and not any(r[0] == '/products/%s/' % c['slug'] for c in CATS)]
 W('vercel.json', json.dumps({'trailingSlash': True, 'redirects': [{'source': s, 'destination': d, 'permanent': True} for s, d in REDIRECTS], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},

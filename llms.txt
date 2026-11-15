@@ -11,7 +11,7 @@
 - [Marble Sheets & Mosaic](https://skandhainteriors.vercel.app/products/marble-and-mosaic-sheets/): Self-adhesive UV marble sheets, gold foil and metal colour sheets, and mirror and acrylic mosaic tiles in Salem. Delivered across India.
 - [Ceiling Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/): 3D PVC ceiling tiles, PVC baffle ceiling panels and wood-finish soffit panels for homes, offices and shops in Salem. Delivered across India.
 - [Mouldings & Wallpaper](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/): Even and Classic wall mouldings for panelled walls, and designer silk wallpaper for feature walls, in Salem. Delivered across India.
-- [UPVC Profiles](https://skandhainteriors.vercel.app/products/upvc-profiles/): UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.
+- [UPVC Profiles](https://skandhainteriors.vercel.app/products/upvc-profiles/): UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.
 - [Carpets](https://skandhainteriors.vercel.app/products/carpets/): Wall-to-wall loop pile carpets in Coastal, Titan, Fort, Remix and Marigold patterns for offices, hotels and homes in Salem.
 - [Exterior Cladding & WPC](https://skandhainteriors.vercel.app/products/exterior-panels/): Exterior cladding panels, WPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas in Salem. Delivered across India.
 - [Grass & Vertical Garden](https://skandhainteriors.vercel.app/products/grass-and-garden/): Artificial grass turf in four pile heights and artificial vertical garden mats for lawns, terraces and balconies in Salem.
@@ -43,7 +43,7 @@
 - [Carpet Collection](https://skandhainteriors.vercel.app/products/carpets/carpet-collection/): Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours. Size: Wall-to-wall roll.
 - [Artificial Grass](https://skandhainteriors.vercel.app/products/grass-and-garden/artificial-grass/): Artificial grass turf in 25, 35, 40 and 50 mm pile heights, in green and mixed green. Size: 25, 35, 40 and 50 mm pile.
 - [Vertical Garden](https://skandhainteriors.vercel.app/products/grass-and-garden/vertical-garden/): Artificial vertical garden mats in 40 designs, plus half panels and expandable trellis. Size: 1 m × 1 m and 50 × 100 cm.
-- [UPVC Profile](https://skandhainteriors.vercel.app/products/upvc-profiles/upvc-profile/): UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes. Size: Board.
+- [UPVC Profile](https://skandhainteriors.vercel.app/products/upvc-profiles/upvc-profile/): UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes. Size: Board.
 - [Wall Decor](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/wall-decor/): Designer wallpaper with floral, abstract and gold highlights in 17 colourways. Size: Roll.
 - [Wall Mounting](https://skandhainteriors.vercel.app/products/mouldings-and-wallpaper/wall-mounting/): Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls. Size: 8 ft length.
 

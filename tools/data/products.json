@@ -32,6 +32,14 @@
     "Office",
     "Reception"
    ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line",
+    "pvc-7d-fluted-panels"
+   ],
    "colours": [
     "Walnut Teak",
     "Honey Teak",
@@ -513,6 +521,14 @@
     "Office",
     "Reception"
    ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line",
+    "pvc-7d-fluted-panels"
+   ],
    "colours": [
     "Deep Teal",
     "Emerald",
@@ -714,6 +730,14 @@
     "Bedroom",
     "Office",
     "Reception"
+   ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels-gold-line",
+    "pvc-7d-fluted-panels"
    ],
    "colours": [
     "Mahogany Fine Groove",
@@ -959,6 +983,14 @@
     "Office",
     "Reception"
    ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-7d-fluted-panels"
+   ],
    "colours": [
     "Walnut",
     "Teak",
@@ -1134,6 +1166,14 @@
     "Bedroom",
     "Office",
     "Reception"
+   ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
    ],
    "colours": [
     "Golden Buddha Meditation",
@@ -1379,6 +1419,14 @@
     "Office",
     "Reception"
    ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
+   ],
    "colours": [
     "Platinum Gold",
     "Metallic Grey",
@@ -1443,6 +1491,14 @@
     "Living room",
     "Lobby",
     "Office"
+   ],
+   "application": "Interior",
+   "subcategory": "PU & 3D Panels",
+   "related": [
+    "3d-pvc-panels",
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels"
    ],
    "colours": [
     "Feather Magnolia",
@@ -1699,6 +1755,14 @@
     "Lobby",
     "Office"
    ],
+   "application": "Interior",
+   "subcategory": "PU & 3D Panels",
+   "related": [
+    "pu-panels",
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels"
+   ],
    "colours": [
     "Dome",
     "Polka",
@@ -1851,6 +1915,14 @@
     "Office",
     "Reception"
    ],
+   "application": "Interior",
+   "subcategory": "Wall Panels & Louvers",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
+   ],
    "colours": [
     "Butterfly Blue",
     "Soft White",
@@ -1912,6 +1984,14 @@
     "Living room",
     "Bedroom",
     "Shop interiors"
+   ],
+   "application": "Interior",
+   "subcategory": "Marble Sheets & Mosaic",
+   "related": [
+    "uv-marble-sheet-gold-foil",
+    "uv-marble-sheet-metal-colour",
+    "glass-mosaic-tiles",
+    "charcoal-panels"
    ],
    "colours": [
     "Royal Blue Wave",
@@ -2089,6 +2169,14 @@
     "Bedroom",
     "Shop interiors"
    ],
+   "application": "Interior",
+   "subcategory": "Marble Sheets & Mosaic",
+   "related": [
+    "uv-marble-sheet",
+    "uv-marble-sheet-metal-colour",
+    "glass-mosaic-tiles",
+    "charcoal-panels"
+   ],
    "colours": [
     "Black Chevron Gold",
     "Silver Silk Wave",
@@ -2249,6 +2337,14 @@
     "Bedroom",
     "Shop interiors"
    ],
+   "application": "Interior",
+   "subcategory": "Marble Sheets & Mosaic",
+   "related": [
+    "uv-marble-sheet",
+    "uv-marble-sheet-gold-foil",
+    "glass-mosaic-tiles",
+    "charcoal-panels"
+   ],
    "colours": [
     "Champagne Gold Mosaic",
     "Bright Gold Mosaic",
@@ -2336,6 +2432,14 @@
     "Living room",
     "Bedroom",
     "Shop interiors"
+   ],
+   "application": "Interior",
+   "subcategory": "Marble Sheets & Mosaic",
+   "related": [
+    "uv-marble-sheet",
+    "uv-marble-sheet-gold-foil",
+    "uv-marble-sheet-metal-colour",
+    "charcoal-panels"
    ],
    "colours": [
     "Silver Diamond Mirror",
@@ -2535,6 +2639,14 @@
     "Living room",
     "Office",
     "Restaurant"
+   ],
+   "application": "Interior",
+   "subcategory": "Ceiling Panels",
+   "related": [
+    "pvc-baffle-ceiling-panels",
+    "soffit-panels",
+    "charcoal-panels",
+    "coloured-charcoal-panels"
    ],
    "colours": [
     "Antique Cream Pearl",
@@ -2846,6 +2958,14 @@
     "Lobby",
     "Hall"
    ],
+   "application": "Interior",
+   "subcategory": "Ceiling Panels",
+   "related": [
+    "3d-ceiling-pvc-panels",
+    "soffit-panels",
+    "charcoal-panels",
+    "coloured-charcoal-panels"
+   ],
    "colours": [
     "Teak",
     "Pine Wood",
@@ -2905,6 +3025,14 @@
     "Porch",
     "Balcony",
     "Office"
+   ],
+   "application": "Interior",
+   "subcategory": "Ceiling Panels",
+   "related": [
+    "3d-ceiling-pvc-panels",
+    "pvc-baffle-ceiling-panels",
+    "charcoal-panels",
+    "coloured-charcoal-panels"
    ],
    "colours": [
     "Wood Ochre",
@@ -2970,6 +3098,14 @@
     "Elevation",
     "Pergola",
     "Partition"
+   ],
+   "application": "Exterior",
+   "subcategory": "Exterior Cladding & WPC",
+   "related": [
+    "wpc-exterior-panels",
+    "wpc-hollow-tube",
+    "artificial-grass",
+    "vertical-garden"
    ],
    "colours": [
     "Planked Walnut",
@@ -3124,6 +3260,14 @@
     "Pergola",
     "Partition"
    ],
+   "application": "Exterior",
+   "subcategory": "Exterior Cladding & WPC",
+   "related": [
+    "exterior-panels",
+    "wpc-hollow-tube",
+    "artificial-grass",
+    "vertical-garden"
+   ],
    "colours": [
     "Grey",
     "Deep Brown",
@@ -3184,6 +3328,14 @@
     "Pergola",
     "Jaali screen",
     "Ceiling baffle"
+   ],
+   "application": "Exterior",
+   "subcategory": "Exterior Cladding & WPC",
+   "related": [
+    "exterior-panels",
+    "wpc-exterior-panels",
+    "artificial-grass",
+    "vertical-garden"
    ],
    "colours": [
     "Teak 10 x 5 cm",
@@ -3249,6 +3401,14 @@
     "Conference room",
     "Hotel",
     "Home"
+   ],
+   "application": "Interior",
+   "subcategory": "Carpets",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
    ],
    "colours": [
     "Coastal Beige",
@@ -3389,6 +3549,14 @@
     "Balcony",
     "Play area"
    ],
+   "application": "Exterior",
+   "subcategory": "Grass & Vertical Garden",
+   "related": [
+    "vertical-garden",
+    "exterior-panels",
+    "wpc-exterior-panels",
+    "wpc-hollow-tube"
+   ],
    "colours": [
     "25 mm Green",
     "35 mm Green",
@@ -3454,6 +3622,14 @@
     "Terrace",
     "Balcony",
     "Office"
+   ],
+   "application": "Exterior",
+   "subcategory": "Grass & Vertical Garden",
+   "related": [
+    "artificial-grass",
+    "exterior-panels",
+    "wpc-exterior-panels",
+    "wpc-hollow-tube"
    ],
    "colours": [
     "Classic Green Mix",
@@ -3665,12 +3841,12 @@
    "category": "upvc",
    "material": "UPVC furniture profile board",
    "size": "Board",
-   "summary": "UPVC furniture profile boards in 112 wood, marble, stone, solid and louver finishes.",
+   "summary": "UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes.",
    "description": "UPVC profile boards for kitchens, wardrobes, TV units and wall cladding. Water proof and termite proof, in wood grains, marbles, terrazzo, agate, solid colours and fluted louver profiles.",
    "specs": [
     [
      "Finishes",
-     "112"
+     "111"
     ],
     [
      "Use",
@@ -3688,6 +3864,14 @@
     "Wardrobe",
     "TV unit",
     "Wall cladding"
+   ],
+   "application": "Interior",
+   "subcategory": "UPVC Profiles",
+   "related": [
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
    ],
    "colours": [
     "Rose Vein Marble",
@@ -3789,7 +3973,6 @@
     "Golden Walnut Louver",
     "Black Stone Louver",
     "Grey Marble Louver",
-    "Amber Walnut Louver",
     "Smoky Marble Louver",
     "White Stone Louver",
     "Lemon Pine Louver",
@@ -3903,7 +4086,6 @@
     "assets/images/products/upvc-profile-golden-walnut-louver.jpg",
     "assets/images/products/upvc-profile-black-stone-louver.jpg",
     "assets/images/products/upvc-profile-grey-marble-louver.jpg",
-    "assets/images/products/upvc-profile-amber-walnut-louver.jpg",
     "assets/images/products/upvc-profile-smoky-marble-louver.jpg",
     "assets/images/products/upvc-profile-white-stone-louver.jpg",
     "assets/images/products/upvc-profile-lemon-pine-louver.jpg",
@@ -4013,7 +4195,6 @@
     "Laminate finishes",
     "Laminate finishes",
     "Laminate finishes",
-    "Louver profiles",
     "Louver profiles",
     "Louver profiles",
     "Louver profiles",
@@ -4131,7 +4312,6 @@
     "assets/images/products/upvc-profile-golden-walnut-louver.jpg",
     "assets/images/products/upvc-profile-black-stone-louver.jpg",
     "assets/images/products/upvc-profile-grey-marble-louver.jpg",
-    "assets/images/products/upvc-profile-amber-walnut-louver.jpg",
     "assets/images/products/upvc-profile-smoky-marble-louver.jpg",
     "assets/images/products/upvc-profile-white-stone-louver.jpg",
     "assets/images/products/upvc-profile-lemon-pine-louver.jpg",
@@ -4174,6 +4354,14 @@
     "Bedroom",
     "Living room",
     "Doors"
+   ],
+   "application": "Interior",
+   "subcategory": "Mouldings & Wallpaper",
+   "related": [
+    "wall-mounting",
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels"
    ],
    "colours": [
     "Rose Pink",
@@ -4286,6 +4474,14 @@
     "Bedroom",
     "Living room",
     "Doors"
+   ],
+   "application": "Interior",
+   "subcategory": "Mouldings & Wallpaper",
+   "related": [
+    "wall-decor",
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels"
    ],
    "colours": [
     "Even Series 22 mm",

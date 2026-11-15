@@ -23,4 +23,9 @@ for(const f of pages){
  wa+=d.querySelectorAll('a[href*="wa.me/919363777836"]').length;
  console.log(name.padEnd(30),String(cards.length||1).padStart(4),'designs  related',rel.length,segOf[me]);
 }
+// interior / exterior listing pages must only list their own side
+for(const seg of ['interior','exterior']){const h=fs.readFileSync(path.join(root,'products',seg,'index.html'),'utf8');const links=[...new Set([...h.matchAll(/class="pimg" href="([^"]+)"/g)].map(m=>m[1]))];
+ const wrong=links.filter(u=>segOf[u]!==seg);if(wrong.length){bad++;console.log('FAIL',seg,'page lists',wrong)}console.log(seg,'page:',links.length,'products, wrong side:',wrong.length)}
+for(const cat of fs.readdirSync(path.join(root,'products'))){const f=path.join(root,'products',cat,'index.html');if(!fs.existsSync(f)||cat==='interior'||cat==='exterior')continue;
+ const links=[...new Set([...fs.readFileSync(f,'utf8').matchAll(/class="pimg" href="([^"]+)"/g)].map(m=>m[1]))];const sides=new Set(links.map(u=>segOf[u]));if(sides.size>1){bad++;console.log('FAIL category mixes sides',cat)}}
 console.log('products',pages.length,'clicks',clicks,'whatsapp links',wa,'failures',bad);process.exit(bad?1:0);

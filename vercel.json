@@ -197,26 +197,6 @@
       "permanent": true
     },
     {
-      "source": "/products/wpc-exterior-panels/wpc-rawe-01/",
-      "destination": "/products/exterior-panels/wpc-exterior-panels/",
-      "permanent": true
-    },
-    {
-      "source": "/products/wpc-exterior-panels/wpc-rawe-02/",
-      "destination": "/products/exterior-panels/wpc-exterior-panels/",
-      "permanent": true
-    },
-    {
-      "source": "/products/wpc-exterior-panels/wpc-rawe-03/",
-      "destination": "/products/exterior-panels/wpc-exterior-panels/",
-      "permanent": true
-    },
-    {
-      "source": "/products/wpc-exterior-panels/wpc-rawe-04/",
-      "destination": "/products/exterior-panels/wpc-exterior-panels/",
-      "permanent": true
-    },
-    {
       "source": "/products/wall-panels/pu-panels/",
       "destination": "/products/pu-and-3d-panels/pu-panels/",
       "permanent": true
@@ -314,6 +294,11 @@
     {
       "source": "/products/decor-and-profiles/",
       "destination": "/products/mouldings-and-wallpaper/",
+      "permanent": true
+    },
+    {
+      "source": "/inspiration/",
+      "destination": "/products/",
       "permanent": true
     }
   ],
