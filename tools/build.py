@@ -205,7 +205,7 @@ def csp(headers=False):
     return ("default-src 'self'; script-src %s; script-src-elem %s; style-src 'self' %s; font-src 'self' data: %s; img-src 'self' data: %s; connect-src 'self' %s; "
             "frame-src https://www.google.com %s; object-src 'none'; base-uri 'self'; form-action 'self'%s") % (sc, sc, G_STYLE, G_FONT, G_IMG, G_CONNECT, G_FRAME, "; frame-ancestors 'none'" if headers else '')
 CSP = csp()
-NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/products/', 'All products'), ('/inspiration/', 'Inspiration'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/inspiration/', 'Inspiration'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
 EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
 ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
