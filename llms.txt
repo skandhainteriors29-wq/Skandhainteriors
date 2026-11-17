@@ -22,6 +22,7 @@
 - [Mouldings](https://skandhainteriors.vercel.app/products/mouldings/): Mouldings in Salem: paintable wall mouldings for panelled walls, doors and cabinets. Delivered across India by Skandha Interiors.
 - [Wallpaper](https://skandhainteriors.vercel.app/products/wallpaper/): Wallpaper in Salem: designer silk wallpaper with floral, leaf and abstract patterns and gold highlights. Delivered across India by Skandha Interiors.
 - [Carpets](https://skandhainteriors.vercel.app/products/carpets/): Carpets in Salem: solution-dyed wall-to-wall carpets in five patterns and 25 colours. Delivered across India by Skandha Interiors.
+- [HPL Panels](https://skandhainteriors.vercel.app/products/hpl-panels/): HPL Panels in Salem: exterior grade HPL compact laminate panels for facades and cladding, in wood, stone, marble and solid colours.
 - [Exterior Cladding](https://skandhainteriors.vercel.app/products/exterior-panels/): Exterior Cladding in Salem: composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes.
 - [WPC Exterior](https://skandhainteriors.vercel.app/products/wpc-exterior/): WPC Exterior in Salem: wPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas. Delivered across India by Skandha Interiors.
 - [Artificial Grass](https://skandhainteriors.vercel.app/products/artificial-grass/): Artificial Grass in Salem: artificial grass in 25, 35, 40 and 50 mm pile heights for lawns, terraces and balconies. Delivered across India by Skandha Interiors.
@@ -62,6 +63,7 @@
 - [WPC RWS Series](https://skandhainteriors.vercel.app/products/wall-panels/wpc-rws-series/): Fine-fluted WPC wall panels, 17 mm thick, 6.5 in × 9.5 ft, in 16 wood, marble and solid finishes. Size: 6.5 in × 9.5 ft, 17 mm thick.
 - [Partition Panels](https://skandhainteriors.vercel.app/products/partition-panels/partition-panels/): Interlocking partition panels, 26 mm thick, 1.3 × 9.5 ft, in teak wood, pine, grey oak, white and walnut. Size: 1.3 × 9.5 ft, 26 mm thick.
 - [Artificial Plants](https://skandhainteriors.vercel.app/products/artificial-plants/artificial-plants/): Artificial plants and trees in 136 designs: potted plants, tall trees and large flowering and bonsai trees. Size: Heights as listed per design.
+- [HPL Panels](https://skandhainteriors.vercel.app/products/hpl-panels/hpl-panels/): Exterior grade HPL compact laminate panels, 1220 × 2440 mm, in 33 wood, stone, marble and solid colours. Size: 1220 × 2440 mm, 6 mm and 10 mm thick.
 
 ## Business details
 

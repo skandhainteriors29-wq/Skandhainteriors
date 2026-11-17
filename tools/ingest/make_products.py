@@ -226,6 +226,13 @@ fam('artificial-plants', 'Artificial Plants', 'plants', 'Artificial plants and t
     [['Designs', '136'], ['Heights', 'From 1.5 ft to 12 ft, listed per design']], ['No watering or sunlight needed', 'Potted plants, tall trees and bonsai trees', 'Height listed for every design', 'Custom sizes on request'],
     from_new('artificial-plants', 'field'))
 
+fam('hpl-panels', 'HPL Panels', 'hpl', 'Exterior grade compact laminate (HPL)', '1220 × 2440 mm, 6 mm and 10 mm thick',
+    'Exterior grade HPL compact laminate panels, 1220 × 2440 mm, in 33 wood, stone, marble and solid colours.',
+    'High-pressure compact laminate panels for exterior cladding of homes, shops, offices, malls, hotels and hospitals. UV protected so colours do not fade in direct sunlight, and resistant to weather, moisture, impact, graffiti and termites. Fixed with rivets on an aluminium frame or with panel adhesive.',
+    [['Size', '1220 × 2440 mm'], ['Thickness', '6 mm and 10 mm'], ['Grade', 'Exterior grade compact laminate'], ['Designs', '33']],
+    ['UV resistant', 'Weather and moisture resistant', 'Impact and abrasion resistant', 'Graffiti resistant', 'Termite resistant', 'Riveted or adhesive fixing'],
+    from_new('hpl-panels'))
+
 # product-type category and where each product is used (wording from the client's PDFs)
 CATMAP = {'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall', 'wpc-panel-24mm': 'wall', 'wpc-panel-15mm': 'wall', 'wpc-rws-series': 'wall',
           'charcoal-panels': 'louvers', 'coloured-charcoal-panels': 'louvers', 'pu-panels': 'pu', '3d-pvc-panels': '3d', 'pvc-7d-fluted-panels': '7d',
@@ -233,7 +240,7 @@ CATMAP = {'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall', 'w
           'uv-marble-sheet': 'marble', 'uv-marble-sheet-gold-foil': 'marble', 'uv-marble-sheet-metal-colour': 'marble', 'glass-mosaic-tiles': 'mosaic',
           '3d-ceiling-pvc-panels': 'ceiling', 'pvc-baffle-ceiling-panels': 'ceiling', 'soffit-panels': 'ceiling', 'artificial-plants': 'plants',
           'partition-panels': 'partition', 'upvc-profile': 'upvc', 'wall-mounting': 'mouldings', 'wall-decor': 'wallpaper', 'carpet-collection': 'carpet',
-          'exterior-panels': 'cladding', 'wpc-exterior-panels': 'wpcext', 'wpc-hollow-tube': 'wpcext', 'artificial-grass': 'grass', 'vertical-garden': 'vgarden'}
+          'hpl-panels': 'hpl', 'exterior-panels': 'cladding', 'wpc-exterior-panels': 'wpcext', 'wpc-hollow-tube': 'wpcext', 'artificial-grass': 'grass', 'vertical-garden': 'vgarden'}
 _W = ['Living room', 'TV wall', 'Bedroom', 'Office', 'Reception']
 APPS = {'wall': _W, 'louvers': _W, 'pu': ['Feature wall', 'Living room', 'Lobby', 'Office'], '3d': ['Feature wall', 'Living room', 'Lobby', 'Office'], '7d': ['Living room', 'Pooja room', 'Lobby', 'Office'],
         'metallic': ['Columns', 'Lift lobby', 'Office', 'Feature wall'], 'pastel': ['Feature wall', 'Living room', 'Bedroom'],
@@ -241,7 +248,7 @@ APPS = {'wall': _W, 'louvers': _W, 'pu': ['Feature wall', 'Living room', 'Lobby'
         'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'], 'plants': ['Living room', 'Office', 'Hotel', 'Showroom', 'Lobby'], 'partition': ['Office cabins', 'Meeting rooms', 'Cafes', 'Room dividers'],
         'upvc': ['Kitchen', 'Wardrobe', 'TV unit', 'Wall cladding'], 'mouldings': ['Panelled walls', 'Bedroom', 'Living room', 'Doors'], 'wallpaper': ['Feature wall', 'Bedroom', 'Living room'],
         'carpet': ['Office', 'Conference room', 'Hotel', 'Home'], 'cladding': ['Facade', 'Elevation', 'Soffit'], 'wpcext': ['Facade', 'Elevation', 'Pergola', 'Partition'],
-        'grass': ['Lawn', 'Terrace', 'Balcony', 'Play area'], 'vgarden': ['Green wall', 'Terrace', 'Balcony', 'Office']}
+        'grass': ['Lawn', 'Terrace', 'Balcony', 'Play area'], 'hpl': ['Facade', 'Shop front', 'Elevation', 'Commercial buildings'], 'vgarden': ['Green wall', 'Terrace', 'Balcony', 'Office']}
 APPS_ONE = {'pvc-baffle-ceiling-panels': ['Ceiling', 'Office', 'Lobby', 'Hall'], 'soffit-panels': ['Ceiling', 'Porch', 'Balcony', 'Office'],
             'wpc-hollow-tube': ['Partition', 'Pergola', 'Jaali screen', 'Ceiling baffle']}
 for f in F:
