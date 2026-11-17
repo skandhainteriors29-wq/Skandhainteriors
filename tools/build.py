@@ -313,12 +313,14 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
 
 # ---------------------------------------------------------------- shared components
 def wa_msg_for(p): return 'Hi Skandha Interiors, I would like to enquire about: %s (%s, %s).' % (p['name'], p['code'], p['size'])
+HERO_IMGS = {'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg'}
+def card_cover(p): return next((i for i in p['images'] if i not in HERO_IMGS), p['images'][0])   # product cards never reuse the home-page banner photos
 def pcard(p):
     a = '%s — %s' % (p['name'], p['size'])
     return ('<article class="pcard"><a class="pimg" href="%s" aria-label="View %s">%s</a><div class="pbody"><span class="pcat"><a href="%s">%s</a> · %s</span>'
         '<h3><a href="%s">%s</a></h3><p>%s</p><div class="pactions"><a class="link-more" href="%s">View details</a>'
         '<a class="icon-btn wa" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Enquire about %s on WhatsApp" title="Enquire on WhatsApp">%s</a></div></div></article>') % (
-        p['path'], esc(p['name']), imgtag(p['images'][0], a, variant='card'), p['catpath'], esc(p['cat']['name']), esc(p['code']), p['path'], esc(p['name']), esc(p['summary']), p['path'],
+        p['path'], esc(p['name']), imgtag(card_cover(p), a, variant='card'), p['catpath'], esc(p['cat']['name']), esc(p['code']), p['path'], esc(p['name']), esc(p['summary']), p['path'],
         esc(wa_url(wa_msg_for(p))), esc(p['name']), SVG_WA)
 def formblock():
     return ('<form id="lead-form" novalidate autocomplete="on"><div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
@@ -400,9 +402,9 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 %s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/products/wall-mounting-room-2.jpg', 'Red panelled accent wall made with wall mouldings', 'm1', lazy=False, variant='card'),
-    imgtag('assets/images/products/3d-ceiling-pvc-panels-room-3.jpg', 'Bedroom ceiling finished with copper 3D ceiling tiles', 'm2', lazy=False, variant='card'),
-    imgtag('assets/images/products/vertical-garden-room-2.jpg', 'Outdoor green wall made with artificial vertical garden mats', 'm3', lazy=False, variant='card'),
+    imgtag('assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
     ''.join(pcard(p) for p in HOME_INT), ''.join(pcard(p) for p in HOME_EXT), B2B,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
