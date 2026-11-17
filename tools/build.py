@@ -314,7 +314,7 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
 
 # ---------------------------------------------------------------- shared components
 def wa_msg_for(p): return 'Hi Skandha Interiors, I would like to enquire about: %s (%s, %s).' % (p['name'], p['code'], p['size'])
-HERO_IMGS = {'assets/images/gallery/hero-maroon-panelled-living.jpg', 'assets/images/gallery/hero-green-wall-reception.jpg', 'assets/images/gallery/hero-wood-baffle-ceiling.jpg'}
+HERO_IMGS = {'assets/images/gallery/wpc-exterior-house.jpg', 'assets/images/gallery/hero-maroon-panelled-living.jpg', 'assets/images/gallery/hero-green-wall-reception.jpg'}
 def card_cover(p): return next((i for i in p['images'] if i not in HERO_IMGS), p['images'][0])   # product cards never reuse the home-page banner photos
 def pcard(p):
     a = '%s — %s' % (p['name'], p['size'])
@@ -403,9 +403,9 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 %s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/gallery/hero-maroon-panelled-living.jpg', 'Living room with a maroon panelled wall made with wall mouldings', 'm1', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/hero-green-wall-reception.jpg', 'Reception with a vertical garden green wall and wooden louvers', 'm2', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/hero-wood-baffle-ceiling.jpg', 'Living room with a wooden baffle ceiling and wall panels', 'm3', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'Modern house exterior finished with wood-look WPC cladding', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-maroon-panelled-living.jpg', 'Living room with a maroon panelled wall made with wall mouldings', 'm2', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-green-wall-reception.jpg', 'Reception with a vertical garden green wall and wooden louvers', 'm3', lazy=False, variant='card'),
     ''.join(pcard(p) for p in HOME_INT), ''.join(pcard(p) for p in HOME_EXT), B2B,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
