@@ -10,9 +10,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NEW = json.load(open(os.path.join(ROOT, 'tools', 'data', 'new_catalog.json'), encoding='utf-8'))
 OLD = {p['id']: p for p in json.load(open(os.path.join(ROOT, 'tools', 'data', 'products_v1.json'), encoding='utf-8'))['products']}
 
+NOTES = {}   # design-level details shown under a design name (e.g. plant height and pot), keyed by family id
 def from_new(fid, group=None):
     f = NEW[fid]; ds = f['designs']
-    return ([d['name'] for d in ds], [d['image'] for d in ds], [group(d['name']) if group else '' for d in ds], [g['image'] for g in f.get('gallery', [])])
+    if any(d.get('note') for d in ds): NOTES[fid] = [d.get('note', '') for d in ds]
+    gr = [(d.get('group', '') if group == 'field' else group(d['name'])) if group else '' for d in ds]
+    return ([d['name'] for d in ds], [d['image'] for d in ds], gr, [g['image'] for g in f.get('gallery', [])])
 
 def from_old(ids_groups):
     names, imgs, groups, gal = [], [], [], []
@@ -200,29 +203,55 @@ fam('wall-mounting', 'Wall Mounting', 'decor', 'High-grade charcoal moulding, pa
     ['100% paintable', 'Even and Classic profiles', 'For walls, doors and cabinets'],
     from_new('wall-mounting'))
 
+# ---------------- New catalogues (November)
+fam('wpc-panel-24mm', 'WPC Panel – 24mm', 'wall', 'WPC (wood plastic composite)', '6 in × 9.5 ft, 24 mm thick',
+    'Fluted WPC wall panels, 24 mm thick, 6 in × 9.5 ft, in 16 wood, marble, solid and gold finishes.',
+    'A thick, solid fluted WPC wall panel with a deep texture, for feature walls, TV walls, bedrooms and reception areas. Standard size 6 in × 9.5 ft, 24 mm thick.',
+    [['Size', '6 in × 9.5 ft'], ['Thickness', '24 mm'], ['Designs', '16']], ['100% termite resistant', '100% water proof', 'Fire retardant', 'Sound proof', 'High strength', 'Light weight', 'Long lifespan', 'Recyclable'], from_new('wpc-panel-24mm'))
+fam('wpc-panel-15mm', 'WPC Panel – 15mm', 'wall', 'WPC (wood plastic composite)', '8 in × 9.5 ft, 15 mm thick',
+    'Fluted WPC wall panels, 15 mm thick, 8 in × 9.5 ft, in 4 wood and solid finishes.',
+    'A wider, slimmer fluted WPC wall panel for feature walls and wall cladding. Standard size 8 in × 9.5 ft, 15 mm thick.',
+    [['Size', '8 in × 9.5 ft'], ['Thickness', '15 mm'], ['Designs', '4']], ['100% termite resistant', '100% water proof', 'Fire retardant', 'Sound proof', 'High strength', 'Light weight', 'Long lifespan', 'Recyclable'], from_new('wpc-panel-15mm'))
+fam('wpc-rws-series', 'WPC RWS Series', 'wall', 'WPC (wood plastic composite)', '6.5 in × 9.5 ft, 17 mm thick',
+    'Fine-fluted WPC wall panels, 17 mm thick, 6.5 in × 9.5 ft, in 16 wood, marble and solid finishes.',
+    'A fine, closely fluted WPC wall panel for living rooms, TV walls, staircases and lobbies. Standard size 6.5 in × 9.5 ft, 17 mm thick.',
+    [['Size', '6.5 in × 9.5 ft'], ['Thickness', '17 mm'], ['Designs', '16']], ['100% termite resistant', '100% water proof', 'Fire retardant', 'Sound proof', 'High strength', 'Light weight', 'Long lifespan', 'Recyclable'], from_new('wpc-rws-series'))
+fam('partition-panels', 'Partition Panels', 'partition', 'Interlocking partition panel', '1.3 × 9.5 ft, 26 mm thick',
+    'Interlocking partition panels, 26 mm thick, 1.3 × 9.5 ft, in teak wood, pine, grey oak, white and walnut.',
+    'Partition panels with an interlocking system for seamless joints and easy installation, used to create cabins, meeting rooms and room dividers in offices, cafes and homes. Standard size 1.3 × 9.5 ft, 26 mm thick.',
+    [['Size', '1.3 × 9.5 ft'], ['Thickness', '26 mm'], ['Colours', '5']], ['Interlocking system', 'Seamless joints', 'Easy installation', 'Strong and light'], from_new('partition-panels'))
+fam('artificial-plants', 'Artificial Plants', 'plants', 'Artificial plants and trees', 'Heights as listed per design',
+    'Artificial plants and trees in 136 designs: potted plants, tall trees and large flowering and bonsai trees.',
+    'Lifelike artificial plants and trees for homes, offices, hotels, showrooms and lobbies, with no watering or sunlight needed. Each design shows its catalogue code, height and whether a pot is included. Custom sizes on request.',
+    [['Designs', '136'], ['Heights', 'From 1.5 ft to 12 ft, listed per design']], ['No watering or sunlight needed', 'Potted plants, tall trees and bonsai trees', 'Height listed for every design', 'Custom sizes on request'],
+    from_new('artificial-plants', 'field'))
+
 # product-type category and where each product is used (wording from the client's PDFs)
-CATMAP = {'charcoal-panels': 'wall', 'coloured-charcoal-panels': 'wall', 'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall',
-          'pvc-7d-fluted-panels': 'wall', 'pvc-heavy-metallic-panels': 'wall', 'wpc-pastel-panels': 'wall',
-          'pu-panels': 'stone3d', '3d-pvc-panels': 'stone3d',
-          'uv-marble-sheet': 'sheets', 'uv-marble-sheet-gold-foil': 'sheets', 'uv-marble-sheet-metal-colour': 'sheets', 'glass-mosaic-tiles': 'sheets',
-          '3d-ceiling-pvc-panels': 'ceiling', 'pvc-baffle-ceiling-panels': 'ceiling', 'soffit-panels': 'ceiling',
-          'wall-mounting': 'mouldings', 'wall-decor': 'mouldings', 'upvc-profile': 'upvc', 'carpet-collection': 'carpet',
-          'exterior-panels': 'exterior', 'wpc-exterior-panels': 'exterior', 'wpc-hollow-tube': 'exterior',
-          'artificial-grass': 'garden', 'vertical-garden': 'garden'}
-APPS = {'wall': ['Living room', 'TV wall', 'Bedroom', 'Office', 'Reception'], 'stone3d': ['Feature wall', 'Living room', 'Lobby', 'Office'],
-        'sheets': ['Feature wall', 'Columns', 'Living room', 'Bedroom', 'Shop interiors'], 'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'],
-        'mouldings': ['Panelled walls', 'Bedroom', 'Living room', 'Doors'], 'upvc': ['Kitchen', 'Wardrobe', 'TV unit', 'Wall cladding'],
-        'carpet': ['Office', 'Conference room', 'Hotel', 'Home'], 'exterior': ['Facade', 'Elevation', 'Pergola', 'Partition'],
-        'garden': ['Garden', 'Terrace', 'Balcony', 'Feature wall']}
+CATMAP = {'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall', 'wpc-panel-24mm': 'wall', 'wpc-panel-15mm': 'wall', 'wpc-rws-series': 'wall',
+          'charcoal-panels': 'louvers', 'coloured-charcoal-panels': 'louvers', 'pu-panels': 'pu', '3d-pvc-panels': '3d', 'pvc-7d-fluted-panels': '7d',
+          'pvc-heavy-metallic-panels': 'metallic', 'wpc-pastel-panels': 'pastel',
+          'uv-marble-sheet': 'marble', 'uv-marble-sheet-gold-foil': 'marble', 'uv-marble-sheet-metal-colour': 'marble', 'glass-mosaic-tiles': 'mosaic',
+          '3d-ceiling-pvc-panels': 'ceiling', 'pvc-baffle-ceiling-panels': 'ceiling', 'soffit-panels': 'ceiling', 'artificial-plants': 'plants',
+          'partition-panels': 'partition', 'upvc-profile': 'upvc', 'wall-mounting': 'mouldings', 'wall-decor': 'wallpaper', 'carpet-collection': 'carpet',
+          'exterior-panels': 'cladding', 'wpc-exterior-panels': 'wpcext', 'wpc-hollow-tube': 'wpcext', 'artificial-grass': 'grass', 'vertical-garden': 'vgarden'}
+_W = ['Living room', 'TV wall', 'Bedroom', 'Office', 'Reception']
+APPS = {'wall': _W, 'louvers': _W, 'pu': ['Feature wall', 'Living room', 'Lobby', 'Office'], '3d': ['Feature wall', 'Living room', 'Lobby', 'Office'], '7d': ['Living room', 'Pooja room', 'Lobby', 'Office'],
+        'metallic': ['Columns', 'Lift lobby', 'Office', 'Feature wall'], 'pastel': ['Feature wall', 'Living room', 'Bedroom'],
+        'marble': ['Feature wall', 'Columns', 'Living room', 'Bedroom', 'Shop interiors'], 'mosaic': ['Feature wall', 'Bar', 'Dressing area', 'Shop interiors'],
+        'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'], 'plants': ['Living room', 'Office', 'Hotel', 'Showroom', 'Lobby'], 'partition': ['Office cabins', 'Meeting rooms', 'Cafes', 'Room dividers'],
+        'upvc': ['Kitchen', 'Wardrobe', 'TV unit', 'Wall cladding'], 'mouldings': ['Panelled walls', 'Bedroom', 'Living room', 'Doors'], 'wallpaper': ['Feature wall', 'Bedroom', 'Living room'],
+        'carpet': ['Office', 'Conference room', 'Hotel', 'Home'], 'cladding': ['Facade', 'Elevation', 'Soffit'], 'wpcext': ['Facade', 'Elevation', 'Pergola', 'Partition'],
+        'grass': ['Lawn', 'Terrace', 'Balcony', 'Play area'], 'vgarden': ['Green wall', 'Terrace', 'Balcony', 'Office']}
 APPS_ONE = {'pvc-baffle-ceiling-panels': ['Ceiling', 'Office', 'Lobby', 'Hall'], 'soffit-panels': ['Ceiling', 'Porch', 'Balcony', 'Office'],
-            'wpc-hollow-tube': ['Partition', 'Pergola', 'Jaali screen', 'Ceiling baffle'], 'vertical-garden': ['Green wall', 'Terrace', 'Balcony', 'Office'],
-            'artificial-grass': ['Lawn', 'Terrace', 'Balcony', 'Play area']}
+            'wpc-hollow-tube': ['Partition', 'Pergola', 'Jaali screen', 'Ceiling baffle']}
 for f in F:
     f['category'] = CATMAP[f['id']]; f['applications'] = APPS_ONE.get(f['id']) or APPS[f['category']]
-SEGMENT = {'wall': 'Interior', 'stone3d': 'Interior', 'sheets': 'Interior', 'ceiling': 'Interior', 'mouldings': 'Interior', 'upvc': 'Interior', 'carpet': 'Interior',
-           'exterior': 'Exterior', 'garden': 'Exterior'}
-SUBCAT = {'wall': 'Wall Panels & Louvers', 'stone3d': 'PU & 3D Panels', 'sheets': 'Marble Sheets & Mosaic', 'ceiling': 'Ceiling Panels', 'mouldings': 'Mouldings & Wallpaper',
-          'upvc': 'UPVC Profiles', 'carpet': 'Carpets', 'exterior': 'Exterior Cladding & WPC', 'garden': 'Grass & Vertical Garden'}
+SEGMENT = {k: 'Interior' for k in ('wall', 'louvers', 'pu', '3d', '7d', 'metallic', 'pastel', 'marble', 'mosaic', 'ceiling', 'plants', 'partition', 'upvc', 'mouldings', 'wallpaper', 'carpet')}
+SEGMENT.update({k: 'Exterior' for k in ('hpl', 'cladding', 'wpcext', 'grass', 'vgarden')})
+SUBCAT = {'wall': 'Wall Panels', 'louvers': 'Louvers', 'pu': 'PU Panels', '3d': '3D Panels', '7d': '7D Panels', 'metallic': 'Metallic Panels', 'pastel': 'Pastel Panels',
+          'marble': 'Marble Sheets', 'mosaic': 'Mosaic', 'ceiling': 'Ceiling Panels', 'plants': 'Artificial Plants', 'partition': 'Partition Panels', 'upvc': 'UPVC Profiles',
+          'mouldings': 'Mouldings', 'wallpaper': 'Wallpaper', 'carpet': 'Carpets', 'hpl': 'HPL Panels', 'cladding': 'Exterior Cladding', 'wpcext': 'WPC Exterior',
+          'grass': 'Artificial Grass', 'vgarden': 'Vertical Garden'}
 def related_ids(f, all_, n=4):
     """Same subcategory first, then the same application (Interior / Exterior). Never crosses applications; returns fewer rather than unrelated."""
     same = [g['id'] for g in all_ if g['id'] != f['id'] and g['category'] == f['category']]
@@ -238,6 +267,7 @@ for f in F:
     assert len(names) == len(imgs) == len(groups), f['id']
     for i in imgs + gal: assert os.path.exists(os.path.join(ROOT, i)), i
     f.update(colours=names, colourImages=imgs, groups=groups, slideImages=gal + imgs)
+    if f['id'] in NOTES: f['notes'] = NOTES[f['id']]
     out.append(f)
 json.dump({'products': out}, open(os.path.join(ROOT, 'tools', 'data', 'products.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(out), 'families,', sum(len(f['colours']) for f in out), 'designs')

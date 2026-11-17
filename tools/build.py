@@ -29,53 +29,37 @@ def W(rel, content):
 # ---------------------------------------------------------------- categories & slugs
 SEGS = {'interior': dict(name='Interior Products', short='Interior', path='/products/interior/'), 'exterior': dict(name='Exterior Products', short='Exterior', path='/products/exterior/')}
 P_ = 'assets/images/products/'
-CATS = [
- dict(key='wall', seg='interior', slug='wall-panels', name='Wall Panels & Louvers', short='Charcoal, fluted, 7D, metallic and pastel panels',
-      title='Wall Panels and Louvers in Salem', h1='Wall panels and louvers',
-      desc='Charcoal panels and louvers, PVC fluted and gold line panels, 7D artwork panels, heavy metallic and WPC pastel panels in Salem. Delivered across India.',
-      intro='Feature-wall panels and louvers for living rooms, TV walls, bedrooms and offices. Open a product to see every design.',
-      hero='assets/images/gallery/pastel-room.jpg', alt='Living room with pastel fluted wall panels'),
- dict(key='stone3d', seg='interior', slug='pu-and-3d-panels', name='PU & 3D Panels', short='Stone-effect PU and 3D PVC panels',
-      title='PU Stone Panels and 3D Wall Panels in Salem', h1='PU stone panels and 3D wall panels',
-      desc='Lightweight PU stone-effect panels and sculpted 3D PVC wall panels, with mirror and acrylic inlay options, in Salem. Delivered across India.',
-      intro='Sculpted, stone-look and 3D panels that turn a plain wall into a feature. Open a product to see every design and colour.',
-      hero=P_+'pu-panels-feather-dark-grey.jpg', alt='Living room wall finished with dark grey PU feather panels'),
- dict(key='sheets', seg='interior', slug='marble-and-mosaic-sheets', name='Marble Sheets & Mosaic', short='UV marble sheets and mirror tiles',
-      title='UV Marble Sheets and Mosaic Tiles in Salem', h1='UV marble sheets and glass mosaic tiles',
-      desc='Self-adhesive UV marble sheets, gold foil and metal colour sheets, and mirror and acrylic mosaic tiles in Salem. Delivered across India.',
-      intro='Self-adhesive sheets and tiles that give walls and columns a marble, metal or mirror finish without heavy stone or tiling work.',
-      hero=P_+'uv-marble-sheet-gold-foil-silver-silk-wave.jpg', alt='Dining room wall finished with a silver and gold UV marble sheet'),
- dict(key='ceiling', seg='interior', slug='ceiling-panels', name='Ceiling Panels', short='3D ceiling tiles, baffles and soffits',
-      title='Ceiling Panels and 3D Tiles in Salem', h1='Ceiling panels',
-      desc='3D PVC ceiling tiles, PVC baffle ceiling panels and wood-finish soffit panels for homes, offices and shops in Salem. Delivered across India.',
-      intro='Turn a plain ceiling into a feature with embossed 3D ceiling tiles, linear PVC baffles or warm wood-finish soffit panels.',
-      hero=P_+'3d-ceiling-pvc-panels-room-1.jpg', alt='Dining room ceiling finished with dark and gold 3D ceiling tiles'),
- dict(key='mouldings', seg='interior', slug='mouldings-and-wallpaper', name='Mouldings & Wallpaper', short='Wall mouldings and designer wallpaper',
-      title='Wall Mouldings and Wallpaper in Salem', h1='Wall mouldings and wallpaper',
-      desc='Even and Classic wall mouldings for panelled walls, and designer silk wallpaper for feature walls, in Salem. Delivered across India.',
-      intro='Finishing touches for walls: paintable mouldings for panelled and accent walls, and designer wallpaper with gold highlights.',
-      hero=P_+'wall-mounting-room-2.jpg', alt='Red panelled accent wall made with wall mouldings'),
- dict(key='upvc', seg='interior', slug='upvc-profiles', name='UPVC Profiles', short='Furniture boards for kitchens and wardrobes',
-      title='UPVC Furniture Profiles in Salem', h1='UPVC furniture profiles',
-      desc='UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes for kitchens, wardrobes and TV units in Salem.',
-      intro='Water-proof, termite-proof UPVC boards for kitchens, wardrobes, TV units and wall cladding.',
-      hero=P_+'upvc-profile-golden-walnut-grain.jpg', alt='Golden walnut grain UPVC profile board'),
- dict(key='carpet', seg='interior', slug='carpets', name='Carpets', short='Wall-to-wall loop pile carpets',
-      title='Wall-to-Wall Carpets in Salem', h1='Wall-to-wall carpets',
-      desc='Wall-to-wall loop pile carpets in Coastal, Titan, Fort, Remix and Marigold patterns for offices, hotels and homes in Salem.',
-      intro='Solution-dyed polypropylene carpets in five patterns and 25 colours.',
-      hero=P_+'carpet-collection-fort-blue.jpg', alt='Blue patterned loop pile carpet'),
- dict(key='exterior', seg='exterior', slug='exterior-panels', name='Exterior Cladding & WPC', short='Cladding, WPC panels and tubes',
-      title='Exterior Cladding and WPC in Salem', h1='Exterior cladding and WPC',
-      desc='Exterior cladding panels, WPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas in Salem. Delivered across India.',
-      intro='Weather-ready panels for facades, elevations, pergolas and partitions.',
-      hero='assets/images/gallery/wpc-exterior-house.jpg', alt='House exterior finished with WPC louvre panels'),
- dict(key='garden', seg='exterior', slug='grass-and-garden', name='Grass & Vertical Garden', short='Artificial grass and green walls',
-      title='Artificial Grass and Vertical Garden in Salem', h1='Artificial grass and vertical garden',
-      desc='Artificial grass turf in four pile heights and artificial vertical garden mats for lawns, terraces and balconies in Salem.',
-      intro='Green spaces with no watering or mowing: artificial grass and artificial vertical garden mats.',
-      hero=P_+'artificial-grass-room-1.jpg', alt='Garden lawn finished with artificial grass'),
+# One flat level of product-type categories directly under Interior / Exterior (no combined or nested categories).
+# (key, segment, slug, name, short line, intro, hero image, hero alt)
+_CAT_ROWS = [
+ ('wall', 'interior', 'wall-panels', 'Wall Panels', 'PVC fluted and WPC wall panels', 'Fluted PVC and WPC wall panels for living rooms, TV walls, bedrooms and offices.', P_ + 'pvc-fluted-panels-gold-line-walnut.jpg', 'Walnut fluted wall panel with gold lines'),
+ ('louvers', 'interior', 'louvers', 'Louvers', 'Charcoal panels and coloured louvers', 'Charcoal panels and louvers in over 140 wood, stone, marble, metallic and solid colours.', 'assets/images/products/groove-panel-9ft-1.jpg', 'Living room wall finished with charcoal groove panels'),
+ ('pu', 'interior', 'pu-panels', 'PU Panels', 'Lightweight stone-effect panels', 'Lightweight PU stone-effect panels in 12 designs, including mirror-inlay styles.', P_ + 'pu-panels-feather-dark-grey.jpg', 'Living room wall finished with dark grey PU feather panels'),
+ ('3d', 'interior', '3d-panels', '3D Panels', 'Sculpted 3D PVC wall panels', 'Sculpted 3D PVC wall panels, with or without acrylic inlay, including golden and platina tiles.', P_ + '3d-pvc-panels-dome.jpg', 'White and gold dome 3D wall panels'),
+ ('7d', 'interior', '7d-panels', '7D Panels', 'Fluted artwork panels', 'Full-wall artwork printed on fluted louvers: spiritual, nature and abstract designs.', P_ + 'pvc-7d-fluted-panels-golden-buddha-meditation.jpg', 'Golden Buddha artwork on a 7D fluted panel'),
+ ('metallic', 'interior', 'metallic-panels', 'Metallic Panels', 'Brushed metallic PVC panels', 'Heavy PVC panels with a brushed metallic finish for columns, lobbies and offices.', P_ + 'pvc-heavy-metallic-panels-room-1.jpg', 'Office corridor with metallic panel columns'),
+ ('pastel', 'interior', 'pastel-panels', 'Pastel Panels', 'Soft pastel fluted WPC panels', 'Pastel fluted WPC panels in five soft colours for feature walls.', 'assets/images/gallery/pastel-room.jpg', 'Living room with pastel fluted wall panels'),
+ ('marble', 'interior', 'marble-sheets', 'Marble Sheets', 'UV marble, gold foil and metal sheets', 'Self-adhesive UV marble sheets, gold foil sheets and metal colour sheets for walls and columns.', P_ + 'uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet'),
+ ('mosaic', 'interior', 'mosaic', 'Mosaic', 'Mirror and acrylic mosaic tiles', 'Self-adhesive mirror and acrylic mosaic tiles in silver, gold, rose gold and copper.', P_ + 'glass-mosaic-tiles-gold-diamond-mirror.jpg', 'Living room with gold diamond mirror tiles'),
+ ('ceiling', 'interior', 'ceiling-panels', 'Ceiling Panels', '3D ceiling tiles, baffles and soffits', 'Embossed 3D ceiling tiles, linear PVC baffles and wood-finish soffit panels.', P_ + '3d-ceiling-pvc-panels-room-1.jpg', 'Dining room ceiling finished with dark and gold 3D ceiling tiles'),
+ ('plants', 'interior', 'artificial-plants', 'Artificial Plants', 'Plants, tall trees and bonsai', 'Lifelike artificial plants and trees for homes, offices, hotels and showrooms, with the height of every design listed.', P_ + 'artificial-plants-agrt-1005.jpg', 'Artificial plant in a black pot'),
+ ('partition', 'interior', 'partition-panels', 'Partition Panels', 'Interlocking partition panels', 'Interlocking partition panels for office cabins, meeting rooms and room dividers.', P_ + 'partition-panels-room-2.jpg', 'Office cabin built with wood-finish partition panels'),
+ ('upvc', 'interior', 'upvc-profiles', 'UPVC Profiles', 'Furniture boards for kitchens and wardrobes', 'Water-proof, termite-proof UPVC boards for kitchens, wardrobes, TV units and wall cladding.', P_ + 'upvc-profile-golden-walnut-grain.jpg', 'Golden walnut grain UPVC profile board'),
+ ('mouldings', 'interior', 'mouldings', 'Mouldings', 'Even and Classic wall mouldings', 'Paintable wall mouldings for panelled walls, doors and cabinets.', P_ + 'wall-mounting-room-2.jpg', 'Red panelled accent wall made with wall mouldings'),
+ ('wallpaper', 'interior', 'wallpaper', 'Wallpaper', 'Designer silk wallpaper', 'Designer silk wallpaper with floral, leaf and abstract patterns and gold highlights.', 'assets/images/products/designer-wallpaper-1.jpg', 'Designer wallpaper on a feature wall'),
+ ('carpet', 'interior', 'carpets', 'Carpets', 'Wall-to-wall loop pile carpets', 'Solution-dyed wall-to-wall carpets in five patterns and 25 colours.', P_ + 'carpet-collection-fort-blue.jpg', 'Blue patterned loop pile carpet'),
+ ('cladding', 'exterior', 'exterior-panels', 'Exterior Cladding', 'Composite louvers, boards and trims', 'Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes.', 'assets/images/products/cladding-louvers-xl-1.jpg', 'House facade finished with timber-look exterior cladding'),
+ ('wpcext', 'exterior', 'wpc-exterior', 'WPC Exterior', 'WPC louvre panels and hollow tubes', 'WPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas.', 'assets/images/gallery/wpc-exterior-house.jpg', 'House exterior finished with WPC louvre panels'),
+ ('grass', 'exterior', 'artificial-grass', 'Artificial Grass', 'Turf in four pile heights', 'Artificial grass in 25, 35, 40 and 50 mm pile heights for lawns, terraces and balconies.', P_ + 'artificial-grass-room-1.jpg', 'Garden lawn finished with artificial grass'),
+ ('vgarden', 'exterior', 'vertical-garden', 'Vertical Garden', 'Green wall mats and trellis', 'Artificial vertical garden mats, half panels and trellis for green walls.', P_ + 'vertical-garden-room-1.jpg', 'Green wall made with artificial vertical garden mats'),
 ]
+CATS = []
+for _k, _s, _slug, _n, _short, _intro, _hero, _alt in _CAT_ROWS:
+    _t = 'Shop %s in Salem' % _n
+    _d = '%s in Salem: %s Delivered across India by Skandha Interiors.' % (_n, _intro[0].lower() + _intro[1:])
+    if len(_d) > 160: _d = '%s in Salem: %s' % (_n, _intro[0].lower() + _intro[1:])
+    if len(_d) > 160: _d = _d[:157].rsplit(' ', 1)[0] + '…'
+    CATS.append(dict(key=_k, seg=_s, slug=_slug, name=_n, short=_short, title=_t, h1=_n, desc=_d, intro=_intro, hero=_hero, alt=_alt))
 CAT = {c['key']: c for c in CATS}
 for p in PRODUCTS:
     c = CAT[p['category']]; p['cat'] = c
@@ -209,27 +193,48 @@ NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/
 EMAIL = CFG.get('email', '').strip()
 EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
 ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
+def _menu_data(seg):
+    return [(c, [p for p in PRODUCTS if p['category'] == c['key']]) for c in CATS if c['seg'] == seg and any(p['category'] == c['key'] for p in PRODUCTS)]
+def _dd(seg):   # desktop drop-down: every category of one side with its products
+    cols = ''.join('<div class="dd-col"><a class="dd-cat" href="/products/%s/">%s</a><ul>%s</ul></div>' % (c['slug'], esc(c['name']), ''.join(
+        '<li><a href="%s">%s</a></li>' % (p['path'], esc(p['name'])) for p in ps)) for c, ps in _menu_data(seg))
+    return '<div class="dd-panel" role="group" aria-label="%s">%s</div>' % (SEGS[seg]['name'], cols)
+def _mmenu():   # mobile / tablet: Products > INTERIOR / EXTERIOR > category (+/-) > products
+    out = '<details class="m-prod"><summary>Products</summary><div class="m-body">'
+    for seg in ('interior', 'exterior'):
+        out += '<p class="m-seg"><a href="%s">%s</a></p>' % (SEGS[seg]['path'], SEGS[seg]['name'].upper())
+        for c, ps in _menu_data(seg):
+            out += '<details class="m-cat"><summary>%s</summary><ul><li><a href="/products/%s/">All %s</a></li>%s</ul></details>' % (
+                esc(c['name']), c['slug'], esc(c['name'].lower()), ''.join('<li><a href="%s">%s</a></li>' % (p['path'], esc(p['name'])) for p in ps))
+    return out + '<p class="m-seg"><a href="/products/">ALL PRODUCTS</a></p></div></details>'
 def header(active):
-    items = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in NAV)
+    items = ''
+    for h, t in NAV:
+        cur = ' aria-current="page"' if active == h else ''
+        if h in ('/products/interior/', '/products/exterior/'):
+            items += '<div class="nav-dd"><a class="dd-top" href="%s"%s>%s</a>%s</div>' % (h, cur, t, _dd('interior' if 'interior' in h else 'exterior'))
+        elif h == '/':
+            items += '<a href="/"%s>%s</a>%s' % (cur, t, _mmenu())
+        else:
+            items += '<a class="%s" href="%s"%s>%s</a>' % ('nav-all' if h == '/products/' else 'nav-l', h, cur, t)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
         '<a href="/" class="brand" aria-label="%s — home"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>Interior &amp; Exterior Products</small></span></a>'
         '<nav id="main-nav" class="main-nav" aria-label="Main">%s<div class="nav-extra"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="nav-call" href="tel:%s">Call %s</a>%s</div></nav>'
         '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
         '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, CFG['phone1_tel'], CFG['phone1'], socials(), socials())
 def footer():
-    cl = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], esc(c['name'])) for c in CATS if c['seg'] == 'interior')
-    ce = ''.join('<li><a href="/products/%s/">%s</a></li>' % (c['slug'], esc(c['name'])) for c in CATS if c['seg'] == 'exterior')
+    order = [p for c in CATS for p in PRODUCTS if p['category'] == c['key']]
+    cl = ''.join('<li><a href="%s">%s</a></li>' % (p['path'], esc(p['name'])) for p in order)
     return ('<footer class="site-footer"><div class="container footer-grid">'
         '<div><a href="/" class="brand brand-dark" aria-label="%s"><img src="/assets/logo-120.png" alt="Skandha Interiors logo" width="52" height="52" loading="lazy"><span class="brand-text"><b>SKANDHA <i>INTERIORS</i></b><small>Interior &amp; Exterior Products</small></span></a>'
         '<p class="foot-note">Every interior and exterior product in one place. Delivered across India. Fitting available in and around Salem.</p></div>'
-        '<div><h2 class="foot-h">Interior</h2><ul class="foot-links">%s</ul></div>'
-        '<div><h2 class="foot-h">Exterior</h2><ul class="foot-links">%s<li><a href="/products/">All products</a></li></ul></div>'
+        '<div class="foot-products"><h2 class="foot-h">Products</h2><ul class="foot-links foot-cols">%s</ul></div>'
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
         '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
         '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu · Delivering across India</span></div></footer>'
         '<a class="ig-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">%s</a>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
-        NAME, cl, ce, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(CFG['social']['instagram']), SVG_IG, esc(WA_DEFAULT), SVG_WA)
+        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(CFG['social']['instagram']), SVG_IG, esc(WA_DEFAULT), SVG_WA)
 IGPOP = ''   # social icons open the profile directly; no pop-up
 def crumbs(trail):
     lis = []
@@ -347,8 +352,8 @@ def shopmap(h='Visit our shop in Salem'):
             '<div class="map-wrap"><iframe class="map-frame" src="%s" title="Map showing the Skandha Interiors shop in Dadagapatty, Salem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>'
             ) % (esc(h), esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), esc(MAP_DIR), CFG['phone1_tel'], esc(MAP_EMBED))
 # ---------------------------------------------------------------- HOME
-feat_ids = ['charcoal-panels', 'pvc-7d-fluted-panels', 'pu-panels', 'uv-marble-sheet-gold-foil', '3d-ceiling-pvc-panels', 'vertical-garden']
-feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]
+feat_ids = ['pvc-fluted-panels', 'pvc-7d-fluted-panels', 'upvc-profile', 'pvc-heavy-metallic-panels', 'wpc-pastel-panels', 'soffit-panels', 'wpc-panel-24mm', 'wpc-panel-15mm', 'wpc-rws-series']   # Top products, in the client's order
+feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]; assert len(feat) == len(feat_ids), 'top product missing'
 def _tiles(seg): return ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS if c['seg'] == seg)
 POP = [('pvc-7d-fluted-panels', 6), ('uv-marble-sheet-gold-foil', 0), ('pu-panels', 12), ('pvc-fluted-panels-gold-line', 0), ('3d-pvc-panels', 2), ('glass-mosaic-tiles', 1),
        ('3d-ceiling-pvc-panels', 1), ('uv-marble-sheet', 0), ('charcoal-panels', 60), ('vertical-garden', 38), ('wall-decor', 4), ('carpet-collection', 12)]
@@ -369,15 +374,15 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <a class="icon-btn wa lg" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a></div>
 <dl class="facts"><div><dt>All India</dt><dd>Delivery to every state</dd></div><div><dt>B2B + B2C</dt><dd>Retail and trade</dd></div><div><dt>Salem</dt><dd>Fitting available</dd></div></dl></div>
 <div class="hero-media">%s%s%s</div></div></section>
-<section class="tight"><div class="container"><div class="section-head"><h2>Interior products</h2><p class="lede">Walls, sheets, ceilings, mouldings, UPVC boards and carpets. <a class="link-more" href="/products/interior/">All interior products</a></p></div><div class="tiles">%s</div></div></section>
-<section class="tight soft"><div class="container"><div class="section-head"><h2>Exterior products</h2><p class="lede">Cladding, WPC, artificial grass and vertical garden. <a class="link-more" href="/products/exterior/">All exterior products</a></p></div><div class="tiles tiles-2">%s</div></div></section>
-<section><div class="container"><div class="section-head"><h2>Featured products</h2><p class="lede">A selection from the range. Open any product for photos, sizes and details.</p></div>
-<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
-<section class="soft"><div class="container"><div class="section-head"><h2>Popular designs</h2><p class="lede">A few favourites from over 800 designs. Tap one to open it.</p></div><div class="pops">%s</div></div></section>
-%s
-<section class="dark"><div class="container why-grid"><div><h2>Everything for your interiors and exteriors, under one roof</h2><p class="lede">Planning a home or a project usually means visiting many shops for walls, ceilings, floors and facades. Skandha Interiors brings all of it together in one catalogue, with one team to talk to, and ships it to wherever you are in India. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
+<section class="dark"><div class="container why-grid"><div><h2>About Skandha Interiors</h2><p class="kicker on-dark-k">Everything for your interiors and exteriors, under one roof</p><p class="lede">Planning a home or a project usually means visiting many shops for walls, ceilings, floors and facades. Skandha Interiors brings all of it together in one catalogue, with one team to talk to, and ships it to wherever you are in India. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
 <ul class="why-list"><li><h3>One place for everything</h3><p>Interior walls, ceilings, floors, gardens and exterior facades from a single supplier.</p></li><li><h3>Delivery across India</h3><p>Order from any state. We pack and dispatch to your site or shop.</p></li>
 <li><h3>Retail and trade</h3><p>Homeowners (B2C) and architects, designers, contractors and dealers (B2B), from one room to a full project.</p></li><li><h3>Fitting near Salem</h3><p>In and around Salem our team measures and fits the products for you.</p></li></ul></div></section>
+<section class="soft"><div class="container"><div class="section-head"><h2>Popular designs</h2><p class="lede">A few favourites from over 800 designs. Tap one to open it.</p></div><div class="pops">%s</div></div></section>
+<section><div class="container"><div class="section-head"><h2>Top products</h2><p class="lede">Our most requested products. Open any product to see every design, size and colour.</p></div>
+<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
+<section class="tight"><div class="container"><div class="section-head"><h2>Interior products</h2><p class="lede">Walls, sheets, ceilings, mouldings, UPVC boards and carpets. <a class="link-more" href="/products/interior/">All interior products</a></p></div><div class="tiles">%s</div></div></section>
+<section class="tight"><div class="container"><div class="section-head"><h2>Exterior products</h2><p class="lede">Cladding, WPC, artificial grass and vertical garden. <a class="link-more" href="/products/exterior/">All exterior products</a></p></div><div class="tiles tiles-2">%s</div></div></section>
+%s
 <section class="soft"><div class="container narrow"><div class="section-head"><h2>Interior products in Salem, delivered across India</h2></div>
 <p class="lede">Looking for interior products in Salem? Skandha Interiors on Trichy Main Road, Dadagapatty, is a one-stop shop for Salem interior products: wall panels, UV marble sheets, mosaic tiles, ceiling panels, exterior panels, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings. We supply homeowners, and also interior designers, architects and contractors in Salem who need dependable materials for their projects.</p>
 <ul class="inline-links">%s</ul>
@@ -391,7 +396,7 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
     imgtag('assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet', 'm1', lazy=False, variant='card'),
     imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
     imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
-    _tiles('interior'), _tiles('exterior'), ''.join(pcard(p) for p in feat), len(PRODUCTS), POPULAR, B2B, SALEM_LINKS,
+    POPULAR, ''.join(pcard(p) for p in feat), len(PRODUCTS), _tiles('interior'), _tiles('exterior'), B2B, SALEM_LINKS,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
      'Interior products and interior designer materials in Salem: wall panels, marble sheets, ceilings, exterior, carpets, grass. Delivered across India.',
@@ -460,7 +465,7 @@ def related(p, n=4):
 CALL_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 for p in PRODUCTS:
     c = p['cat']; sg = SEGS[p['seg']]; cl = p['colours']; ci = p['colourImages']; gr = p.get('groups') or [''] * len(cl); N = len(cl)
-    rooms = [i for i in p['gallery'] if i not in ci]
+    rooms = [i for i in p['gallery'] if i not in ci]; notes = p.get('notes') or []
     assert N == len(ci) and N > 0, p['id']
     w0, h0 = dims(ci[0]); first_alt = '%s — %s' % (p['name'], cl[0])
     groups = []
@@ -469,10 +474,11 @@ for p in PRODUCTS:
     base_msg = 'Hi Skandha Interiors, I would like to enquire about %s' % p['name']
     def dbtn(i, cls, size):
         wi, hi = dims(ci[i])
-        label = ('<span class="dname">%s</span>%s' % (esc(cl[i]), '<span class="dgrp">%s</span>' % esc(gr[i]) if gr[i] else '')) if cls == 'dcard' else ''
-        return ('<button type="button" class="%s" data-i="%d" data-g="%s" data-src="/%s" data-w="%d" data-h="%d" data-name="%s" data-alt="%s" aria-pressed="%s" aria-label="%s">'
+        nt = notes[i] if i < len(notes) else ''
+        label = ('<span class="dname">%s</span>%s%s' % (esc(cl[i]), '<span class="dnote">%s</span>' % esc(nt) if nt else '', '<span class="dgrp">%s</span>' % esc(gr[i]) if gr[i] and not nt else '')) if cls == 'dcard' else ''
+        return ('<button type="button" class="%s" data-i="%d" data-g="%s" data-src="/%s" data-w="%d" data-h="%d" data-name="%s" data-note="%s" data-alt="%s" aria-pressed="%s" aria-label="%s">'
                 '<img src="/%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">%s</button>') % (
-            cls, i, esc(gr[i]), ci[i], wi, hi, esc(cl[i]), esc('%s — %s' % (p['name'], cl[i])), 'true' if i == 0 else 'false', esc(cl[i]),
+            cls, i, esc(gr[i]), ci[i], wi, hi, esc(cl[i]), esc(nt), esc('%s — %s' % (p['name'], cl[i])), 'true' if i == 0 else 'false', esc(cl[i]),
             swatch_img(ci[i]), size, size, label)
     tabs = ''
     if len(groups) > 1:
@@ -488,13 +494,13 @@ for p in PRODUCTS:
     top = ('<section class="pp" data-pg data-wa="%s"><div class="container pp-grid">'
         '<div class="pp-head"><p class="pcat"><a href="%s">%s</a> › <a href="%s">%s</a></p><h1>%s</h1><p class="lede">%s</p></div>'
         '<div class="pp-gal"><div class="pg-main"><img id="pg-img" src="/%s" alt="%s" width="%d" height="%d" fetchpriority="high">%s</div>'
-        '<p class="pg-cap"><b id="pg-name">%s</b><span id="pg-count" class="muted">%s</span></p></div>'
+        '<p class="pg-cap"><span><b id="pg-name">%s</b> <span id="pg-note" class="muted">%s</span></span><span id="pg-count" class="muted">%s</span></p></div>'
         '<div class="pp-info">%s%s'
         '<div class="p-actions"><a id="pg-wa" class="btn btn-wa" href="%s" target="_blank" rel="noopener noreferrer">%s<span>Enquire on WhatsApp</span></a><a class="btn btn-outline" href="tel:%s">%s<span>Call %s</span></a></div>'
         '<ul class="service-note"><li><b>Fitting available</b> in and around Salem by our own team.</li><li><b>Delivery anywhere</b> in Tamil Nadu, other districts and all states of India.</li><li>Price on request, based on area and quantity.</li></ul>'
         '%s</div></div></section>') % (
         esc(base_msg), sg['path'], esc(sg['short']), p['catpath'], esc(c['name']), esc(p['name']), esc(p['summary']),
-        ci[0], esc(first_alt), w0, h0, nav, esc(cl[0]), ('Design 1 of %d' % N) if N > 1 else '',
+        ci[0], esc(first_alt), w0, h0, nav, esc(cl[0]), esc(notes[0] if notes else ''), ('Design 1 of %d' % N) if N > 1 else '',
         tabs, strip, esc(wa0), SVG_WA, CFG['phone1_tel'], CALL_SVG, CFG['phone1'],
         ('<a class="link-more" href="#designs">See all %d designs</a>' % N) if N > 1 else '')
     grid = ('<section id="designs" class="pp-designs"><div class="container"><div class="sec-title"><h2>All %d designs</h2><p class="muted small">Tap a design to see it large and enquire about it.</p></div>'
@@ -631,14 +637,21 @@ def _dest(oid):
 REDIRECTS = [('/products/%s/%s/' % (_V1CAT[o['category']], o['id']), _dest(o['id'])) for o in _V1]
 REDIRECTS += [('/products/pastel-panels/%s/' % i, _NEWP['wpc-pastel-panels']) for i in ('pastel-butterfly-blue', 'pastel-soft-white', 'pastel-mint-green', 'pastel-ivory', 'pastel-slate-grey')]
 # (old supplier-series URLs from the first version are no longer redirected: they carried a supplier code)
-_OLDCATS = {'seamless-pvc-panels': 'wall-panels', 'wpc-exterior-panels': 'exterior-panels', 'pastel-panels': 'wall-panels', 'mouldings': 'mouldings-and-wallpaper', 'ps-louvers': 'wall-panels',
-            'metal-groove-panels': 'wall-panels', 'exterior-cladding': 'exterior-panels', 'flooring-and-carpets': 'carpets', 'turf-and-garden-mats': 'grass-and-garden',
-            'wall-decor': 'mouldings-and-wallpaper', 'flooring-and-garden': 'grass-and-garden', 'decor-and-profiles': 'mouldings-and-wallpaper'}
+_OLDCATS = {'seamless-pvc-panels': 'wall-panels', 'wpc-exterior-panels': 'exterior-panels', 'pastel-panels': 'wall-panels', 'mouldings': 'mouldings', 'ps-louvers': 'wall-panels',
+            'metal-groove-panels': 'wall-panels', 'exterior-cladding': 'exterior-panels', 'flooring-and-carpets': 'carpets', 'turf-and-garden-mats': 'artificial-grass',
+            'wall-decor': 'mouldings', 'flooring-and-garden': 'artificial-grass', 'decor-and-profiles': 'mouldings'}
 _V2 = {'pu-panels': 'wall-panels', '3d-pvc-panels': 'wall-panels', 'carpet-collection': 'flooring-and-garden', 'artificial-grass': 'flooring-and-garden', 'vertical-garden': 'flooring-and-garden',
        'upvc-profile': 'decor-and-profiles', 'wall-decor': 'decor-and-profiles', 'wall-mounting': 'decor-and-profiles'}   # product URLs of the 6-collection version
 REDIRECTS += [('/products/%s/%s/' % (oc, pid), _NEWP[pid]) for pid, oc in _V2.items()]
 REDIRECTS += [('/products/%s/' % a, '/products/%s/' % b) for a, b in _OLDCATS.items()]
 REDIRECTS += [('/inspiration/', '/products/')]   # page removed at the client's request
+_V3 = json.load(open(os.path.join(TOOLS, 'data', 'products_v3.json'), encoding='utf-8'))['products']   # URLs of the interior/exterior redesign
+_V3SLUG = {'wall': 'wall-panels', 'stone3d': 'pu-and-3d-panels', 'sheets': 'marble-and-mosaic-sheets', 'ceiling': 'ceiling-panels', 'mouldings': 'mouldings-and-wallpaper',
+           'upvc': 'upvc-profiles', 'carpet': 'carpets', 'exterior': 'exterior-panels', 'garden': 'grass-and-garden'}
+REDIRECTS += [('/products/%s/%s/' % (_V3SLUG[o['category']], o['id']), _NEWP[o['id']]) for o in _V3 if o['id'] in _NEWP]
+REDIRECTS += [('/products/pu-and-3d-panels/', '/products/pu-panels/'), ('/products/marble-and-mosaic-sheets/', '/products/marble-sheets/'),
+              ('/products/mouldings-and-wallpaper/', '/products/mouldings/'), ('/products/grass-and-garden/', '/products/artificial-grass/')]
+_seen = set(); REDIRECTS = [r for r in REDIRECTS if not (r[0] in _seen or _seen.add(r[0]))]
 REDIRECTS = [r for r in REDIRECTS if r[0] != r[1] and r[0] not in set(_NEWP.values()) and not any(r[0] == '/products/%s/' % c['slug'] for c in CATS)]
 W('vercel.json', json.dumps({'trailingSlash': True, 'redirects': [{'source': s, 'destination': d, 'permanent': True} for s, d in REDIRECTS], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': k, 'value': v} for k, v in sec]},

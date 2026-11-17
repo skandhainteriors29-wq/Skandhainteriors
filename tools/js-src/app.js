@@ -54,7 +54,7 @@
       var b = src[i]; if (!b) return; cur = i;
       img.setAttribute('src', b.getAttribute('data-src')); img.setAttribute('alt', b.getAttribute('data-alt'));
       img.setAttribute('width', b.getAttribute('data-w')); img.setAttribute('height', b.getAttribute('data-h'));
-      var name = b.getAttribute('data-name'); if (nameEl) nameEl.textContent = name;
+      var name = b.getAttribute('data-name'); if (nameEl) nameEl.textContent = name; var noteEl = $('pg-note'); if (noteEl) noteEl.textContent = b.getAttribute('data-note') || '';
       var vis = visible(), pos = vis.indexOf(b);
       if (countEl && src.length > 1) countEl.textContent = 'Design ' + (pos + 1) + ' of ' + vis.length;
       cards.concat(thumbs).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-i') === String(i) ? 'true' : 'false'); });

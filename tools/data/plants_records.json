@@ -1,0 +1,954 @@
+[
+ {
+  "page": 3,
+  "code": "AGRT-1005-1984",
+  "height": "HEIGHT : 4 ft. (With Pot)",
+  "image": "/tmp/np/apc/03_AGRT-1005-1984.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 3,
+  "code": "AGRT-1007-3000",
+  "height": "HEIGHT : 4 ft. (With Pot)",
+  "image": "/tmp/np/apc/03_AGRT-1007-3000.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 4,
+  "code": "AGRT-1008-1636",
+  "height": "HEIGHT : 4 ft. (With Pot)",
+  "image": "/tmp/np/apc/04_AGRT-1008-1636.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 4,
+  "code": "AGRT-1009-1818",
+  "height": "HEIGHT : 3 ft. (With pot)",
+  "image": "/tmp/np/apc/04_AGRT-1009-1818.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 6,
+  "code": "AGRT-1010-908",
+  "height": "HEIGHT : 2.5 ft. (With Pot)",
+  "image": "/tmp/np/apc/06_AGRT-1010-908.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 6,
+  "code": "AGRT-1011-595",
+  "height": "HEIGHT : 2.5 ft. (With Pot)",
+  "image": "/tmp/np/apc/06_AGRT-1011-595.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 7,
+  "code": "AGRT-1012-595",
+  "height": "HEIGHT : 2.5 ft. (With Pot)",
+  "image": "/tmp/np/apc/07_AGRT-1012-595.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 7,
+  "code": "AGRT-1016-775",
+  "height": "HEIGHT : 2.5 ft. (With Pot)",
+  "image": "/tmp/np/apc/07_AGRT-1016-775.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 8,
+  "code": "AGRT-1017-775",
+  "height": "HEIGHT : 2.5 ft. (With Pot)",
+  "image": "/tmp/np/apc/08_AGRT-1017-775.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 8,
+  "code": "AGRT-1018-545",
+  "height": "HEIGHT : 3 ft. (With Pot)",
+  "image": "/tmp/np/apc/08_AGRT-1018-545.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 9,
+  "code": "AGRT-1019-545",
+  "height": "HEIGHT : 3 ft. (With Pot)",
+  "image": "/tmp/np/apc/09_AGRT-1019-545.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 9,
+  "code": "AGRT-1020-1320",
+  "height": "HEIGHT : 3 ft. (With Pot)",
+  "image": "/tmp/np/apc/09_AGRT-1020-1320.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 10,
+  "code": "AGRT-1021-595",
+  "height": "HEIGHT : 2.5 ft. (With pot)",
+  "image": "/tmp/np/apc/10_AGRT-1021-595.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 10,
+  "code": "AGRT-1022-455",
+  "height": "HEIGHT : 2 ft. (With Pot)",
+  "image": "/tmp/np/apc/10_AGRT-1022-455.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 11,
+  "code": "AGRT-1024-595",
+  "height": "HEIGHT : 2.2ft. (With Pot)",
+  "image": "/tmp/np/apc/11_AGRT-1024-595.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 11,
+  "code": "AGRT-1029-525",
+  "height": "HEIGHT : 2.6ft. (With Pot)",
+  "image": "/tmp/np/apc/11_AGRT-1029-525.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 11,
+  "code": "AGRT-1027-525",
+  "height": "HEIGHT : 2.6ft. (With Pot)",
+  "image": "/tmp/np/apc/11_AGRT-1027-525.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 11,
+  "code": "AGRT-1032-525",
+  "height": "HEIGHT : 2.6ft. (With Pot)",
+  "image": "/tmp/np/apc/11_AGRT-1032-525.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 12,
+  "code": "AGRT-1034-1404",
+  "height": ": 3.3ft. (With Pot) HEIGHT",
+  "image": "/tmp/np/apc/12_AGRT-1034-1404.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 12,
+  "code": "AGRT-1035-1091",
+  "height": "HEIGHT : 3.2ft. (With Pot)",
+  "image": "/tmp/np/apc/12_AGRT-1035-1091.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 13,
+  "code": "AGRT-1036-939",
+  "height": "HEIGHT : 2.5ft. (With Pot)",
+  "image": "/tmp/np/apc/13_AGRT-1036-939.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 13,
+  "code": "AGRT-1037-1428",
+  "height": "HEIGHT : 3.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/13_AGRT-1037-1428.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 14,
+  "code": "AGRT-1038-1404",
+  "height": "HEIGHT : 3.1.ft. (With Pot)",
+  "image": "/tmp/np/apc/14_AGRT-1038-1404.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 14,
+  "code": "AGRT-1038G-1404",
+  "height": "HEIGHT : 3.7.ft. (With Pot)",
+  "image": "/tmp/np/apc/14_AGRT-1038G-1404.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 15,
+  "code": "AGRT-1039-1000",
+  "height": "HEIGHT : 3.7.ft. (With Pot)",
+  "image": "/tmp/np/apc/15_AGRT-1039-1000.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 15,
+  "code": "AGRT-1040-939",
+  "height": "HEIGHT : 2.5.ft. (With Pot)",
+  "image": "/tmp/np/apc/15_AGRT-1040-939.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 16,
+  "code": "AGRT-1040G-939",
+  "height": "HEIGHT : 2.5.ft. (With Pot)",
+  "image": "/tmp/np/apc/16_AGRT-1040G-939.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 16,
+  "code": "AGRT-1041-1091",
+  "height": "HEIGHT : 3.2.ft. (With Pot)",
+  "image": "/tmp/np/apc/16_AGRT-1041-1091.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 17,
+  "code": "AGRT-1042-1091",
+  "height": "HEIGHT : 3.2.ft. (With Pot)",
+  "image": "/tmp/np/apc/17_AGRT-1042-1091.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 17,
+  "code": "AGRT-1043-1394",
+  "height": "HEIGHT : 3.11.ft. (With Pot)",
+  "image": "/tmp/np/apc/17_AGRT-1043-1394.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 18,
+  "code": "AGRT-1044-495",
+  "height": "HEIGHT : 1.5.ft. (With Pot)",
+  "image": "/tmp/np/apc/18_AGRT-1044-495.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 18,
+  "code": "AGRT-1045-1550",
+  "height": "HEIGHT : 5.2.ft. (With Pot)",
+  "image": "/tmp/np/apc/18_AGRT-1045-1550.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 19,
+  "code": "AGRT-1046-1550",
+  "height": "HEIGHT : 5.2.ft. (With Pot)",
+  "image": "/tmp/np/apc/19_AGRT-1046-1550.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 19,
+  "code": "AGRT-1047-1250",
+  "height": "HEIGHT : 3.4.ft. (With Pot)",
+  "image": "/tmp/np/apc/19_AGRT-1047-1250.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 20,
+  "code": "AGRT-1048-1133",
+  "height": "HEIGHT : 3.2.ft. (With Pot)",
+  "image": "/tmp/np/apc/20_AGRT-1048-1133.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 20,
+  "code": "AGRT-1051-525",
+  "height": "HEIGHT : 2.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/20_AGRT-1051-525.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 21,
+  "code": "AGRT-1052-525",
+  "height": "HEIGHT : 2.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/21_AGRT-1052-525.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 21,
+  "code": "AGRT-1053-365",
+  "height": "HEIGHT : 1.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/21_AGRT-1053-365.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 22,
+  "code": "AGRT-1055-395",
+  "height": "HEIGHT : 1.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/22_AGRT-1055-395.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 22,
+  "code": "AGRT-1056-395",
+  "height": "HEIGHT : 1.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/22_AGRT-1056-395.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 22,
+  "code": "AGRT-1057-395",
+  "height": "HEIGHT : 1.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/22_AGRT-1057-395.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 23,
+  "code": "AGRT-1058-395",
+  "height": "HEIGHT : 1.6.ft. (With Pot)",
+  "image": "/tmp/np/apc/23_AGRT-1058-395.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 23,
+  "code": "AGRT-1059-667",
+  "height": "HEIGHT : 1.15.ft. (With Pot)",
+  "image": "/tmp/np/apc/23_AGRT-1059-667.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 23,
+  "code": "AGRT-1060-1559",
+  "height": "HEIGHT : 2.17.ft. (With Pot)",
+  "image": "/tmp/np/apc/23_AGRT-1060-1559.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 23,
+  "code": "AGRT-1061-1721",
+  "height": "HEIGHT : 1.11.ft. (With Pot)",
+  "image": "/tmp/np/apc/23_AGRT-1061-1721.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 24,
+  "code": "AGRT-1063-1672",
+  "height": "HEIGHT : 2.17.ft. (With Pot)",
+  "image": "/tmp/np/apc/24_AGRT-1063-1672.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 24,
+  "code": "AGRT-1064-1535",
+  "height": "HEIGHT : 1.10.ft. (With Pot)",
+  "image": "/tmp/np/apc/24_AGRT-1064-1535.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 25,
+  "code": "AGRT-1065-1488",
+  "height": "HEIGHT : 1.11.ft. (With Pot)",
+  "image": "/tmp/np/apc/25_AGRT-1065-1488.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 25,
+  "code": "AGRT-1066-2559",
+  "height": "HEIGHT : 3.10.ft. (With Pot)",
+  "image": "/tmp/np/apc/25_AGRT-1066-2559.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 27,
+  "code": "AGRT-001-2013",
+  "height": "HEIGHT : 3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/27_AGRT-001-2013.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 27,
+  "code": "AGRT-004-3488",
+  "height": "HEIGHT : 4 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/27_AGRT-004-3488.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 28,
+  "code": "AGRT-006-2013",
+  "height": "HEIGHT : 3.ft.( Pot may vary)",
+  "image": "/tmp/np/apc/28_AGRT-006-2013.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 28,
+  "code": "AGRT-007-2350",
+  "height": "HEIGHT : 3.ft.( Pot may vary)",
+  "image": "/tmp/np/apc/28_AGRT-007-2350.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 29,
+  "code": "AGRT-008-3488",
+  "height": "HEIGHT : 4.ft.( Pot may vary)",
+  "image": "/tmp/np/apc/29_AGRT-008-3488.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 29,
+  "code": "AGRT-011-1049",
+  "height": "HEIGHT : 1.7ft. ( pot may vary)",
+  "image": "/tmp/np/apc/29_AGRT-011-1049.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 30,
+  "code": "AGRT-012-1690",
+  "height": "HEIGHT : 2 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/30_AGRT-012-1690.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 30,
+  "code": "AGRT-015-1149",
+  "height": "HEIGHT : 2.5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/30_AGRT-015-1149.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 30,
+  "code": "AGRT-016-2599",
+  "height": "HEIGHT : 4.5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/30_AGRT-016-2599.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 31,
+  "code": "AGRT-023-31499",
+  "height": "HEIGHT : 10 ft.Weight:18kg",
+  "image": "/tmp/np/apc/31_AGRT-023-31499.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 33,
+  "code": "AGRT-024-4640",
+  "height": "HEIGHT : 5.ft. ( pot may vary)",
+  "image": "/tmp/np/apc/33_AGRT-024-4640.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 33,
+  "code": "AGRT-025-4125",
+  "height": "HEIGHT : 3.ft. ( pot may vary)",
+  "image": "/tmp/np/apc/33_AGRT-025-4125.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 35,
+  "code": "AGRT-026-5005",
+  "height": "HEIGHT : 5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/35_AGRT-026-5005.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 35,
+  "code": "AGRT-026A-5005",
+  "height": "HEIGHT : 5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/35_AGRT-026A-5005.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 36,
+  "code": "AGRT-027-4671",
+  "height": "HEIGHT : 3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/36_AGRT-027-4671.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 36,
+  "code": "AGRT-029-3169",
+  "height": "HEIGHT : 4.ft. ( pot may vary)",
+  "image": "/tmp/np/apc/36_AGRT-029-3169.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 36,
+  "code": "AGRT-030-1801",
+  "height": "HEIGHT : 3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/36_AGRT-030-1801.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 37,
+  "code": "AGRT-032-3215",
+  "height": "HEIGHT : 3.5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/37_AGRT-032-3215.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 37,
+  "code": "AGRT-033-2750",
+  "height": "HEIGHT : 4 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/37_AGRT-033-2750.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 38,
+  "code": "AGRT-034-4640",
+  "height": "HEIGHT : 5.4 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/38_AGRT-034-4640.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 38,
+  "code": "AGRT-035-3062",
+  "height": "HEIGHT : 3.11 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/38_AGRT-035-3062.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 39,
+  "code": "AGRT-036-4710",
+  "height": "HEIGHT : 6 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/39_AGRT-036-4710.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 39,
+  "code": "AGRT-037-2550",
+  "height": "HEIGHT : 4 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/39_AGRT-037-2550.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 40,
+  "code": "AGRT-038-2275",
+  "height": "HEIGHT : 4.2 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/40_AGRT-038-2275.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 40,
+  "code": "AGRT-039-1960",
+  "height": "HEIGHT : 2.3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/40_AGRT-039-1960.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 41,
+  "code": "AGRT-040-3808",
+  "height": "HEIGHT : 4.11ft. ( pot may vary)",
+  "image": "/tmp/np/apc/41_AGRT-040-3808.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 41,
+  "code": "AGRT-041-6725",
+  "height": "HEIGHT : 6.5 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/41_AGRT-041-6725.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 42,
+  "code": "AGRT-042-4185",
+  "height": "HEIGHT :5.7ft. ( pot may vary)",
+  "image": "/tmp/np/apc/42_AGRT-042-4185.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 42,
+  "code": "AGRT-043-2750",
+  "height": "HEIGHT : 4.2 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/42_AGRT-043-2750.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 43,
+  "code": "AGRT-044-1547",
+  "height": "HEIGHT : 3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/43_AGRT-044-1547.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 43,
+  "code": "AGRT-045-1547",
+  "height": "HEIGHT : 3 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/43_AGRT-045-1547.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 44,
+  "code": "AGRT-048-2848",
+  "height": "HEIGHT : 4.10 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/44_AGRT-048-2848.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 44,
+  "code": "AGRT-049-4791",
+  "height": "HEIGHT : 5.11ft. ( pot may vary)",
+  "image": "/tmp/np/apc/44_AGRT-049-4791.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 46,
+  "code": "AGRT-TL-001-12830",
+  "height": "HEIGHT : 5.7. ft. ( pot may vary)",
+  "image": "/tmp/np/apc/46_AGRT-TL-001-12830.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 46,
+  "code": "AGRT-TL-002-11815",
+  "height": "HEIGHT : 4.9 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/46_AGRT-TL-002-11815.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 47,
+  "code": "AGRT-TL-003-8918",
+  "height": "HEIGHT : 6.0 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/47_AGRT-TL-003-8918.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 48,
+  "code": "AGRT-051-4914",
+  "height": "HEIGHT : 5.0 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/48_AGRT-051-4914.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 48,
+  "code": "AGRT-053-15695",
+  "height": "HEIGHT : 7.0 ft. ( pot may vary)",
+  "image": "/tmp/np/apc/48_AGRT-053-15695.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 50,
+  "code": "AGRT-055-9310",
+  "height": "HEIGHT : 7 ft. (without pot)",
+  "image": "/tmp/np/apc/50_AGRT-055-9310.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 50,
+  "code": "AGRT-058-4535",
+  "height": "HEIGHT : 4.6ft. (without pot)",
+  "image": "/tmp/np/apc/50_AGRT-058-4535.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 51,
+  "code": "AGRT-059-4799",
+  "height": "HEIGHT : 6 ft. (without pot)",
+  "image": "/tmp/np/apc/51_AGRT-059-4799.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 51,
+  "code": "AGRT-102-2999",
+  "height": "HEIGHT : 5.6 ft. (without pot)",
+  "image": "/tmp/np/apc/51_AGRT-102-2999.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 52,
+  "code": "AGRT-117-7290",
+  "height": "HEIGHT : 5.4ft. (without pot)",
+  "image": "/tmp/np/apc/52_AGRT-117-7290.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 52,
+  "code": "AGRT-121-2976",
+  "height": "(without pot) HEIGHT :4 ft.",
+  "image": "/tmp/np/apc/52_AGRT-121-2976.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 53,
+  "code": "AGRT-122-3896",
+  "height": "HEIGHT : 4.6 ft. (without pot)",
+  "image": "/tmp/np/apc/53_AGRT-122-3896.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 53,
+  "code": "AGRT-123-2818",
+  "height": "HEIGHT :4 ft. (without pot)",
+  "image": "/tmp/np/apc/53_AGRT-123-2818.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 54,
+  "code": "AGRT-124-5145",
+  "height": "HEIGHT : 5.ft. (without pot)",
+  "image": "/tmp/np/apc/54_AGRT-124-5145.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 54,
+  "code": "AGRT-126-6926",
+  "height": "HEIGHT :7.ft. (without pot)",
+  "image": "/tmp/np/apc/54_AGRT-126-6926.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 55,
+  "code": "AGRT-130-6273",
+  "height": "(without pot) HEIGHT : 4.6ft.",
+  "image": "/tmp/np/apc/55_AGRT-130-6273.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 55,
+  "code": "AGRT-133-4064",
+  "height": "HEIGHT :5 ft. (without pot)",
+  "image": "/tmp/np/apc/55_AGRT-133-4064.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 57,
+  "code": "AGRT-135-8333",
+  "height": "HEIGHT 4 ft. (without pot)",
+  "image": "/tmp/np/apc/57_AGRT-135-8333.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 57,
+  "code": "AGRT-136-6088",
+  "height": "HEIGHT :4ft. (without pot)",
+  "image": "/tmp/np/apc/57_AGRT-136-6088.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 58,
+  "code": "AGRT-138-3094",
+  "height": "HEIGHT :5 ft. (without pot)",
+  "image": "/tmp/np/apc/58_AGRT-138-3094.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 58,
+  "code": "AGRT-140-3973",
+  "height": "HEIGHT :4.6 ft. (without pot)",
+  "image": "/tmp/np/apc/58_AGRT-140-3973.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 59,
+  "code": "AGRT-143-4010",
+  "height": "HEIGHT : 4.6ft. (without pot)",
+  "image": "/tmp/np/apc/59_AGRT-143-4010.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 59,
+  "code": "AGRT-148-2808",
+  "height": "(without pot) HEIGHT : 4 ft.",
+  "image": "/tmp/np/apc/59_AGRT-148-2808.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 60,
+  "code": "AGRT-149-4899",
+  "height": "(without pot) HEIGHT : 5 ft.",
+  "image": "/tmp/np/apc/60_AGRT-149-4899.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 60,
+  "code": "AGRT-150-5640",
+  "height": "HEIGHT : 6.3 ft. (without pot)",
+  "image": "/tmp/np/apc/60_AGRT-150-5640.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 61,
+  "code": "AGRT-151-9566",
+  "height": "HEIGHT : 7 ft. (without pot)",
+  "image": "/tmp/np/apc/61_AGRT-151-9566.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 61,
+  "code": "AGRT-152-4906",
+  "height": "(without pot) HEIGHT : 5.2 ft.",
+  "image": "/tmp/np/apc/61_AGRT-152-4906.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 62,
+  "code": "AGRT-153-9195",
+  "height": "HEIGHT : 7 ft. (without pot)",
+  "image": "/tmp/np/apc/62_AGRT-153-9195.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 62,
+  "code": "AGRT-154-9242",
+  "height": "(without pot) HEIGHT :6.3 ft.",
+  "image": "/tmp/np/apc/62_AGRT-154-9242.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 66,
+  "code": "AGBT-001-21515",
+  "height": "Height - 9 ft",
+  "image": "/tmp/np/apc/66_AGBT-001-21515.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 67,
+  "code": "AGBT-004-27677",
+  "height": "Height - 10.6 ft",
+  "image": "/tmp/np/apc/67_AGBT-004-27677.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 68,
+  "code": "AGBT-005-33670",
+  "height": "Height -10.6ft",
+  "image": "/tmp/np/apc/68_AGBT-005-33670.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 69,
+  "code": "AGBT-008-32084",
+  "height": "Height - 10 ft",
+  "image": "/tmp/np/apc/69_AGBT-008-32084.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 70,
+  "code": "AGBT-009-33013",
+  "height": "Height - 11.6 ft",
+  "image": "/tmp/np/apc/70_AGBT-009-33013.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 71,
+  "code": "AGBT-011-38249",
+  "height": "Height - 11.6 ft",
+  "image": "/tmp/np/apc/71_AGBT-011-38249.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 72,
+  "code": "AGBT-012-34798",
+  "height": "Height - 11 ft",
+  "image": "/tmp/np/apc/72_AGBT-012-34798.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 73,
+  "code": "AGBT-013-36700",
+  "height": "Height - 12 ft",
+  "image": "/tmp/np/apc/73_AGBT-013-36700.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 74,
+  "code": "AGBT-015-56683",
+  "height": "Height - 11.6 ft",
+  "image": "/tmp/np/apc/74_AGBT-015-56683.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 75,
+  "code": "AGBT-017-51970",
+  "height": "Height - 11.6 ft",
+  "image": "/tmp/np/apc/75_AGBT-017-51970.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 76,
+  "code": "AGBT-018-33333",
+  "height": "Height - 6 ft",
+  "image": "/tmp/np/apc/76_AGBT-018-33333.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 77,
+  "code": "AGBT-019-46296",
+  "height": "Height - 7 ft",
+  "image": "/tmp/np/apc/77_AGBT-019-46296.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 78,
+  "code": "AGBT-020-22593",
+  "height": "Height - 8.4 ft",
+  "image": "/tmp/np/apc/78_AGBT-020-22593.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 79,
+  "code": "AGBT-021-35825",
+  "height": "Height - 7.4 ft",
+  "image": "/tmp/np/apc/79_AGBT-021-35825.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 80,
+  "code": "AGBT-022-38586",
+  "height": "Height - 10.8 ft",
+  "image": "/tmp/np/apc/80_AGBT-022-38586.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 81,
+  "code": "AGBT-023-21212",
+  "height": "Height -7ft",
+  "image": "/tmp/np/apc/81_AGBT-023-21212.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 82,
+  "code": "AGBT-024-37306",
+  "height": "Height -10.8ft",
+  "image": "/tmp/np/apc/82_AGBT-024-37306.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 83,
+  "code": "AGBT-025-32660",
+  "height": "Height -7ft",
+  "image": "/tmp/np/apc/83_AGBT-025-32660.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 84,
+  "code": "AGBT-026-25337",
+  "height": "Height -7ft",
+  "image": "/tmp/np/apc/84_AGBT-026-25337.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 85,
+  "code": "AGBT-027-22222",
+  "height": "Height -8ft",
+  "image": "/tmp/np/apc/85_AGBT-027-22222.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 86,
+  "code": "AGBT-028-58030",
+  "height": "Height -10.8ft",
+  "image": "/tmp/np/apc/86_AGBT-028-58030.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 87,
+  "code": "AGBT-030-32660",
+  "height": "Height - 7ft",
+  "image": "/tmp/np/apc/87_AGBT-030-32660.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 88,
+  "code": "AGBT-031-22222",
+  "height": "Height -8ft",
+  "image": "/tmp/np/apc/88_AGBT-031-22222.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 89,
+  "code": "AGBT-032-18182",
+  "height": "Height -8ft",
+  "image": "/tmp/np/apc/89_AGBT-032-18182.jpg",
+  "status": "extracted"
+ },
+ {
+  "page": 90,
+  "code": "AGBT-033-70200",
+  "height": "Height -5ft",
+  "image": "/tmp/np/apc/90_AGBT-033-70200.jpg",
+  "status": "extracted"
+ }
+]

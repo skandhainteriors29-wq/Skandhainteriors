@@ -3,17 +3,17 @@
   "redirects": [
     {
       "source": "/products/mouldings/moulding-full-round/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/moulding-half-round-22-38/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/moulding-half-round-45-65/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
@@ -53,32 +53,32 @@
     },
     {
       "source": "/products/pastel-panels/pastel-fluted-panel/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/wpc-exterior-panels/wpc-exterior-panel/",
-      "destination": "/products/exterior-panels/wpc-exterior-panels/",
+      "destination": "/products/wpc-exterior/wpc-exterior-panels/",
       "permanent": true
     },
     {
       "source": "/products/ps-louvers/louver-coloured-6in/",
-      "destination": "/products/wall-panels/coloured-charcoal-panels/",
+      "destination": "/products/louvers/coloured-charcoal-panels/",
       "permanent": true
     },
     {
       "source": "/products/ps-louvers/louver-parametric-10in/",
-      "destination": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
       "permanent": true
     },
     {
       "source": "/products/ps-louvers/louver-wide-10in/",
-      "destination": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
       "permanent": true
     },
     {
       "source": "/products/ps-louvers/louver-master-8ft/",
-      "destination": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
       "permanent": true
     },
     {
@@ -93,12 +93,12 @@
     },
     {
       "source": "/products/metal-groove-panels/groove-panel-9ft/",
-      "destination": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
       "permanent": true
     },
     {
       "source": "/products/metal-groove-panels/groove-panel-8ft/",
-      "destination": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
       "permanent": true
     },
     {
@@ -143,67 +143,67 @@
     },
     {
       "source": "/products/turf-and-garden-mats/artificial-turf/",
-      "destination": "/products/grass-and-garden/artificial-grass/",
+      "destination": "/products/artificial-grass/artificial-grass/",
       "permanent": true
     },
     {
       "source": "/products/turf-and-garden-mats/vertical-garden-mat/",
-      "destination": "/products/grass-and-garden/vertical-garden/",
+      "destination": "/products/vertical-garden/vertical-garden/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/designer-wallpaper/",
-      "destination": "/products/mouldings-and-wallpaper/wall-decor/",
+      "destination": "/products/wallpaper/wall-decor/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/decorative-wall-panel-2x2/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/pu-stone-panel/",
-      "destination": "/products/pu-and-3d-panels/pu-panels/",
+      "destination": "/products/pu-panels/pu-panels/",
       "permanent": true
     },
     {
       "source": "/products/mouldings/accent-wall-moulding/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-butterfly-blue/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-soft-white/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-mint-green/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-ivory/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/pastel-panels/pastel-slate-grey/",
-      "destination": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
       "permanent": true
     },
     {
       "source": "/products/wall-panels/pu-panels/",
-      "destination": "/products/pu-and-3d-panels/pu-panels/",
+      "destination": "/products/pu-panels/pu-panels/",
       "permanent": true
     },
     {
       "source": "/products/wall-panels/3d-pvc-panels/",
-      "destination": "/products/pu-and-3d-panels/3d-pvc-panels/",
+      "destination": "/products/3d-panels/3d-pvc-panels/",
       "permanent": true
     },
     {
@@ -213,12 +213,12 @@
     },
     {
       "source": "/products/flooring-and-garden/artificial-grass/",
-      "destination": "/products/grass-and-garden/artificial-grass/",
+      "destination": "/products/artificial-grass/artificial-grass/",
       "permanent": true
     },
     {
       "source": "/products/flooring-and-garden/vertical-garden/",
-      "destination": "/products/grass-and-garden/vertical-garden/",
+      "destination": "/products/vertical-garden/vertical-garden/",
       "permanent": true
     },
     {
@@ -228,12 +228,12 @@
     },
     {
       "source": "/products/decor-and-profiles/wall-decor/",
-      "destination": "/products/mouldings-and-wallpaper/wall-decor/",
+      "destination": "/products/wallpaper/wall-decor/",
       "permanent": true
     },
     {
       "source": "/products/decor-and-profiles/wall-mounting/",
-      "destination": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
       "permanent": true
     },
     {
@@ -244,16 +244,6 @@
     {
       "source": "/products/wpc-exterior-panels/",
       "destination": "/products/exterior-panels/",
-      "permanent": true
-    },
-    {
-      "source": "/products/pastel-panels/",
-      "destination": "/products/wall-panels/",
-      "permanent": true
-    },
-    {
-      "source": "/products/mouldings/",
-      "destination": "/products/mouldings-and-wallpaper/",
       "permanent": true
     },
     {
@@ -278,27 +268,132 @@
     },
     {
       "source": "/products/turf-and-garden-mats/",
-      "destination": "/products/grass-and-garden/",
+      "destination": "/products/artificial-grass/",
       "permanent": true
     },
     {
       "source": "/products/wall-decor/",
-      "destination": "/products/mouldings-and-wallpaper/",
+      "destination": "/products/mouldings/",
       "permanent": true
     },
     {
       "source": "/products/flooring-and-garden/",
-      "destination": "/products/grass-and-garden/",
+      "destination": "/products/artificial-grass/",
       "permanent": true
     },
     {
       "source": "/products/decor-and-profiles/",
-      "destination": "/products/mouldings-and-wallpaper/",
+      "destination": "/products/mouldings/",
       "permanent": true
     },
     {
       "source": "/inspiration/",
       "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/charcoal-panels/",
+      "destination": "/products/louvers/charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/coloured-charcoal-panels/",
+      "destination": "/products/louvers/coloured-charcoal-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/pvc-7d-fluted-panels/",
+      "destination": "/products/7d-panels/pvc-7d-fluted-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/pvc-heavy-metallic-panels/",
+      "destination": "/products/metallic-panels/pvc-heavy-metallic-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pu-and-3d-panels/pu-panels/",
+      "destination": "/products/pu-panels/pu-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pu-and-3d-panels/3d-pvc-panels/",
+      "destination": "/products/3d-panels/3d-pvc-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wall-panels/wpc-pastel-panels/",
+      "destination": "/products/pastel-panels/wpc-pastel-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/marble-and-mosaic-sheets/uv-marble-sheet/",
+      "destination": "/products/marble-sheets/uv-marble-sheet/",
+      "permanent": true
+    },
+    {
+      "source": "/products/marble-and-mosaic-sheets/uv-marble-sheet-gold-foil/",
+      "destination": "/products/marble-sheets/uv-marble-sheet-gold-foil/",
+      "permanent": true
+    },
+    {
+      "source": "/products/marble-and-mosaic-sheets/uv-marble-sheet-metal-colour/",
+      "destination": "/products/marble-sheets/uv-marble-sheet-metal-colour/",
+      "permanent": true
+    },
+    {
+      "source": "/products/marble-and-mosaic-sheets/glass-mosaic-tiles/",
+      "destination": "/products/mosaic/glass-mosaic-tiles/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-panels/wpc-exterior-panels/",
+      "destination": "/products/wpc-exterior/wpc-exterior-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/exterior-panels/wpc-hollow-tube/",
+      "destination": "/products/wpc-exterior/wpc-hollow-tube/",
+      "permanent": true
+    },
+    {
+      "source": "/products/grass-and-garden/artificial-grass/",
+      "destination": "/products/artificial-grass/artificial-grass/",
+      "permanent": true
+    },
+    {
+      "source": "/products/grass-and-garden/vertical-garden/",
+      "destination": "/products/vertical-garden/vertical-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings-and-wallpaper/wall-decor/",
+      "destination": "/products/wallpaper/wall-decor/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings-and-wallpaper/wall-mounting/",
+      "destination": "/products/mouldings/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/pu-and-3d-panels/",
+      "destination": "/products/pu-panels/",
+      "permanent": true
+    },
+    {
+      "source": "/products/marble-and-mosaic-sheets/",
+      "destination": "/products/marble-sheets/",
+      "permanent": true
+    },
+    {
+      "source": "/products/mouldings-and-wallpaper/",
+      "destination": "/products/mouldings/",
+      "permanent": true
+    },
+    {
+      "source": "/products/grass-and-garden/",
+      "destination": "/products/artificial-grass/",
       "permanent": true
     }
   ],
