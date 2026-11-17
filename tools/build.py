@@ -193,7 +193,7 @@ def csp(headers=False):
     return ("default-src 'self'; script-src %s; script-src-elem %s; style-src 'self' %s; font-src 'self' data: %s; img-src 'self' data: %s; connect-src 'self' %s; "
             "frame-src https://www.google.com %s; object-src 'none'; base-uri 'self'; form-action 'self'%s") % (sc, sc, G_STYLE, G_FONT, G_IMG, G_CONNECT, G_FRAME, "; frame-ancestors 'none'" if headers else '')
 CSP = csp()
-NAV = [('/', 'Home'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/products/', 'All products'), ('/about/', 'About us'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/about/', 'About'), ('/products/interior/', 'Interior'), ('/products/exterior/', 'Exterior'), ('/products/', 'All products'), ('/faq/', 'FAQ'), ('/contact/', 'Contact')]
 EMAIL = CFG.get('email', '').strip()
 EMAIL_LI = ('<li><b>Email</b><span><a href="mailto:%s">%s</a></span></li>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else ''
 ADDR_TEXT = '%s, %s – %s, %s' % (CFG['street'], CFG['city'], CFG['postal'], CFG['region'])
@@ -359,7 +359,9 @@ def shopmap(h='Visit our shop in Salem'):
             ) % (esc(h), esc(ADDR_TEXT), esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), esc(MAP_DIR), CFG['phone1_tel'], esc(MAP_EMBED))
 # ---------------------------------------------------------------- HOME
 feat_ids = ['pvc-fluted-panels', 'pvc-7d-fluted-panels', 'upvc-profile', 'pvc-heavy-metallic-panels', 'wpc-pastel-panels', 'soffit-panels', 'wpc-panel-24mm', 'wpc-panel-15mm', 'wpc-rws-series']   # Top products, in the client's order
-feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]; assert len(feat) == len(feat_ids), 'top product missing'
+feat = [p for i in feat_ids for p in PRODUCTS if p['id'] == i]; assert len(feat) == len(feat_ids), 'priority product missing'
+HOME_INT = feat + [p for c in CATS if c['seg'] == 'interior' for p in PRODUCTS if p['category'] == c['key'] and p not in feat]   # client's priority products first, then every other interior product, each once
+HOME_EXT = [p for c in CATS if c['seg'] == 'exterior' for p in PRODUCTS if p['category'] == c['key']]
 def _tiles(seg): return ''.join('<a class="tile" href="/products/%s/">%s<span class="tile-label"><b>%s</b><small>%s</small></span></a>' % (c['slug'], imgtag(c['hero'], c['alt'], variant='card'), esc(c['name']), esc(c['short'])) for c in CATS if c['seg'] == seg)
 POP = [('pvc-7d-fluted-panels', 6), ('uv-marble-sheet-gold-foil', 0), ('pu-panels', 12), ('pvc-fluted-panels-gold-line', 0), ('3d-pvc-panels', 2), ('glass-mosaic-tiles', 1),
        ('3d-ceiling-pvc-panels', 1), ('uv-marble-sheet', 0), ('charcoal-panels', 60), ('vertical-garden', 38), ('wall-decor', 4), ('carpet-collection', 12)]
@@ -383,15 +385,13 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <section class="dark"><div class="container why-grid"><div><h2>About Skandha Interiors</h2><p class="kicker on-dark-k">Everything for your interiors and exteriors, under one roof</p><p class="lede">Planning a home or a project usually means visiting many shops for walls, ceilings, floors and facades. Skandha Interiors brings all of it together in one catalogue, with one team to talk to, and ships it to wherever you are in India. <a class="on-dark" href="/about/">About Skandha Interiors</a></p></div>
 <ul class="why-list"><li><h3>One place for everything</h3><p>Interior walls, ceilings, floors, gardens and exterior facades from a single supplier.</p></li><li><h3>Delivery across India</h3><p>Order from any state. We pack and dispatch to your site or shop.</p></li>
 <li><h3>Retail and trade</h3><p>Homeowners (B2C) and architects, designers, contractors and dealers (B2B), from one room to a full project.</p></li><li><h3>Fitting near Salem</h3><p>In and around Salem our team measures and fits the products for you.</p></li></ul></div></section>
-<section class="soft"><div class="container"><div class="section-head"><h2>Popular designs</h2><p class="lede">A few favourites from over 800 designs. Tap one to open it.</p></div><div class="pops">%s</div></div></section>
-<section><div class="container"><div class="section-head"><h2>Top products</h2><p class="lede">Our most requested products. Open any product to see every design, size and colour.</p></div>
-<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/">View all %d products</a></p></div></section>
-<section class="tight"><div class="container"><div class="section-head"><h2>Interior products</h2><p class="lede">Walls, sheets, ceilings, mouldings, UPVC boards and carpets. <a class="link-more" href="/products/interior/">All interior products</a></p></div><div class="tiles">%s</div></div></section>
-<section class="tight"><div class="container"><div class="section-head"><h2>Exterior products</h2><p class="lede">Cladding, WPC, artificial grass and vertical garden. <a class="link-more" href="/products/exterior/">All exterior products</a></p></div><div class="tiles tiles-2">%s</div></div></section>
+<section><div class="container"><div class="section-head"><h2>Interior products</h2><p class="lede">Open any product to see every design, size and colour.</p></div>
+<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/interior/">All interior products</a></p></div></section>
+<section class="soft"><div class="container"><div class="section-head"><h2>Exterior products</h2><p class="lede">For facades, elevations, terraces and gardens.</p></div>
+<div class="product-grid">%s</div><p class="more"><a class="btn btn-outline" href="/products/exterior/">All exterior products</a></p></div></section>
 %s
 <section class="soft"><div class="container narrow"><div class="section-head"><h2>Interior products in Salem, delivered across India</h2></div>
 <p class="lede">Looking for interior products in Salem? Skandha Interiors on Trichy Main Road, Dadagapatty, is a one-stop shop for Salem interior products: wall panels, UV marble sheets, mosaic tiles, ceiling panels, exterior panels, UPVC profiles, carpets, artificial grass, vertical garden, wallpaper and mouldings. We supply homeowners, and also interior designers, architects and contractors in Salem who need dependable materials for their projects.</p>
-<ul class="inline-links">%s</ul>
 <p>Outside Salem? We deliver interior products to every state in India, so you can order from wherever your site is.</p></div></section>
 <section><div class="container"><div class="section-head"><h2>How we work</h2></div><ol class="steps"><li><span>01</span><h3>Enquire</h3><p>Message us or fill the form. Share photos of the space.</p></li><li><span>02</span><h3>Consult</h3><p>We confirm material and colour, then measure the site.</p></li><li><span>03</span><h3>Quote</h3><p>A clear quote based on area and quantity.</p></li><li><span>04</span><h3>Install</h3><p>Delivery and installation by our team, or supply only.</p></li></ol></div></section>
 <section id="enquiry" class="soft"><div class="container split"><div><h2>Tell us what you need</h2><p class="lede">Send your details and we will get back to you. You can also reach us directly.</p>
@@ -399,10 +399,10 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 %s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet', 'm1', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
-    POPULAR, ''.join(pcard(p) for p in feat), len(PRODUCTS), _tiles('interior'), _tiles('exterior'), B2B, SALEM_LINKS,
+    imgtag('assets/images/products/wall-mounting-room-2.jpg', 'Red panelled accent wall made with wall mouldings', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/products/3d-ceiling-pvc-panels-room-3.jpg', 'Bedroom ceiling finished with copper 3D ceiling tiles', 'm2', lazy=False, variant='card'),
+    imgtag('assets/images/products/vertical-garden-room-2.jpg', 'Outdoor green wall made with artificial vertical garden mats', 'm3', lazy=False, variant='card'),
+    ''.join(pcard(p) for p in HOME_INT), ''.join(pcard(p) for p in HOME_EXT), B2B,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
      'Interior products and interior designer materials in Salem: wall panels, marble sheets, ceilings, exterior, carpets, grass. Delivered across India.',
