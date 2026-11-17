@@ -353,7 +353,7 @@
     },
     {
       "source": "/products/exterior-panels/wpc-hollow-tube/",
-      "destination": "/products/wpc-exterior/wpc-hollow-tube/",
+      "destination": "/products/wpc-hollow-tubes/wpc-hollow-tube/",
       "permanent": true
     },
     {
@@ -374,6 +374,11 @@
     {
       "source": "/products/mouldings-and-wallpaper/wall-mounting/",
       "destination": "/products/mouldings/wall-mounting/",
+      "permanent": true
+    },
+    {
+      "source": "/products/wpc-exterior/wpc-hollow-tube/",
+      "destination": "/products/wpc-hollow-tubes/wpc-hollow-tube/",
       "permanent": true
     },
     {

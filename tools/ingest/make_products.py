@@ -157,8 +157,8 @@ fam('wpc-exterior-panels', 'WPC Exterior Panels', 'exterior', 'WPC (wood plastic
     ['Made for outdoor use', 'Termite resistant', 'Water proof', 'Low maintenance'],
     from_old([('wpc-exterior-panel', '')]))
 fam('wpc-hollow-tube', 'WPC Hollow Tube', 'exterior', 'WPC (wood plastic composite)', '10 × 5 cm and 5 × 5 cm, 9.5 ft',
-    'WPC hollow tubes for partitions, pergolas and baffle walls in teak and dark walnut.',
-    'Hollow WPC tubes for room partitions, pergolas, jaali screens and ceiling baffles. Available in 10 × 5 cm and 5 × 5 cm sections, 9.5 ft long, with an easy-locking connector for secure fitting.',
+    'WPC hollow tubes for room partitions, jaali screens and ceiling baffles in teak and dark walnut.',
+    'Hollow WPC tubes for room partitions, jaali screens, feature walls and ceiling baffles. Available in 10 × 5 cm and 5 × 5 cm sections, 9.5 ft long, with an easy-locking connector for secure fitting.',
     [['Sections', '10 × 5 cm and 5 × 5 cm'], ['Length', '9.5 ft'], ['Colours', 'Teak, Dark Walnut']],
     ['Easy-locking connector', 'Water proof and termite proof', 'Strong and light', 'Indoor and outdoor use'],
     from_new('wpc-hollow-tube'))
@@ -240,24 +240,24 @@ CATMAP = {'pvc-fluted-panels': 'wall', 'pvc-fluted-panels-gold-line': 'wall', 'w
           'uv-marble-sheet': 'marble', 'uv-marble-sheet-gold-foil': 'marble', 'uv-marble-sheet-metal-colour': 'marble', 'glass-mosaic-tiles': 'mosaic',
           '3d-ceiling-pvc-panels': 'ceiling', 'pvc-baffle-ceiling-panels': 'ceiling', 'soffit-panels': 'ceiling', 'artificial-plants': 'plants',
           'partition-panels': 'partition', 'upvc-profile': 'upvc', 'wall-mounting': 'mouldings', 'wall-decor': 'wallpaper', 'carpet-collection': 'carpet',
-          'hpl-panels': 'hpl', 'exterior-panels': 'cladding', 'wpc-exterior-panels': 'wpcext', 'wpc-hollow-tube': 'wpcext', 'artificial-grass': 'grass', 'vertical-garden': 'vgarden'}
+          'hpl-panels': 'hpl', 'exterior-panels': 'cladding', 'wpc-exterior-panels': 'wpcext', 'wpc-hollow-tube': 'tubes', 'artificial-grass': 'grass', 'vertical-garden': 'vgarden'}
 _W = ['Living room', 'TV wall', 'Bedroom', 'Office', 'Reception']
 APPS = {'wall': _W, 'louvers': _W, 'pu': ['Feature wall', 'Living room', 'Lobby', 'Office'], '3d': ['Feature wall', 'Living room', 'Lobby', 'Office'], '7d': ['Living room', 'Pooja room', 'Lobby', 'Office'],
         'metallic': ['Columns', 'Lift lobby', 'Office', 'Feature wall'], 'pastel': ['Feature wall', 'Living room', 'Bedroom'],
         'marble': ['Feature wall', 'Columns', 'Living room', 'Bedroom', 'Shop interiors'], 'mosaic': ['Feature wall', 'Bar', 'Dressing area', 'Shop interiors'],
-        'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'], 'plants': ['Living room', 'Office', 'Hotel', 'Showroom', 'Lobby'], 'partition': ['Office cabins', 'Meeting rooms', 'Cafes', 'Room dividers'],
+        'ceiling': ['Ceiling', 'Living room', 'Office', 'Restaurant'], 'tubes': ['Room partition', 'Jaali screen', 'Ceiling baffle'], 'plants': ['Living room', 'Office', 'Hotel', 'Showroom', 'Lobby'], 'partition': ['Office cabins', 'Meeting rooms', 'Cafes', 'Room dividers'],
         'upvc': ['Kitchen', 'Wardrobe', 'TV unit', 'Wall cladding'], 'mouldings': ['Panelled walls', 'Bedroom', 'Living room', 'Doors'], 'wallpaper': ['Feature wall', 'Bedroom', 'Living room'],
         'carpet': ['Office', 'Conference room', 'Hotel', 'Home'], 'cladding': ['Facade', 'Elevation', 'Soffit'], 'wpcext': ['Facade', 'Elevation', 'Pergola', 'Partition'],
         'grass': ['Lawn', 'Terrace', 'Balcony', 'Play area'], 'hpl': ['Facade', 'Shop front', 'Elevation', 'Commercial buildings'], 'vgarden': ['Green wall', 'Terrace', 'Balcony', 'Office']}
 APPS_ONE = {'pvc-baffle-ceiling-panels': ['Ceiling', 'Office', 'Lobby', 'Hall'], 'soffit-panels': ['Ceiling', 'Porch', 'Balcony', 'Office'],
-            'wpc-hollow-tube': ['Partition', 'Pergola', 'Jaali screen', 'Ceiling baffle']}
+            'wpc-hollow-tube': ['Room partition', 'Jaali screen', 'Ceiling baffle', 'Feature wall']}
 for f in F:
     f['category'] = CATMAP[f['id']]; f['applications'] = APPS_ONE.get(f['id']) or APPS[f['category']]
-SEGMENT = {k: 'Interior' for k in ('wall', 'louvers', 'pu', '3d', '7d', 'metallic', 'pastel', 'marble', 'mosaic', 'ceiling', 'plants', 'partition', 'upvc', 'mouldings', 'wallpaper', 'carpet')}
+SEGMENT = {k: 'Interior' for k in ('tubes', 'wall', 'louvers', 'pu', '3d', '7d', 'metallic', 'pastel', 'marble', 'mosaic', 'ceiling', 'plants', 'partition', 'upvc', 'mouldings', 'wallpaper', 'carpet')}
 SEGMENT.update({k: 'Exterior' for k in ('hpl', 'cladding', 'wpcext', 'grass', 'vgarden')})
 SUBCAT = {'wall': 'Wall Panels', 'louvers': 'Louvers', 'pu': 'PU Panels', '3d': '3D Panels', '7d': '7D Panels', 'metallic': 'Metallic Panels', 'pastel': 'Pastel Panels',
           'marble': 'Marble Sheets', 'mosaic': 'Mosaic', 'ceiling': 'Ceiling Panels', 'plants': 'Artificial Plants', 'partition': 'Partition Panels', 'upvc': 'UPVC Profiles',
-          'mouldings': 'Mouldings', 'wallpaper': 'Wallpaper', 'carpet': 'Carpets', 'hpl': 'HPL Panels', 'cladding': 'Exterior Cladding', 'wpcext': 'WPC Exterior',
+          'mouldings': 'Mouldings', 'tubes': 'WPC Hollow Tubes', 'wallpaper': 'Wallpaper', 'carpet': 'Carpets', 'hpl': 'HPL Panels', 'cladding': 'Exterior Cladding', 'wpcext': 'WPC Exterior',
           'grass': 'Artificial Grass', 'vgarden': 'Vertical Garden'}
 def related_ids(f, all_, n=4):
     """Same subcategory first, then the same application (Interior / Exterior). Never crosses applications; returns fewer rather than unrelated."""

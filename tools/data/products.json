@@ -3097,9 +3097,9 @@
    "subcategory": "Exterior Cladding",
    "related": [
     "wpc-exterior-panels",
-    "wpc-hollow-tube",
     "artificial-grass",
-    "vertical-garden"
+    "vertical-garden",
+    "hpl-panels"
    ],
    "colours": [
     "Planked Walnut",
@@ -3257,10 +3257,10 @@
    "application": "Exterior",
    "subcategory": "WPC Exterior",
    "related": [
-    "wpc-hollow-tube",
     "exterior-panels",
     "artificial-grass",
-    "vertical-garden"
+    "vertical-garden",
+    "hpl-panels"
    ],
    "colours": [
     "Grey",
@@ -3292,11 +3292,11 @@
   {
    "id": "wpc-hollow-tube",
    "name": "WPC Hollow Tube",
-   "category": "wpcext",
+   "category": "tubes",
    "material": "WPC (wood plastic composite)",
    "size": "10 × 5 cm and 5 × 5 cm, 9.5 ft",
-   "summary": "WPC hollow tubes for partitions, pergolas and baffle walls in teak and dark walnut.",
-   "description": "Hollow WPC tubes for room partitions, pergolas, jaali screens and ceiling baffles. Available in 10 × 5 cm and 5 × 5 cm sections, 9.5 ft long, with an easy-locking connector for secure fitting.",
+   "summary": "WPC hollow tubes for room partitions, jaali screens and ceiling baffles in teak and dark walnut.",
+   "description": "Hollow WPC tubes for room partitions, jaali screens, feature walls and ceiling baffles. Available in 10 × 5 cm and 5 × 5 cm sections, 9.5 ft long, with an easy-locking connector for secure fitting.",
    "specs": [
     [
      "Sections",
@@ -3318,18 +3318,18 @@
     "Indoor and outdoor use"
    ],
    "applications": [
-    "Partition",
-    "Pergola",
+    "Room partition",
     "Jaali screen",
-    "Ceiling baffle"
+    "Ceiling baffle",
+    "Feature wall"
    ],
-   "application": "Exterior",
-   "subcategory": "WPC Exterior",
+   "application": "Interior",
+   "subcategory": "WPC Hollow Tubes",
    "related": [
-    "wpc-exterior-panels",
-    "exterior-panels",
-    "artificial-grass",
-    "vertical-garden"
+    "charcoal-panels",
+    "coloured-charcoal-panels",
+    "pvc-fluted-panels",
+    "pvc-fluted-panels-gold-line"
    ],
    "colours": [
     "Teak 10 x 5 cm",
@@ -3548,8 +3548,8 @@
    "related": [
     "exterior-panels",
     "wpc-exterior-panels",
-    "wpc-hollow-tube",
-    "vertical-garden"
+    "vertical-garden",
+    "hpl-panels"
    ],
    "colours": [
     "25 mm Green",
@@ -3622,8 +3622,8 @@
    "related": [
     "exterior-panels",
     "wpc-exterior-panels",
-    "wpc-hollow-tube",
-    "artificial-grass"
+    "artificial-grass",
+    "hpl-panels"
    ],
    "colours": [
     "Classic Green Mix",
@@ -5683,8 +5683,8 @@
    "related": [
     "exterior-panels",
     "wpc-exterior-panels",
-    "wpc-hollow-tube",
-    "artificial-grass"
+    "artificial-grass",
+    "vertical-garden"
    ],
    "colours": [
     "Turkey Pine",
