@@ -219,8 +219,8 @@ def header(active):
         cur = ' aria-current="page"' if active == h else ''
         if h in ('/products/interior/', '/products/exterior/'):
             items += '<div class="nav-dd"><a class="dd-top" href="%s"%s>%s</a>%s</div>' % (h, cur, t, _dd('interior' if 'interior' in h else 'exterior'))
-        elif h == '/':
-            items += '<a href="/"%s>%s</a>%s' % (cur, t, _mmenu())
+        elif h == '/about/':
+            items += '<a class="nav-l" href="/about/"%s>%s</a>%s' % (cur, t, _mmenu())
         else:
             items += '<a class="%s" href="%s"%s>%s</a>' % ('nav-all' if h == '/products/' else 'nav-l', h, cur, t)
     return ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header"><div class="container header-row">'
@@ -531,6 +531,7 @@ for p in PRODUCTS:
     title = '%s in Salem | Skandha Interiors' % p['name']
     if len(title) > 66: title = '%s | Skandha Interiors' % p['name']
     trail = [('Home', '/'), (sg['name'], sg['path']), (c['name'], p['catpath']), (p['name'], p['path'])]
+    if c['name'] == p['name']: trail = [('Home', '/'), (sg['name'], sg['path']), (p['name'], p['path'])]   # no 'Artificial Plants / Artificial Plants'
     prod_ld = {'@type': 'Product', '@id': DOMAIN + p['path'] + '#product', 'name': p['name'], 'description': p['description'], 'sku': p['id'], 'url': DOMAIN + p['path'],
         'image': [DOMAIN + '/' + i for i in (rooms + ci)[:20]], 'category': c['name'], 'material': p['material'], 'brand': {'@type': 'Brand', 'name': NAME},
         'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p['specs']], 'manufacturer': {'@id': ORG_ID}, 'color': ', '.join(cl)}
@@ -573,17 +574,17 @@ page('/contact/', 'Contact Skandha Interiors | Interior Shop in Salem', 'Interio
      ld=[{'@type': 'ContactPage', '@id': DOMAIN + '/contact/#page', 'url': DOMAIN + '/contact/', 'name': 'Contact Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}}])
 
 # ---------------------------------------------------------------- PRIVACY
-COOKIES_P = ('<p>This website uses Google Tag Manager and Google Analytics to count visits and see which pages are useful, and may use Google Ads measurement to see which ads bring enquiries. These Google services set cookies and receive anonymous usage data (pages viewed, approximate location, device type). They do not receive your name or phone number this way. You can block analytics cookies in your browser settings or with a browser add-on. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>' if (GA or GTM) else '<p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>')
+COOKIES_P = ('<p>This website uses Google Tag Manager and Google Analytics to count visits and see which pages are useful, and may use Google Ads measurement to see which ads bring enquiries. These Google services set cookies and receive anonymous usage data (pages viewed, approximate location, device type). They do not receive your name or phone number this way. You can block analytics cookies in your browser settings or with a browser add-on. The shop location map on the home and contact pages is loaded from Google Maps, so Google may set its own cookies when you view it. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>' if (GA or GTM) else '<p>This website does not use advertising or analytics cookies, and it does not load third-party trackers or fonts. Social media icons are ordinary links: nothing is shared with those services unless you click them.</p>')
 privacy = phead('Privacy policy', 'How Skandha Interiors handles the details you share with us. Last updated %s.' % datetime.date.fromisoformat(TODAY).strftime('%d %B %Y').lstrip('0')) + '''
 <section><div class="container narrow prose">
 <h2>What we collect</h2><p>When you use the enquiry form we receive the name, email address, phone number and message you type. We use these only to reply to your enquiry and to prepare a quote.</p>
 <h2>How the enquiry reaches us</h2><p>On this website the enquiry form opens a pre-filled chat message addressed to our business number. The message is sent only when you press Send in the messaging app, and that app's own terms and privacy policy apply to the chat. Calling us or visiting the store involves no website data at all.</p>
 <h2>Cookies and tracking</h2>%s
 <h2>Sharing and retention</h2><p>We do not sell or rent your details. We share them only with people who help us serve your enquiry, such as installers, and only when needed. We keep enquiry details for as long as the enquiry or project is active, then delete them when they are no longer needed.</p>
-<h2>Your choices</h2><p>You can ask us to show, correct or delete the details we hold about you, or to stop contacting you, at any time by calling the numbers below or visiting the store.</p>
-<h2>Contact</h2><p>%s, %s<br>Phone: <a href="tel:%s">%s</a> · <a href="tel:%s">%s</a></p>
-</div></section>''' % (COOKIES_P, NAME, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'])
-page('/privacy/', 'Privacy Policy | Skandha Interiors', 'How Skandha Interiors collects, uses and protects the details you share through the enquiry form. No advertising cookies or trackers are used on this site.',
+<h2>Your choices</h2><p>You can ask us to show, correct or delete the details we hold about you, or to stop contacting you, at any time by calling, emailing or messaging us, or visiting the store.</p>
+<h2>Contact</h2><p>%s, %s<br>Phone: <a href="tel:%s">%s</a> · <a href="tel:%s">%s</a>%s</p>
+</div></section>''' % (COOKIES_P, NAME, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br>Email: <a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '')
+page('/privacy/', 'Privacy Policy | Skandha Interiors', ('How Skandha Interiors handles the details you share through the enquiry form, and how Google Tag Manager, Google Analytics and the shop map use cookies.' if (GA or GTM) else 'How Skandha Interiors collects, uses and protects the details you share through the enquiry form. No advertising cookies or trackers are used on this site.'),
      privacy, og='assets/og/home.jpg', og_alt='Skandha Interiors, Salem', trail=[('Home', '/'), ('Privacy policy', '/privacy/')], ig=False)
 
 # ---------------------------------------------------------------- 404
