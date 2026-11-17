@@ -3610,6 +3610,11 @@
   ],
   "gallery": [
    {
+    "image": "assets/images/products/vertical-garden-cover.jpg",
+    "w": 598,
+    "h": 748
+   },
+   {
     "image": "assets/images/products/vertical-garden-room-1.jpg",
     "w": 1400,
     "h": 657

@@ -52,7 +52,7 @@ _CAT_ROWS = [
  ('cladding', 'exterior', 'exterior-panels', 'Exterior Cladding', 'Composite louvers, boards and trims', 'Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes.', 'assets/images/products/cladding-louvers-xl-1.jpg', 'House facade finished with timber-look exterior cladding'),
  ('wpcext', 'exterior', 'wpc-exterior', 'WPC Exterior', 'WPC louvre panels and hollow tubes', 'WPC exterior louvre panels and WPC hollow tubes for facades, elevations and pergolas.', 'assets/images/gallery/wpc-exterior-house.jpg', 'House exterior finished with WPC louvre panels'),
  ('grass', 'exterior', 'artificial-grass', 'Artificial Grass', 'Turf in four pile heights', 'Artificial grass in 25, 35, 40 and 50 mm pile heights for lawns, terraces and balconies.', P_ + 'artificial-grass-room-1.jpg', 'Garden lawn finished with artificial grass'),
- ('vgarden', 'exterior', 'vertical-garden', 'Vertical Garden', 'Green wall mats and trellis', 'Artificial vertical garden mats, half panels and trellis for green walls.', P_ + 'vertical-garden-room-1.jpg', 'Green wall made with artificial vertical garden mats'),
+ ('vgarden', 'exterior', 'vertical-garden', 'Vertical Garden', 'Green wall mats and trellis', 'Artificial vertical garden mats, half panels and trellis for green walls.', P_ + 'vertical-garden-cover.jpg', 'Green wall with wooden slats and lights, made with artificial vertical garden mats'),
 ]
 CATS = []
 for _k, _s, _slug, _n, _short, _intro, _hero, _alt in _CAT_ROWS:
@@ -686,12 +686,20 @@ _V = {'/css/styles.css': _h('css/styles.css'), '/js/site.min.js': _h('js/site.mi
 for _img in ('assets/logo-120.png', 'favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png'): _V['/' + _img] = _h(_img)   # new logo must not be hidden by cached copies
 if GA: _V['/js/ga-init.js'] = _h('js/ga-init.js')
 if GTM: _V['/js/gtm-init.js'] = _h('js/gtm-init.js')
+_IMGV = {}
+def _imgv(m):   # cache-busting for photos: /assets/... -> /assets/...?v=<mtime-size>, so a replaced photo is never hidden by an old cached copy
+    u = m.group(1)
+    if u not in _IMGV:
+        try: st = os.stat(os.path.join(ROOT, u.lstrip('/'))); _IMGV[u] = '%x%x' % (int(st.st_mtime), st.st_size % 4096)
+        except OSError: _IMGV[u] = ''
+    return '"%s%s"' % (u, ('?v=' + _IMGV[u]) if _IMGV[u] else '')
 for _dp, _dn, _fs in os.walk(ROOT):
     _dn[:] = [d for d in _dn if d not in ('.git', 'local-only', 'server', 'data', 'tools', 'assets', 'css', 'js', 'product img pdf', 'node_modules')]
     for _f in _fs:
         if _f.endswith('.html') and not re.match(r'^google[0-9a-f]+\.html$', _f):
             _p = os.path.join(_dp, _f); _t = open(_p, encoding='utf-8').read()
             for _u, _v in _V.items(): _t = _t.replace('"%s"' % _u, '"%s?v=%s"' % (_u, _v))
+            _t = re.sub(r'"(/assets/images/[^"?]+\.(?:jpg|png))"', _imgv, _t)
             open(_p, 'w', encoding='utf-8', newline='\n').write(_t)
 
 # ---------------------------------------------------------------- offline copy: double-click OPEN-WEBSITE.html to browse without a server

@@ -12,8 +12,8 @@ for(const f of pages){
  const cards=[...d.querySelectorAll('.dcard')],thumbs=[...d.querySelectorAll('.dthumb')];
  if(cards.length&&cards.length!==thumbs.length)fail('grid/strip count');
  for(const b of cards.concat(thumbs)){clicks++;b.click();const s=b.getAttribute('data-src');
-  if(img.getAttribute('src')!==s||!fs.existsSync(path.join(root,s))||cap.textContent!==b.dataset.name)fail('select '+b.dataset.name);
-  if(!fs.existsSync(path.join(root,b.querySelector('img').getAttribute('src'))))fail('tile image');
+  if(img.getAttribute('src')!==s||!fs.existsSync(path.join(root,s.split('?')[0]))||cap.textContent!==b.dataset.name)fail('select '+b.dataset.name);
+  if(!fs.existsSync(path.join(root,b.querySelector('img').getAttribute('src').split('?')[0])))fail('tile image');
   const href=decodeURIComponent(d.getElementById('pg-wa').getAttribute('href'));if(!href.startsWith('https://wa.me/919363777836?text=')||!href.includes(b.dataset.name))fail('wa '+b.dataset.name)}
  if(cards.length>1){const nx=d.querySelector('.pg-next'),pv=d.querySelector('.pg-prev');for(let i=0;i<cards.length+1;i++)nx.click();pv.click();if(!img.getAttribute('src'))fail('arrows')}
  for(const t of d.querySelectorAll('.pg-tab')){t.click();const vis=cards.filter(c=>!c.hidden);if(t.dataset.g&&(vis.length!==+t.querySelector('span').textContent||!vis.some(c=>c.getAttribute('aria-pressed')==='true')))fail('tab '+t.dataset.g)}
