@@ -70,6 +70,8 @@ for p in PRODUCTS:
 
 # ---------------------------------------------------------------- images
 def base(path): return os.path.basename(path)
+import functools
+@functools.lru_cache(maxsize=None)
 def dims(rel):
     with Image.open(os.path.join(ROOT, rel)) as im: return im.size
 def make_variant(src_rel, folder, width, q):
@@ -85,6 +87,7 @@ VARS = {}
 all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
+@functools.lru_cache(maxsize=None)
 def swatch_img(src_rel, size=280, folder='dz'):   # square tile of a design photo for the design grid and strip
     out = 'assets/images/%s/%s' % (folder, base(src_rel)); op = os.path.join(ROOT, out); os.makedirs(os.path.dirname(op), exist_ok=True)
     if os.path.exists(op) and os.path.getmtime(op) >= max(os.path.getmtime(os.path.join(ROOT, src_rel)), os.path.getmtime(__file__)): return out
@@ -223,6 +226,7 @@ def header(active):
         '<nav id="main-nav" class="main-nav" aria-label="Main">%s<div class="nav-extra"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="nav-call" href="tel:%s">Call %s</a>%s</div></nav>'
         '<div class="header-actions">%s<a class="btn btn-primary btn-sm hide-sm" href="/contact/">Get a quote</a>'
         '<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></div></header>') % (NAME, items, CFG['phone1_tel'], CFG['phone1'], socials(), socials())
+SVG_PIN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
 def footer():
     order = [p for c in CATS for p in PRODUCTS if p['category'] == c['key']]
     cl = ''.join('<li><a href="%s">%s</a></li>' % (p['path'], esc(p['name'])) for p in order)
@@ -233,9 +237,10 @@ def footer():
         '<div><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About us</a></li><li><a href="/faq/">Questions and answers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>'
         '<div><h2 class="foot-h">Visit or call</h2><p>%s</p><p><a href="tel:%s">%s</a><br><a href="tel:%s">%s</a>%s</p>%s</div>'
         '</div><div class="container foot-bottom"><span>© %s %s. All rights reserved.</span><span>Salem, Tamil Nadu · Delivering across India</span></div></footer>'
+        '<a class="map-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Open our shop location in Google Maps" title="Our shop on Google Maps">%s</a>'
         '<a class="ig-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">%s</a>'
         '<a class="wa-float" href="%s" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">%s</a>') % (
-        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(CFG['social']['instagram']), SVG_IG, esc(WA_DEFAULT), SVG_WA)
+        NAME, cl, esc(ADDR_TEXT), CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], ('<br><a href="mailto:%s">%s</a>' % (esc(EMAIL), esc(EMAIL))) if EMAIL else '', socials(), TODAY[:4], NAME, esc(MAP_DIR), SVG_PIN, esc(CFG['social']['instagram']), SVG_IG, esc(WA_DEFAULT), SVG_WA)
 IGPOP = ''   # social icons open the profile directly; no pop-up
 def crumbs(trail):
     lis = []

@@ -3611,18 +3611,23 @@
   "gallery": [
    {
     "image": "assets/images/products/vertical-garden-room-1.jpg",
-    "w": 639,
-    "h": 316
+    "w": 1400,
+    "h": 657
    },
    {
     "image": "assets/images/products/vertical-garden-room-2.jpg",
-    "w": 639,
-    "h": 316
+    "w": 1400,
+    "h": 657
    },
    {
     "image": "assets/images/products/vertical-garden-room-3.jpg",
-    "w": 639,
-    "h": 316
+    "w": 1400,
+    "h": 657
+   },
+   {
+    "image": "assets/images/products/vertical-garden-room-4.jpg",
+    "w": 1400,
+    "h": 657
    }
   ]
  },
