@@ -1,0 +1,16 @@
+5 | Red Mahogany
+6 | Classic Walnut
+7 | Rustic Teak
+8 | Dark Walnut
+9 | Cherry Red
+10 | Smoked Oak
+11 | Ivory Cream
+12 | White Marble
+13 | Stone Grey
+14 | Ivory Gold Speckle
+15 | Cream Beige
+16 | Black Gold Marble
+17 | Golden Walnut
+18 | Black Marble Vein
+19 | Steel Grey
+20 | Black and Gold

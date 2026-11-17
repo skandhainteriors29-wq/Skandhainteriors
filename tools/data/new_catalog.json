@@ -4420,5 +4420,327 @@
     "h": 1400
    }
   ]
+ },
+ "wpc-panel-15mm": {
+  "designs": [
+   {
+    "name": "Walnut Brown",
+    "image": "assets/images/products/wpc-panel-15mm-walnut-brown.jpg",
+    "w": 206,
+    "h": 954,
+    "src": 1
+   },
+   {
+    "name": "Espresso",
+    "image": "assets/images/products/wpc-panel-15mm-espresso.jpg",
+    "w": 209,
+    "h": 954,
+    "src": 2
+   },
+   {
+    "name": "Natural Ash",
+    "image": "assets/images/products/wpc-panel-15mm-natural-ash.jpg",
+    "w": 208,
+    "h": 954,
+    "src": 3
+   },
+   {
+    "name": "Slate Grey",
+    "image": "assets/images/products/wpc-panel-15mm-slate-grey.jpg",
+    "w": 214,
+    "h": 954,
+    "src": 4
+   }
+  ]
+ },
+ "wpc-panel-24mm": {
+  "designs": [
+   {
+    "name": "Red Mahogany",
+    "image": "assets/images/products/wpc-panel-24mm-red-mahogany.jpg",
+    "w": 205,
+    "h": 954,
+    "src": 5
+   },
+   {
+    "name": "Classic Walnut",
+    "image": "assets/images/products/wpc-panel-24mm-classic-walnut.jpg",
+    "w": 201,
+    "h": 954,
+    "src": 6
+   },
+   {
+    "name": "Rustic Teak",
+    "image": "assets/images/products/wpc-panel-24mm-rustic-teak.jpg",
+    "w": 182,
+    "h": 943,
+    "src": 7
+   },
+   {
+    "name": "Dark Walnut",
+    "image": "assets/images/products/wpc-panel-24mm-dark-walnut.jpg",
+    "w": 197,
+    "h": 954,
+    "src": 8
+   },
+   {
+    "name": "Cherry Red",
+    "image": "assets/images/products/wpc-panel-24mm-cherry-red.jpg",
+    "w": 208,
+    "h": 954,
+    "src": 9
+   },
+   {
+    "name": "Smoked Oak",
+    "image": "assets/images/products/wpc-panel-24mm-smoked-oak.jpg",
+    "w": 194,
+    "h": 954,
+    "src": 10
+   },
+   {
+    "name": "Ivory Cream",
+    "image": "assets/images/products/wpc-panel-24mm-ivory-cream.jpg",
+    "w": 210,
+    "h": 954,
+    "src": 11
+   },
+   {
+    "name": "White Marble",
+    "image": "assets/images/products/wpc-panel-24mm-white-marble.jpg",
+    "w": 201,
+    "h": 954,
+    "src": 12
+   },
+   {
+    "name": "Stone Grey",
+    "image": "assets/images/products/wpc-panel-24mm-stone-grey.jpg",
+    "w": 184,
+    "h": 943,
+    "src": 13
+   },
+   {
+    "name": "Ivory Gold Speckle",
+    "image": "assets/images/products/wpc-panel-24mm-ivory-gold-speckle.jpg",
+    "w": 207,
+    "h": 954,
+    "src": 14
+   },
+   {
+    "name": "Cream Beige",
+    "image": "assets/images/products/wpc-panel-24mm-cream-beige.jpg",
+    "w": 203,
+    "h": 943,
+    "src": 15
+   },
+   {
+    "name": "Black Gold Marble",
+    "image": "assets/images/products/wpc-panel-24mm-black-gold-marble.jpg",
+    "w": 202,
+    "h": 954,
+    "src": 16
+   },
+   {
+    "name": "Golden Walnut",
+    "image": "assets/images/products/wpc-panel-24mm-golden-walnut.jpg",
+    "w": 207,
+    "h": 954,
+    "src": 17
+   },
+   {
+    "name": "Black Marble Vein",
+    "image": "assets/images/products/wpc-panel-24mm-black-marble-vein.jpg",
+    "w": 206,
+    "h": 954,
+    "src": 18
+   },
+   {
+    "name": "Steel Grey",
+    "image": "assets/images/products/wpc-panel-24mm-steel-grey.jpg",
+    "w": 209,
+    "h": 954,
+    "src": 19
+   },
+   {
+    "name": "Black and Gold",
+    "image": "assets/images/products/wpc-panel-24mm-black-and-gold.jpg",
+    "w": 214,
+    "h": 954,
+    "src": 20
+   }
+  ]
+ },
+ "wpc-rws-series": {
+  "designs": [
+   {
+    "name": "Classic Walnut",
+    "image": "assets/images/products/wpc-rws-series-classic-walnut.jpg",
+    "w": 410,
+    "h": 1308,
+    "src": 1
+   },
+   {
+    "name": "Rustic Barn Wood",
+    "image": "assets/images/products/wpc-rws-series-rustic-barn-wood.jpg",
+    "w": 416,
+    "h": 1303,
+    "src": 2
+   },
+   {
+    "name": "Espresso",
+    "image": "assets/images/products/wpc-rws-series-espresso.jpg",
+    "w": 409,
+    "h": 1304,
+    "src": 3
+   },
+   {
+    "name": "Copper Teak",
+    "image": "assets/images/products/wpc-rws-series-copper-teak.jpg",
+    "w": 406,
+    "h": 1304,
+    "src": 4
+   },
+   {
+    "name": "Dark Walnut",
+    "image": "assets/images/products/wpc-rws-series-dark-walnut.jpg",
+    "w": 418,
+    "h": 1304,
+    "src": 5
+   },
+   {
+    "name": "Ivory Oak",
+    "image": "assets/images/products/wpc-rws-series-ivory-oak.jpg",
+    "w": 408,
+    "h": 1304,
+    "src": 6
+   },
+   {
+    "name": "Golden Oak",
+    "image": "assets/images/products/wpc-rws-series-golden-oak.jpg",
+    "w": 413,
+    "h": 1303,
+    "src": 7
+   },
+   {
+    "name": "Chestnut",
+    "image": "assets/images/products/wpc-rws-series-chestnut.jpg",
+    "w": 410,
+    "h": 1304,
+    "src": 8
+   },
+   {
+    "name": "Natural Pine",
+    "image": "assets/images/products/wpc-rws-series-natural-pine.jpg",
+    "w": 411,
+    "h": 1304,
+    "src": 9
+   },
+   {
+    "name": "Smoked Ash",
+    "image": "assets/images/products/wpc-rws-series-smoked-ash.jpg",
+    "w": 421,
+    "h": 1304,
+    "src": 10
+   },
+   {
+    "name": "Honey Teak",
+    "image": "assets/images/products/wpc-rws-series-honey-teak.jpg",
+    "w": 410,
+    "h": 1304,
+    "src": 11
+   },
+   {
+    "name": "Pure White",
+    "image": "assets/images/products/wpc-rws-series-pure-white.jpg",
+    "w": 377,
+    "h": 1304,
+    "src": 12
+   },
+   {
+    "name": "Jet Black",
+    "image": "assets/images/products/wpc-rws-series-jet-black.jpg",
+    "w": 410,
+    "h": 1304,
+    "src": 13
+   },
+   {
+    "name": "Light Grey",
+    "image": "assets/images/products/wpc-rws-series-light-grey.jpg",
+    "w": 410,
+    "h": 1304,
+    "src": 14
+   },
+   {
+    "name": "Carrara White",
+    "image": "assets/images/products/wpc-rws-series-carrara-white.jpg",
+    "w": 409,
+    "h": 1304,
+    "src": 15
+   },
+   {
+    "name": "Black Gold Marble",
+    "image": "assets/images/products/wpc-rws-series-black-gold-marble.jpg",
+    "w": 415,
+    "h": 1304,
+    "src": 16
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/wpc-rws-series-room-1.jpg",
+    "w": 996,
+    "h": 1284
+   }
+  ]
+ },
+ "partition-panels": {
+  "designs": [
+   {
+    "name": "Teak Wood",
+    "image": "assets/images/products/partition-panels-teak-wood.jpg",
+    "w": 287,
+    "h": 912,
+    "src": 1
+   },
+   {
+    "name": "Pine",
+    "image": "assets/images/products/partition-panels-pine.jpg",
+    "w": 275,
+    "h": 912,
+    "src": 2
+   },
+   {
+    "name": "Grey Oak",
+    "image": "assets/images/products/partition-panels-grey-oak.jpg",
+    "w": 280,
+    "h": 911,
+    "src": 3
+   },
+   {
+    "name": "White",
+    "image": "assets/images/products/partition-panels-white.jpg",
+    "w": 281,
+    "h": 906,
+    "src": 4
+   },
+   {
+    "name": "Walnut",
+    "image": "assets/images/products/partition-panels-walnut.jpg",
+    "w": 277,
+    "h": 912,
+    "src": 5
+   }
+  ],
+  "gallery": [
+   {
+    "image": "assets/images/products/partition-panels-room-1.jpg",
+    "w": 900,
+    "h": 1200
+   },
+   {
+    "image": "assets/images/products/partition-panels-room-2.jpg",
+    "w": 900,
+    "h": 1200
+   }
+  ]
  }
 }
