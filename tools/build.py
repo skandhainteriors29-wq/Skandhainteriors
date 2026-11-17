@@ -85,7 +85,8 @@ def make_variant(src_rel, folder, width, q):
         im.save(op, 'JPEG', quality=q, optimize=True, progressive=True)
     return out
 VARS = {}
-all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'}
+HERO_SET = {'assets/images/gallery/hero-maroon-panelled-living.jpg', 'assets/images/gallery/hero-green-wall-reception.jpg', 'assets/images/gallery/hero-wood-baffle-ceiling.jpg'}
+all_src = set(i for p in PRODUCTS for i in p['gallery']) | set(c['hero'] for c in CATS) | {'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg'} | HERO_SET
 for s in sorted(all_src):
     VARS[s] = dict(card=make_variant(s, 'cards', 640, 80), thumb=make_variant(s, 'thumbs', 160, 76))
 @functools.lru_cache(maxsize=None)
@@ -148,7 +149,7 @@ def og_product(out, src, title, sub):
     lines.append(cur)
     for i, l in enumerate(lines[:4]): d.text((760, 220 + i * 54), l, font=font(SERIF, 40), fill='#FFFFFF')
     d.text((760, 540), sub, font=font(SANS, 22), fill='#B8C7EA'); save_og(c, out)
-og_cover('assets/og/home.jpg', 'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', NAME, 'Interior & Exterior Products  |  All India Delivery', 0.35)
+og_cover('assets/og/home.jpg', 'assets/images/gallery/hero-maroon-panelled-living.jpg', NAME, 'Interior & Exterior Products  |  All India Delivery', 0.35)
 og_cover('assets/og/products.jpg', 'assets/images/gallery/pastel-room.jpg', 'Product range', 'Wall, ceiling, exterior and garden', 0.4)
 og_cover('assets/og/about.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'About ' + NAME, 'Salem, Tamil Nadu', 0.4)
 og_cover('assets/og/contact.jpg', 'assets/images/gallery/pastel-room.jpg', 'Contact ' + NAME, 'Dadagapatty, Salem', 0.4)
@@ -313,7 +314,7 @@ def page(path, title, desc, body, active='', og='assets/og/home.jpg', og_alt='',
 
 # ---------------------------------------------------------------- shared components
 def wa_msg_for(p): return 'Hi Skandha Interiors, I would like to enquire about: %s (%s, %s).' % (p['name'], p['code'], p['size'])
-HERO_IMGS = {'assets/images/gallery/pastel-room.jpg', 'assets/images/gallery/wpc-exterior-house.jpg', 'assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg'}
+HERO_IMGS = {'assets/images/gallery/hero-maroon-panelled-living.jpg', 'assets/images/gallery/hero-green-wall-reception.jpg', 'assets/images/gallery/hero-wood-baffle-ceiling.jpg'}
 def card_cover(p): return next((i for i in p['images'] if i not in HERO_IMGS), p['images'][0])   # product cards never reuse the home-page banner photos
 def pcard(p):
     a = '%s — %s' % (p['name'], p['size'])
@@ -402,14 +403,14 @@ home = '''<section id="top" class="hero"><div class="container hero-grid"><div c
 <div class="form-card">%s</div></div></section>
 %s<section><div class="container narrow"><div class="section-head"><h2>Common questions</h2></div>%s<p class="more"><a class="link-more" href="/faq/">See all questions and answers</a></p></div></section>''' % (
     esc(WA_DEFAULT), SVG_WA,
-    imgtag('assets/images/products/uv-marble-sheet-gold-foil-silver-silk-wave.jpg', 'Dining room wall finished with a silver and gold UV marble sheet', 'm1', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/pastel-room.jpg', 'Room with pastel fluted wall panels', 'm2', lazy=False, variant='card'),
-    imgtag('assets/images/gallery/wpc-exterior-house.jpg', 'House exterior with WPC louvre cladding', 'm3', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-maroon-panelled-living.jpg', 'Living room with a maroon panelled wall made with wall mouldings', 'm1', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-green-wall-reception.jpg', 'Reception with a vertical garden green wall and wooden louvers', 'm2', lazy=False, variant='card'),
+    imgtag('assets/images/gallery/hero-wood-baffle-ceiling.jpg', 'Living room with a wooden baffle ceiling and wall panels', 'm3', lazy=False, variant='card'),
     ''.join(pcard(p) for p in HOME_INT), ''.join(pcard(p) for p in HOME_EXT), B2B,
     CFG['phone1_tel'], CFG['phone1'], CFG['phone2_tel'], CFG['phone2'], esc(ADDR_TEXT), EMAIL_LI, esc(CFG['hours_text'][0]), esc(CFG['hours_text'][1]), formblock(), shopmap(), faq_html(FAQ[:4]))
 page('/', 'Interior Products in Salem | Skandha Interiors',
      'Interior products and interior designer materials in Salem: wall panels, marble sheets, ceilings, exterior, carpets, grass. Delivered across India.',
-     home, og='assets/og/home.jpg', og_alt='Dining room finished with a UV marble sheet — Skandha Interiors, Salem',
+     home, og='assets/og/home.jpg', og_alt='Living room with a maroon panelled wall — Skandha Interiors, Salem',
      ld=[business_ld(), WEBSITE_LD, {'@type': 'WebPage', '@id': DOMAIN + '/#webpage', 'url': DOMAIN + '/', 'name': 'Interior Products in Salem | Skandha Interiors', 'isPartOf': {'@id': DOMAIN + '/#website'}, 'about': {'@id': ORG_ID}, 'inLanguage': 'en-IN'}])
 
 # ---------------------------------------------------------------- PRODUCTS INDEX + INTERIOR / EXTERIOR PAGES
