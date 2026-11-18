@@ -4,67 +4,67 @@
 
 ## Key pages
 
-- [Home](https://skandhainteriors.vercel.app/): overview of the business and featured products
-- [Products](https://skandhainteriors.vercel.app/products/): all collections and products
-- [Wall Panels](https://skandhainteriors.vercel.app/products/wall-panels/): Wall Panels in Salem: fluted PVC and WPC wall panels for living rooms, TV walls, bedrooms and offices. Delivered across India by Skandha Interiors.
-- [Louvers](https://skandhainteriors.vercel.app/products/louvers/): Louvers in Salem: charcoal panels and louvers in over 140 wood, stone, marble, metallic and solid colours. Delivered across India by Skandha Interiors.
-- [PU Panels](https://skandhainteriors.vercel.app/products/pu-panels/): PU Panels in Salem: lightweight PU stone-effect panels in 12 designs, including mirror-inlay styles. Delivered across India by Skandha Interiors.
-- [3D Panels](https://skandhainteriors.vercel.app/products/3d-panels/): 3D Panels in Salem: sculpted 3D PVC wall panels, with or without acrylic inlay, including golden and platina tiles. Delivered across India by Skandha Interiors.
-- [7D Panels](https://skandhainteriors.vercel.app/products/7d-panels/): 7D Panels in Salem: full-wall artwork printed on fluted louvers: spiritual, nature and abstract designs. Delivered across India by Skandha Interiors.
-- [Metallic Panels](https://skandhainteriors.vercel.app/products/metallic-panels/): Metallic Panels in Salem: heavy PVC panels with a brushed metallic finish for columns, lobbies and offices. Delivered across India by Skandha Interiors.
-- [Pastel Panels](https://skandhainteriors.vercel.app/products/pastel-panels/): Pastel Panels in Salem: pastel fluted WPC panels in five soft colours for feature walls. Delivered across India by Skandha Interiors.
-- [Marble Sheets](https://skandhainteriors.vercel.app/products/marble-sheets/): Marble Sheets in Salem: self-adhesive UV marble sheets, gold foil sheets and metal colour sheets for walls and columns.
-- [Mosaic](https://skandhainteriors.vercel.app/products/mosaic/): Mosaic in Salem: self-adhesive mirror and acrylic mosaic tiles in silver, gold, rose gold and copper. Delivered across India by Skandha Interiors.
-- [Ceiling Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/): Ceiling Panels in Salem: embossed 3D ceiling tiles, linear PVC baffles and wood-finish soffit panels. Delivered across India by Skandha Interiors.
-- [Artificial Plants](https://skandhainteriors.vercel.app/products/artificial-plants/): Artificial Plants in Salem: lifelike artificial plants and trees for homes, offices, hotels and showrooms, with the height of every design listed.
-- [Partition Panels](https://skandhainteriors.vercel.app/products/partition-panels/): Partition Panels in Salem: interlocking partition panels for office cabins, meeting rooms and room dividers. Delivered across India by Skandha Interiors.
-- [WPC Hollow Tubes](https://skandhainteriors.vercel.app/products/wpc-hollow-tubes/): WPC Hollow Tubes in Salem: wPC hollow tubes for room partitions, jaali screens, feature walls and ceiling baffles. Delivered across India by Skandha Interiors.
-- [UPVC Profiles](https://skandhainteriors.vercel.app/products/upvc-profiles/): UPVC Profiles in Salem: water-proof, termite-proof UPVC boards for kitchens, wardrobes, TV units and wall cladding. Delivered across India by Skandha Interiors.
-- [Mouldings](https://skandhainteriors.vercel.app/products/mouldings/): Mouldings in Salem: paintable wall mouldings for panelled walls, doors and cabinets. Delivered across India by Skandha Interiors.
-- [Wallpaper](https://skandhainteriors.vercel.app/products/wallpaper/): Wallpaper in Salem: designer silk wallpaper with floral, leaf and abstract patterns and gold highlights. Delivered across India by Skandha Interiors.
-- [Carpets](https://skandhainteriors.vercel.app/products/carpets/): Carpets in Salem: solution-dyed wall-to-wall carpets in five patterns and 25 colours. Delivered across India by Skandha Interiors.
-- [HPL Panels](https://skandhainteriors.vercel.app/products/hpl-panels/): HPL Panels in Salem: exterior grade HPL compact laminate panels for facades and cladding, in wood, stone, marble and solid colours.
-- [Exterior Cladding](https://skandhainteriors.vercel.app/products/exterior-panels/): Exterior Cladding in Salem: composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes.
-- [WPC Exterior](https://skandhainteriors.vercel.app/products/wpc-exterior/): WPC Exterior in Salem: wPC exterior louvre panels for facades, elevations and outdoor feature walls. Delivered across India by Skandha Interiors.
-- [Artificial Grass](https://skandhainteriors.vercel.app/products/artificial-grass/): Artificial Grass in Salem: artificial grass in 25, 35, 40 and 50 mm pile heights for lawns, terraces and balconies. Delivered across India by Skandha Interiors.
-- [Vertical Garden](https://skandhainteriors.vercel.app/products/vertical-garden/): Vertical Garden in Salem: artificial vertical garden mats, half panels and trellis for green walls. Delivered across India by Skandha Interiors.
-- [About](https://skandhainteriors.vercel.app/about/): who we are and how we work
-- [Questions and answers](https://skandhainteriors.vercel.app/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing
-- [Contact](https://skandhainteriors.vercel.app/contact/): address, phone numbers, opening hours, enquiry form
+- [Home](https://www.skandhainteriors.in/): overview of the business and featured products
+- [Products](https://www.skandhainteriors.in/products/): all collections and products
+- [Wall Panels](https://www.skandhainteriors.in/products/wall-panels/): Wall Panels in Salem: fluted PVC and WPC wall panels for living rooms, TV walls, bedrooms and offices. Delivered across India by Skandha Interiors.
+- [Louvers](https://www.skandhainteriors.in/products/louvers/): Louvers in Salem: charcoal panels and louvers in over 140 wood, stone, marble, metallic and solid colours. Delivered across India by Skandha Interiors.
+- [PU Panels](https://www.skandhainteriors.in/products/pu-panels/): PU Panels in Salem: lightweight PU stone-effect panels in 12 designs, including mirror-inlay styles. Delivered across India by Skandha Interiors.
+- [3D Panels](https://www.skandhainteriors.in/products/3d-panels/): 3D Panels in Salem: sculpted 3D PVC wall panels, with or without acrylic inlay, including golden and platina tiles. Delivered across India by Skandha Interiors.
+- [7D Panels](https://www.skandhainteriors.in/products/7d-panels/): 7D Panels in Salem: full-wall artwork printed on fluted louvers: spiritual, nature and abstract designs. Delivered across India by Skandha Interiors.
+- [Metallic Panels](https://www.skandhainteriors.in/products/metallic-panels/): Metallic Panels in Salem: heavy PVC panels with a brushed metallic finish for columns, lobbies and offices. Delivered across India by Skandha Interiors.
+- [Pastel Panels](https://www.skandhainteriors.in/products/pastel-panels/): Pastel Panels in Salem: pastel fluted WPC panels in five soft colours for feature walls. Delivered across India by Skandha Interiors.
+- [Marble Sheets](https://www.skandhainteriors.in/products/marble-sheets/): Marble Sheets in Salem: self-adhesive UV marble sheets, gold foil sheets and metal colour sheets for walls and columns.
+- [Mosaic](https://www.skandhainteriors.in/products/mosaic/): Mosaic in Salem: self-adhesive mirror and acrylic mosaic tiles in silver, gold, rose gold and copper. Delivered across India by Skandha Interiors.
+- [Ceiling Panels](https://www.skandhainteriors.in/products/ceiling-panels/): Ceiling Panels in Salem: embossed 3D ceiling tiles, linear PVC baffles and wood-finish soffit panels. Delivered across India by Skandha Interiors.
+- [Artificial Plants](https://www.skandhainteriors.in/products/artificial-plants/): Artificial Plants in Salem: lifelike artificial plants and trees for homes, offices, hotels and showrooms, with the height of every design listed.
+- [Partition Panels](https://www.skandhainteriors.in/products/partition-panels/): Partition Panels in Salem: interlocking partition panels for office cabins, meeting rooms and room dividers. Delivered across India by Skandha Interiors.
+- [WPC Hollow Tubes](https://www.skandhainteriors.in/products/wpc-hollow-tubes/): WPC Hollow Tubes in Salem: wPC hollow tubes for room partitions, jaali screens, feature walls and ceiling baffles. Delivered across India by Skandha Interiors.
+- [UPVC Profiles](https://www.skandhainteriors.in/products/upvc-profiles/): UPVC Profiles in Salem: water-proof, termite-proof UPVC boards for kitchens, wardrobes, TV units and wall cladding. Delivered across India by Skandha Interiors.
+- [Mouldings](https://www.skandhainteriors.in/products/mouldings/): Mouldings in Salem: paintable wall mouldings for panelled walls, doors and cabinets. Delivered across India by Skandha Interiors.
+- [Wallpaper](https://www.skandhainteriors.in/products/wallpaper/): Wallpaper in Salem: designer silk wallpaper with floral, leaf and abstract patterns and gold highlights. Delivered across India by Skandha Interiors.
+- [Carpets](https://www.skandhainteriors.in/products/carpets/): Carpets in Salem: solution-dyed wall-to-wall carpets in five patterns and 25 colours. Delivered across India by Skandha Interiors.
+- [HPL Panels](https://www.skandhainteriors.in/products/hpl-panels/): HPL Panels in Salem: exterior grade HPL compact laminate panels for facades and cladding, in wood, stone, marble and solid colours.
+- [Exterior Cladding](https://www.skandhainteriors.in/products/exterior-panels/): Exterior Cladding in Salem: composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes.
+- [WPC Exterior](https://www.skandhainteriors.in/products/wpc-exterior/): WPC Exterior in Salem: wPC exterior louvre panels for facades, elevations and outdoor feature walls. Delivered across India by Skandha Interiors.
+- [Artificial Grass](https://www.skandhainteriors.in/products/artificial-grass/): Artificial Grass in Salem: artificial grass in 25, 35, 40 and 50 mm pile heights for lawns, terraces and balconies. Delivered across India by Skandha Interiors.
+- [Vertical Garden](https://www.skandhainteriors.in/products/vertical-garden/): Vertical Garden in Salem: artificial vertical garden mats, half panels and trellis for green walls. Delivered across India by Skandha Interiors.
+- [About](https://www.skandhainteriors.in/about/): who we are and how we work
+- [Questions and answers](https://www.skandhainteriors.in/faq/): PVC vs UPVC vs WPC, sizes, installation, pricing
+- [Contact](https://www.skandhainteriors.in/contact/): address, phone numbers, opening hours, enquiry form
 
 ## Products
 
-- [Charcoal Panels](https://skandhainteriors.vercel.app/products/louvers/charcoal-panels/): Charcoal panels and louvers for feature walls in over 100 wood, stone, marble and metallic finishes. Size: 1 ft × 9.5 ft, 1 ft × 8 ft, 10 in × 9.5 ft, 4.75 in × 8 ft.
-- [Coloured Charcoal Panels](https://skandhainteriors.vercel.app/products/louvers/coloured-charcoal-panels/): Sleek coloured charcoal panels in 40 solid colours for bold feature walls. Size: 6 in × 9.5 ft.
-- [PVC Fluted Panels](https://skandhainteriors.vercel.app/products/wall-panels/pvc-fluted-panels/): Fluted PVC wall panels in 51 wood, marble and solid finishes, in fine, medium and wide groove styles. Size: 1 ft × 10 ft and 1 ft × 12 ft.
-- [PVC Fluted Panels Gold Line](https://skandhainteriors.vercel.app/products/wall-panels/pvc-fluted-panels-gold-line/): Fluted PVC panels with gold and rose gold inlay lines, in 34 wood, marble and solid finishes. Size: 1 ft × 10 ft and 1 ft × 12 ft.
-- [PVC 7D Fluted Panels](https://skandhainteriors.vercel.app/products/7d-panels/pvc-7d-fluted-panels/): Fluted louver walls printed with 51 artwork designs: Buddha, Krishna, peacocks, horses, trees and abstract art. Size: 5 ft × 10 ft artwork.
-- [PVC Heavy Metallic Panels](https://skandhainteriors.vercel.app/products/metallic-panels/pvc-heavy-metallic-panels/): Heavy PVC panels with a brushed metallic finish in platinum gold, metallic grey, gold, rose gold and silver. Size: 16 in × 10 ft.
-- [PU Panels](https://skandhainteriors.vercel.app/products/pu-panels/pu-panels/): Lightweight PU 3D stone panels in 12 designs and 53 colour options, including mirror-inlay styles. Size: 2 × 4 ft (most designs).
-- [3D PVC Panels](https://skandhainteriors.vercel.app/products/3d-panels/3d-pvc-panels/): 3D PVC wall panels in 27 designs, with or without acrylic inlay, including imported golden and platina tiles. Size: 20 × 20 in.
-- [WPC Pastel Panels](https://skandhainteriors.vercel.app/products/pastel-panels/wpc-pastel-panels/): Pastel fluted WPC panels in butterfly blue, soft white, mint green, ivory and slate grey. Size: 6 in × 9.5 ft.
-- [UV Marble Sheet](https://skandhainteriors.vercel.app/products/marble-sheets/uv-marble-sheet/): Self-adhesive UV marble sheets in 33 designs: blue, black, white, green, pink and floral marbles. Size: Sheet.
-- [UV Marble Sheet Gold Foil](https://skandhainteriors.vercel.app/products/marble-sheets/uv-marble-sheet-gold-foil/): Self-adhesive UV marble sheets with gold foil detailing, in 30 designs. Size: 4 ft × 2.8 m.
-- [UV Marble Sheet Metal Colour](https://skandhainteriors.vercel.app/products/marble-sheets/uv-marble-sheet-metal-colour/): Self-adhesive UV metal sheets in gold, champagne and copper mosaic, stripe, weave and hammered textures. Size: 4 ft × 2.8 m.
-- [Glass Mosaic Tiles](https://skandhainteriors.vercel.app/products/mosaic/glass-mosaic-tiles/): Self-adhesive mirror and acrylic mosaic tiles in silver, gold, rose gold and copper, in 41 patterns. Size: 200 × 300 mm and 300 × 300 mm.
-- [3D Ceiling PVC Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/3d-ceiling-pvc-panels/): Decorative 3D PVC ceiling tiles in 66 designs: antique, patina, gold, silver, pearl and coloured finishes. Size: Ceiling tile.
-- [PVC Baffle Ceiling Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/pvc-baffle-ceiling-panels/): PVC baffle ceiling panels for linear ceilings in teak, pine wood, grey and dark walnut. Size: 50 × 60 mm, 10 ft length.
-- [Soffit Panels](https://skandhainteriors.vercel.app/products/ceiling-panels/soffit-panels/): Wood-finish soffit panels for ceilings and walls, with matching trims, in 6 timber shades. Size: 12 in × 9.5 ft.
-- [Exterior Panels](https://skandhainteriors.vercel.app/products/exterior-panels/exterior-panels/): Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes. Size: 115–136 mm × 9 ft.
-- [WPC Exterior Panels](https://skandhainteriors.vercel.app/products/wpc-exterior/wpc-exterior-panels/): WPC exterior louvre panels for facades and elevations in four wood tones. Size: 8 in × 9.5 ft.
-- [WPC Hollow Tube](https://skandhainteriors.vercel.app/products/wpc-hollow-tubes/wpc-hollow-tube/): WPC hollow tubes for room partitions, jaali screens and ceiling baffles in teak and dark walnut. Size: 10 × 5 cm and 5 × 5 cm, 9.5 ft.
-- [Carpet Collection](https://skandhainteriors.vercel.app/products/carpets/carpet-collection/): Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours. Size: Wall-to-wall roll.
-- [Artificial Grass](https://skandhainteriors.vercel.app/products/artificial-grass/artificial-grass/): Artificial grass turf in 25, 35, 40 and 50 mm pile heights, in green and mixed green. Size: 25, 35, 40 and 50 mm pile.
-- [Vertical Garden](https://skandhainteriors.vercel.app/products/vertical-garden/vertical-garden/): Artificial vertical garden mats in 40 designs, plus half panels and expandable trellis. Size: 1 m × 1 m and 50 × 100 cm.
-- [UPVC Profile](https://skandhainteriors.vercel.app/products/upvc-profiles/upvc-profile/): UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes. Size: Board.
-- [Wall Decor](https://skandhainteriors.vercel.app/products/wallpaper/wall-decor/): Designer wallpaper with floral, abstract and gold highlights in 17 colourways. Size: Roll.
-- [Wall Mounting](https://skandhainteriors.vercel.app/products/mouldings/wall-mounting/): Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls. Size: 8 ft length.
-- [WPC Panel – 24mm](https://skandhainteriors.vercel.app/products/wall-panels/wpc-panel-24mm/): Fluted WPC wall panels, 24 mm thick, 6 in × 9.5 ft, in 16 wood, marble, solid and gold finishes. Size: 6 in × 9.5 ft, 24 mm thick.
-- [WPC Panel – 15mm](https://skandhainteriors.vercel.app/products/wall-panels/wpc-panel-15mm/): Fluted WPC wall panels, 15 mm thick, 8 in × 9.5 ft, in 4 wood and solid finishes. Size: 8 in × 9.5 ft, 15 mm thick.
-- [WPC RWS Series](https://skandhainteriors.vercel.app/products/wall-panels/wpc-rws-series/): Fine-fluted WPC wall panels, 17 mm thick, 6.5 in × 9.5 ft, in 16 wood, marble and solid finishes. Size: 6.5 in × 9.5 ft, 17 mm thick.
-- [Partition Panels](https://skandhainteriors.vercel.app/products/partition-panels/partition-panels/): Interlocking partition panels, 26 mm thick, 1.3 × 9.5 ft, in teak wood, pine, grey oak, white and walnut. Size: 1.3 × 9.5 ft, 26 mm thick.
-- [Artificial Plants](https://skandhainteriors.vercel.app/products/artificial-plants/artificial-plants/): Artificial plants and trees in 136 designs: potted plants, tall trees and large flowering and bonsai trees. Size: Heights as listed per design.
-- [HPL Panels](https://skandhainteriors.vercel.app/products/hpl-panels/hpl-panels/): Exterior grade HPL compact laminate panels, 1220 × 2440 mm, in 33 wood, stone, marble and solid colours. Size: 1220 × 2440 mm, 6 mm and 10 mm thick.
+- [Charcoal Panels](https://www.skandhainteriors.in/products/louvers/charcoal-panels/): Charcoal panels and louvers for feature walls in over 100 wood, stone, marble and metallic finishes. Size: 1 ft × 9.5 ft, 1 ft × 8 ft, 10 in × 9.5 ft, 4.75 in × 8 ft.
+- [Coloured Charcoal Panels](https://www.skandhainteriors.in/products/louvers/coloured-charcoal-panels/): Sleek coloured charcoal panels in 40 solid colours for bold feature walls. Size: 6 in × 9.5 ft.
+- [PVC Fluted Panels](https://www.skandhainteriors.in/products/wall-panels/pvc-fluted-panels/): Fluted PVC wall panels in 51 wood, marble and solid finishes, in fine, medium and wide groove styles. Size: 1 ft × 10 ft and 1 ft × 12 ft.
+- [PVC Fluted Panels Gold Line](https://www.skandhainteriors.in/products/wall-panels/pvc-fluted-panels-gold-line/): Fluted PVC panels with gold and rose gold inlay lines, in 34 wood, marble and solid finishes. Size: 1 ft × 10 ft and 1 ft × 12 ft.
+- [PVC 7D Fluted Panels](https://www.skandhainteriors.in/products/7d-panels/pvc-7d-fluted-panels/): Fluted louver walls printed with 51 artwork designs: Buddha, Krishna, peacocks, horses, trees and abstract art. Size: 5 ft × 10 ft artwork.
+- [PVC Heavy Metallic Panels](https://www.skandhainteriors.in/products/metallic-panels/pvc-heavy-metallic-panels/): Heavy PVC panels with a brushed metallic finish in platinum gold, metallic grey, gold, rose gold and silver. Size: 16 in × 10 ft.
+- [PU Panels](https://www.skandhainteriors.in/products/pu-panels/pu-panels/): Lightweight PU 3D stone panels in 12 designs and 53 colour options, including mirror-inlay styles. Size: 2 × 4 ft (most designs).
+- [3D PVC Panels](https://www.skandhainteriors.in/products/3d-panels/3d-pvc-panels/): 3D PVC wall panels in 27 designs, with or without acrylic inlay, including imported golden and platina tiles. Size: 20 × 20 in.
+- [WPC Pastel Panels](https://www.skandhainteriors.in/products/pastel-panels/wpc-pastel-panels/): Pastel fluted WPC panels in butterfly blue, soft white, mint green, ivory and slate grey. Size: 6 in × 9.5 ft.
+- [UV Marble Sheet](https://www.skandhainteriors.in/products/marble-sheets/uv-marble-sheet/): Self-adhesive UV marble sheets in 33 designs: blue, black, white, green, pink and floral marbles. Size: Sheet.
+- [UV Marble Sheet Gold Foil](https://www.skandhainteriors.in/products/marble-sheets/uv-marble-sheet-gold-foil/): Self-adhesive UV marble sheets with gold foil detailing, in 30 designs. Size: 4 ft × 2.8 m.
+- [UV Marble Sheet Metal Colour](https://www.skandhainteriors.in/products/marble-sheets/uv-marble-sheet-metal-colour/): Self-adhesive UV metal sheets in gold, champagne and copper mosaic, stripe, weave and hammered textures. Size: 4 ft × 2.8 m.
+- [Glass Mosaic Tiles](https://www.skandhainteriors.in/products/mosaic/glass-mosaic-tiles/): Self-adhesive mirror and acrylic mosaic tiles in silver, gold, rose gold and copper, in 41 patterns. Size: 200 × 300 mm and 300 × 300 mm.
+- [3D Ceiling PVC Panels](https://www.skandhainteriors.in/products/ceiling-panels/3d-ceiling-pvc-panels/): Decorative 3D PVC ceiling tiles in 66 designs: antique, patina, gold, silver, pearl and coloured finishes. Size: Ceiling tile.
+- [PVC Baffle Ceiling Panels](https://www.skandhainteriors.in/products/ceiling-panels/pvc-baffle-ceiling-panels/): PVC baffle ceiling panels for linear ceilings in teak, pine wood, grey and dark walnut. Size: 50 × 60 mm, 10 ft length.
+- [Soffit Panels](https://www.skandhainteriors.in/products/ceiling-panels/soffit-panels/): Wood-finish soffit panels for ceilings and walls, with matching trims, in 6 timber shades. Size: 12 in × 9.5 ft.
+- [Exterior Panels](https://www.skandhainteriors.in/products/exterior-panels/exterior-panels/): Composite exterior cladding louvers, siding boards and L-profile trims in natural timber finishes. Size: 115–136 mm × 9 ft.
+- [WPC Exterior Panels](https://www.skandhainteriors.in/products/wpc-exterior/wpc-exterior-panels/): WPC exterior louvre panels for facades and elevations in four wood tones. Size: 8 in × 9.5 ft.
+- [WPC Hollow Tube](https://www.skandhainteriors.in/products/wpc-hollow-tubes/wpc-hollow-tube/): WPC hollow tubes for room partitions, jaali screens and ceiling baffles in teak and dark walnut. Size: 10 × 5 cm and 5 × 5 cm, 9.5 ft.
+- [Carpet Collection](https://www.skandhainteriors.in/products/carpets/carpet-collection/): Wall-to-wall loop pile carpets in five patterns (Coastal, Titan, Fort, Remix, Marigold) and 25 colours. Size: Wall-to-wall roll.
+- [Artificial Grass](https://www.skandhainteriors.in/products/artificial-grass/artificial-grass/): Artificial grass turf in 25, 35, 40 and 50 mm pile heights, in green and mixed green. Size: 25, 35, 40 and 50 mm pile.
+- [Vertical Garden](https://www.skandhainteriors.in/products/vertical-garden/vertical-garden/): Artificial vertical garden mats in 40 designs, plus half panels and expandable trellis. Size: 1 m × 1 m and 50 × 100 cm.
+- [UPVC Profile](https://www.skandhainteriors.in/products/upvc-profiles/upvc-profile/): UPVC furniture profile boards in 111 wood, marble, stone, solid and louver finishes. Size: Board.
+- [Wall Decor](https://www.skandhainteriors.in/products/wallpaper/wall-decor/): Designer wallpaper with floral, abstract and gold highlights in 17 colourways. Size: Roll.
+- [Wall Mounting](https://www.skandhainteriors.in/products/mouldings/wall-mounting/): Wall mouldings in Even and Classic profiles from 22 to 65 mm, for panelled and accent walls. Size: 8 ft length.
+- [WPC Panel – 24mm](https://www.skandhainteriors.in/products/wall-panels/wpc-panel-24mm/): Fluted WPC wall panels, 24 mm thick, 6 in × 9.5 ft, in 16 wood, marble, solid and gold finishes. Size: 6 in × 9.5 ft, 24 mm thick.
+- [WPC Panel – 15mm](https://www.skandhainteriors.in/products/wall-panels/wpc-panel-15mm/): Fluted WPC wall panels, 15 mm thick, 8 in × 9.5 ft, in 4 wood and solid finishes. Size: 8 in × 9.5 ft, 15 mm thick.
+- [WPC RWS Series](https://www.skandhainteriors.in/products/wall-panels/wpc-rws-series/): Fine-fluted WPC wall panels, 17 mm thick, 6.5 in × 9.5 ft, in 16 wood, marble and solid finishes. Size: 6.5 in × 9.5 ft, 17 mm thick.
+- [Partition Panels](https://www.skandhainteriors.in/products/partition-panels/partition-panels/): Interlocking partition panels, 26 mm thick, 1.3 × 9.5 ft, in teak wood, pine, grey oak, white and walnut. Size: 1.3 × 9.5 ft, 26 mm thick.
+- [Artificial Plants](https://www.skandhainteriors.in/products/artificial-plants/artificial-plants/): Artificial plants and trees in 136 designs: potted plants, tall trees and large flowering and bonsai trees. Size: Heights as listed per design.
+- [HPL Panels](https://www.skandhainteriors.in/products/hpl-panels/hpl-panels/): Exterior grade HPL compact laminate panels, 1220 × 2440 mm, in 33 wood, stone, marble and solid colours. Size: 1220 × 2440 mm, 6 mm and 10 mm thick.
 
 ## Business details
 

@@ -1,4 +1,4 @@
 Contact: mailto:skandhainteriors29@gmail.com
 Expires: 2027-11-05T00:00:00.000Z
 Preferred-Languages: en, ta
-Canonical: https://skandhainteriors.vercel.app/.well-known/security.txt
+Canonical: https://www.skandhainteriors.in/.well-known/security.txt
